@@ -98,7 +98,10 @@ jobs:
           jq --version
           bats --version
       - name: Unit tests
-        run: make unit
+        run: make unit 2>&1 | tee "$RUNNER_TEMP/unit.tap"
+      - name: Annotate failures
+        if: failure()
+        run: tools/dev/tap-annotate.sh "$RUNNER_TEMP/unit.tap"
 
   integration:
     name: integration (kind)
@@ -120,9 +123,12 @@ jobs:
       - name: Prepare cluster
         run: tests/integration/setup-cluster.sh
       - name: Integration tests
-        run: make integration
-      - name: Cluster state on failure
+        run: make integration 2>&1 | tee "$RUNNER_TEMP/integration.tap"
+      - name: Annotate failures and cluster state
         if: failure()
         run: |
-          kubectl get pods -A -o wide
-          kubectl get events -A --sort-by=.lastTimestamp | tail -n 100
+          tools/dev/tap-annotate.sh "$RUNNER_TEMP/integration.tap" || true
+          pods=$(kubectl get pods -A -o wide 2>&1 | grep -E 'NAMESPACE|sre-|metrics-server' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=pods::${pods}"
+          events=$(kubectl get events -A --sort-by=.lastTimestamp 2>&1 | grep -E 'sre-' | tail -n 25 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=events::${events}"
