@@ -1,0 +1,7 @@
+.dev/
+dist/
+eval-runs/
+agent-skills-workspace/
+node_modules/
+.DS_Store
+*.swp

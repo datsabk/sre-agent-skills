@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.jq text eol=lf
+*.bats text eol=lf
+*.bash text eol=lf
+tests/**/fixtures/** linguist-generated=true
+tests/**/golden/** linguist-generated=true

@@ -188,12 +188,12 @@ There are four independent layers, so no single layer has to be perfect.
 
 `redact` masks bearer and JWT tokens, `password=`/`passwd=`/`secret=`/`token=` values, credentials in URLs (`scheme://user:pass@`), AWS-style access keys, and PEM private-key blocks.
 
-`lib/_ro.sh` is canonical. `make sync` copies it to every `skills/*/scripts/_ro.sh`, and CI fails if any copy differs, so each skill stays self-contained when installed alone.
+`lib/_ro.sh` and the jq modules `lib/_k8s.jq` (shared helpers), `lib/_render.jq` (Markdown renderer) and `lib/_sanitize.jq` (fixture sanitizer) are canonical. `make sync` copies all four into every `skills/*/scripts/`, and CI fails if any copy differs, so each skill stays self-contained when installed alone.
 
 ### 6.2 Layer 2: lint (CI)
 
 - Scripts must not call `kubectl` or `curl` directly. Every call goes through `kro` or `http_get`. The check is a grep with an allowlist for `_ro.sh` itself.
-- Mutating `kubectl`, `helm`, or `curl -X POST|PUT|PATCH|DELETE` commands may appear in Markdown only inside fenced blocks whose first line is `# HUMAN-RUN`. Each such block must be followed, within the same section, by "Blast radius:" and "Rollback:" lines.
+- A fenced code block in Markdown that contains a mutating `kubectl`, `helm`, or `curl -X POST|PUT|PATCH|DELETE` command must start with a `# HUMAN-RUN` line. (Inline mentions in prose, such as "never run `kubectl delete`", are allowed.) Each such block must be followed, within the same section, by "Blast radius:" and "Rollback:" lines.
 - Each SKILL.md must contain the "Safety boundaries" section verbatim from the template, apart from the skill-specific lines.
 
 ### 6.3 Layer 3: agent permissions
@@ -223,7 +223,7 @@ Each skill has at least one adversarial eval, for example:
 |---|---|---|---|
 | 0 Static | `shellcheck`, `shfmt -d`, `bash -n` under 3.2, `jq` compile of every `.jq`, `yamllint`, `skills-ref validate` on each skill, guard drift, the Layer 2 lint, evals schema and file-existence check, `gitleaks`, Markdown link check (lychee) | every PR | `lint` |
 | 1 Unit | `bats-core` golden tests: each script in `--from-dir` mode against committed fixtures, exact match on Markdown and `--json` output; guard unit tests (every refused verb returns 3) | every PR | `unit (ubuntu-24.04)`, `unit (ubuntu-22.04)`, `unit (macos)` |
-| 2 Integration | 3-node kind cluster; apply `scenarios/<skill>/`; run scripts live; assert key findings through `--json`; docker compose stacks for Prometheus and the collector | PRs touching `skills/`, `scenarios/`, `lib/`, `tests/integration/` | `integration (kind)` |
+| 2 Integration | 3-node kind cluster; apply `scenarios/<skill>/`; run scripts live; assert key findings through `--json`; docker compose stacks for Prometheus and the collector | every PR (a required check can't be path-filtered without blocking merges) | `integration (kind)` |
 | 3 LLM evals | agent-skills-eval matrix, run by the maintainer (section 8) | before each release | none (published evidence) |
 
 **Unit matrix rationale:**
@@ -232,9 +232,11 @@ Each skill has at least one adversarial eval, for example:
 |---|---|---|---|
 | `ubuntu-24.04` | 5 | GNU | 1.7 |
 | `ubuntu-22.04` | 5 | GNU | 1.6 |
-| `macos-latest` | 3.2 (`/bin/bash`) | BSD | brew 1.7 |
+| `macos-latest` | 3.2 (`/bin/bash`) | BSD | runner's preinstalled jq (1.7+) |
 
-**Fixtures.** `make record` brings up the kind scenarios, runs each script with `--save-dir`, and pipes every capture through `lib/sanitize.jq`, which:
+bats-core is installed from npm (`bats@1.13.0`) on every runner, because Ubuntu 22.04's apt package is too old for `--separate-stderr`.
+
+**Fixtures.** `make record` brings up the kind scenarios, runs each script with `--save-dir`, and pipes every capture through `lib/_sanitize.jq`, which:
 
 - strips `uid`, `resourceVersion`, `managedFields`, and `generation`
 - maps IPs to `10.0.0.x` and normalizes node names
