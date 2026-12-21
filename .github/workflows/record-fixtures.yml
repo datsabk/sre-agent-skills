@@ -10,10 +10,10 @@ jobs:
   record:
     name: record
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write # pushes a fixtures/* branch (never main) for review in a PR
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - name: Create kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
@@ -29,3 +29,13 @@ jobs:
           name: recorded-fixtures
           path: tests/*/fixtures/recorded-*
           if-no-files-found: error
+      - name: Push the recordings to a review branch
+        run: |
+          branch="fixtures/recorded-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add tests/*/fixtures/recorded-*
+          git commit -m "Record fixtures from the kind scenarios (run ${GITHUB_RUN_ID})"
+          git push origin "$branch"
+          echo "::notice title=recorded fixtures::pushed branch $branch"
