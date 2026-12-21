@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# run-all.sh - every static check. Set REQUIRE_ALL_TOOLS=1 (as CI does) to fail
+# when an optional tool (shellcheck, shfmt, yq, yamllint) is missing; locally
+# missing tools are skipped with a warning.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT" || exit 2
+LINT_BASH="${LINT_BASH:-bash}"
+fail=0
+
+step() { printf '\n==> %s\n' "$1"; }
+run_check() {
+  if ! "$@"; then fail=1; fi
+}
+have() {
+  if command -v "$1" >/dev/null 2>&1; then return 0; fi
+  if [ "${REQUIRE_ALL_TOOLS:-0}" = 1 ]; then
+    echo "missing required tool: $1"
+    fail=1
+  else
+    echo "skipped: $1 is not installed"
+  fi
+  return 1
+}
+
+SH_FILES=$(find lib skills tools tests install.sh -type f \( -name '*.sh' -o -name '*.bash' -o -name 'pre-push' \) 2>/dev/null | sort)
+
+step "bash -n ($LINT_BASH)"
+for f in $SH_FILES; do run_check "$LINT_BASH" -n "$f"; done
+
+step "shellcheck"
+# shellcheck disable=SC2086
+if have shellcheck; then run_check shellcheck -x $SH_FILES; fi
+
+step "shfmt"
+# shellcheck disable=SC2086
+if have shfmt; then run_check shfmt -d -i 2 -ci $SH_FILES; fi
+
+step "jq modules compile"
+for f in lib/_*.jq; do
+  run_check jq -n -L lib "include \"$(basename "$f" .jq)\"; 1" >/dev/null
+done
+
+step "JSON files are valid"
+while IFS= read -r f; do
+  jq empty "$f" 2>/dev/null || {
+    echo "invalid JSON: $f"
+    fail=1
+  }
+done < <(find skills tests .claude-plugin -type f -name '*.json' 2>/dev/null | sort)
+
+step "synced lib copies"
+run_check tools/lint/check-sync.sh
+step "no direct kubectl/curl calls"
+run_check tools/lint/check-direct-calls.sh
+step "HUMAN-RUN blocks"
+run_check tools/lint/check-human-run.sh
+step "evals"
+run_check tools/lint/check-evals.sh
+step "SKILL.md"
+if have yq; then run_check tools/lint/check-skill-md.sh; fi
+
+step "yamllint"
+if have yamllint; then
+  targets=$(find .github scenarios rbac -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null | sort)
+  # shellcheck disable=SC2086
+  if [ -n "$targets" ]; then run_check yamllint -s $targets; fi
+fi
+
+if [ "$fail" -ne 0 ]; then
+  printf '\nlint: FAILED\n'
+  exit 1
+fi
+printf '\nlint: OK\n'
