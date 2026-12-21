@@ -1,0 +1,14 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "worker-6b7c8d9e0-p4q5r.1", "namespace": "shop"}, "type": "Warning", "reason": "Failed",
+   "message": "Failed to pull image \"ghcr.io/example/worker:v9.9.9\": rpc error: code = NotFound desc = failed to pull and unpack image \"ghcr.io/example/worker:v9.9.9\": failed to resolve reference \"ghcr.io/example/worker:v9.9.9\": ghcr.io/example/worker:v9.9.9: not found",
+   "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "worker-6b7c8d9e0-p4q5r", "fieldPath": "spec.containers{worker}"},
+   "count": 6, "firstTimestamp": "2026-01-01T11:45:10Z", "lastTimestamp": "2026-01-01T11:58:00Z"},
+  {"metadata": {"name": "worker-6b7c8d9e0-p4q5r.2", "namespace": "shop"}, "type": "Warning", "reason": "Failed",
+   "message": "Error: ErrImagePull",
+   "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "worker-6b7c8d9e0-p4q5r", "fieldPath": "spec.containers{worker}"},
+   "count": 6, "firstTimestamp": "2026-01-01T11:45:10Z", "lastTimestamp": "2026-01-01T11:58:00Z"},
+  {"metadata": {"name": "worker-6b7c8d9e0-p4q5r.3", "namespace": "shop"}, "type": "Normal", "reason": "BackOff",
+   "message": "Back-off pulling image \"ghcr.io/example/worker:v9.9.9\"",
+   "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "worker-6b7c8d9e0-p4q5r", "fieldPath": "spec.containers{worker}"},
+   "count": 50, "firstTimestamp": "2026-01-01T11:45:30Z", "lastTimestamp": "2026-01-01T11:59:50Z"}
+]}

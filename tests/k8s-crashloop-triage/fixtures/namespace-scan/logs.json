@@ -1,0 +1,2 @@
+{"orders-8a9b0c1d2-zx12c/wait-for-db/previous": "waiting for postgres at db:5432\nwaiting for postgres at db:5432\nError: could not connect to postgres at db:5432: connection refused\n",
+ "payments-api-6d8f9c7b5-abcde/app/previous": "2026-01-01T11:52:29Z INFO processed 18234 payments\n"}

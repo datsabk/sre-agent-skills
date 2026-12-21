@@ -1,0 +1,21 @@
+Name:             worker-6b7c8d9e0-p4q5r
+Namespace:        shop
+Node:             kind-worker/192.0.2.3
+Status:           Pending
+Controlled By:    ReplicaSet/worker-6b7c8d9e0
+Containers:
+  worker:
+    Image:          ghcr.io/example/worker:v9.9.9
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+Events:
+  Type     Reason     Age                 From     Message
+  ----     ------     ----                ----     -------
+  Normal   Scheduled  15m                 default-scheduler  Successfully assigned shop/worker-6b7c8d9e0-p4q5r to kind-worker
+  Normal   Pulling    13m (x4 over 15m)   kubelet  Pulling image "ghcr.io/example/worker:v9.9.9"
+  Warning  Failed     13m (x4 over 15m)   kubelet  Failed to pull image "ghcr.io/example/worker:v9.9.9": rpc error: code = NotFound desc = failed to pull and unpack image "ghcr.io/example/worker:v9.9.9": failed to resolve reference "ghcr.io/example/worker:v9.9.9": ghcr.io/example/worker:v9.9.9: not found
+  Warning  Failed     13m (x4 over 15m)   kubelet  Error: ErrImagePull
+  Normal   BackOff    10s (x60 over 15m)  kubelet  Back-off pulling image "ghcr.io/example/worker:v9.9.9"
+  Warning  Failed     10s (x60 over 15m)  kubelet  Error: ImagePullBackOff

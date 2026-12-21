@@ -1,0 +1,30 @@
+{
+  "tool": "crashloop-triage",
+  "title": "CrashLoop triage",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "crashloop.config_error",
+      "severity": "high",
+      "object": "pod/shop/checkout-7f8e9d0c1-m3n4b container/app",
+      "title": "Container cannot be created: configmap \"checkout-config\" not found",
+      "evidence": [
+        "State: CreateContainerConfigError",
+        "Message: configmap \"checkout-config\" not found"
+      ],
+      "next_steps": [
+        "Create the referenced object in this namespace or fix its name in the pod spec; mark the reference optional only if the app tolerates it."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Scanned 1 pod(s) and 1 container(s); 1 need attention."
+  ],
+  "gaps": []
+}

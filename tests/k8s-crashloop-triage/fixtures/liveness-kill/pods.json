@@ -1,0 +1,13 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "api-5f6d7c8b9-k8s2m", "namespace": "shop", "labels": {"app": "api", "pod-template-hash": "5f6d7c8b9"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "api-5f6d7c8b9", "controller": true}], "creationTimestamp": "2026-01-01T11:30:00Z"},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker2", "terminationGracePeriodSeconds": 30,
+     "containers": [{"name": "app", "image": "ghcr.io/example/api:3.1.0",
+       "livenessProbe": {"httpGet": {"path": "/healthz", "port": 8080}, "initialDelaySeconds": 5, "periodSeconds": 10, "timeoutSeconds": 1, "failureThreshold": 3},
+       "resources": {"requests": {"memory": "256Mi"}, "limits": {"memory": "512Mi"}}}]},
+   "status": {"phase": "Running", "qosClass": "Burstable",
+     "conditions": [{"type": "Ready", "status": "False"}, {"type": "PodScheduled", "status": "True"}],
+     "containerStatuses": [{"name": "app", "ready": false, "restartCount": 4, "image": "ghcr.io/example/api:3.1.0",
+       "state": {"waiting": {"reason": "CrashLoopBackOff", "message": "back-off 1m20s restarting failed container=app pod=api-5f6d7c8b9-k8s2m_shop"}},
+       "lastState": {"terminated": {"exitCode": 137, "reason": "Error", "startedAt": "2026-01-01T11:58:00Z", "finishedAt": "2026-01-01T11:58:41Z"}}}]}}
+]}

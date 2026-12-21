@@ -1,0 +1,10 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "worker-6b7c8d9e0-p4q5r", "namespace": "shop", "labels": {"app": "worker", "pod-template-hash": "6b7c8d9e0"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "worker-6b7c8d9e0", "controller": true}], "creationTimestamp": "2026-01-01T11:45:00Z"},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker",
+     "containers": [{"name": "worker", "image": "ghcr.io/example/worker:v9.9.9"}]},
+   "status": {"phase": "Pending", "qosClass": "BestEffort",
+     "conditions": [{"type": "Ready", "status": "False"}, {"type": "PodScheduled", "status": "True"}],
+     "containerStatuses": [{"name": "worker", "ready": false, "restartCount": 0, "image": "ghcr.io/example/worker:v9.9.9",
+       "state": {"waiting": {"reason": "ImagePullBackOff", "message": "Back-off pulling image \"ghcr.io/example/worker:v9.9.9\""}}, "lastState": {}}]}}
+]}

@@ -1,0 +1,32 @@
+{
+  "tool": "crashloop-triage",
+  "title": "CrashLoop triage",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "crashloop.image_pull",
+      "severity": "high",
+      "object": "pod/shop/worker-6b7c8d9e0-p4q5r container/worker",
+      "title": "Image cannot be pulled: the image or tag does not exist",
+      "evidence": [
+        "Image: ghcr.io/example/worker:v9.9.9",
+        "State: ImagePullBackOff",
+        "Event (x6): Failed to pull image \"ghcr.io/example/worker:v9.9.9\": rpc error: code = NotFound desc = failed to pull and unpack image \"ghcr.io/example/worker:v9.9.9\": failed to resolve reference \"ghcr.io/example/worker:v9.9.9\": ghcr.io/example/worker:v9.9.9: not found"
+      ],
+      "next_steps": [
+        "Check the image name and tag and confirm the tag was pushed to the registry.",
+        "See all events: kubectl describe pod worker-6b7c8d9e0-p4q5r -n shop"
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Scanned 1 pod(s) and 1 container(s); 1 need attention."
+  ],
+  "gaps": []
+}

@@ -1,0 +1,32 @@
+{
+  "tool": "crashloop-triage",
+  "title": "CrashLoop triage",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "crashloop.exit_zero",
+      "severity": "medium",
+      "object": "pod/shop/db-migrate-6c5b4a397-q8w7e container/migrate",
+      "title": "Main process exits successfully, so the container restarts in a loop",
+      "evidence": [
+        "State: waiting (CrashLoopBackOff), restarts: 6",
+        "Last termination: reason=Completed exitCode=0, 4m58s ago",
+        "Ran for 2s before exiting (fails during startup)"
+      ],
+      "next_steps": [
+        "The main process must stay in the foreground; check for daemonizing flags or a one-shot command.",
+        "Run one-shot work as a Job or CronJob instead of a Deployment."
+      ],
+      "route_to": null,
+      "excerpt": "applying migrations...\nno pending migrations\ndone"
+    }
+  ],
+  "notes": [
+    "Scanned 1 pod(s) and 1 container(s); 1 need attention."
+  ],
+  "gaps": []
+}

@@ -1,0 +1,1 @@
+{"api-5f6d7c8b9-k8s2m/app/previous": "2026-01-01T11:58:01Z INFO starting api on :8080\n2026-01-01T11:58:02Z INFO connecting to cache at cache:6379\n2026-01-01T11:58:12Z WARN cache not reachable, retrying\n2026-01-01T11:58:22Z WARN cache not reachable, retrying\n", "api-5f6d7c8b9-k8s2m/app/current": null}

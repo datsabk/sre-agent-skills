@@ -1,0 +1,11 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "checkout-7f8e9d0c1-m3n4b", "namespace": "shop", "labels": {"app": "checkout", "pod-template-hash": "7f8e9d0c1"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "checkout-7f8e9d0c1", "controller": true}], "creationTimestamp": "2026-01-01T11:40:00Z"},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker2",
+     "containers": [{"name": "app", "image": "ghcr.io/example/checkout:5.2.0",
+       "env": [{"name": "PAYMENTS_URL", "valueFrom": {"configMapKeyRef": {"name": "checkout-config", "key": "payments_url"}}}]}]},
+   "status": {"phase": "Pending", "qosClass": "BestEffort",
+     "conditions": [{"type": "Ready", "status": "False"}, {"type": "PodScheduled", "status": "True"}],
+     "containerStatuses": [{"name": "app", "ready": false, "restartCount": 0, "image": "ghcr.io/example/checkout:5.2.0",
+       "state": {"waiting": {"reason": "CreateContainerConfigError", "message": "configmap \"checkout-config\" not found"}}, "lastState": {}}]}}
+]}
