@@ -14,6 +14,10 @@ def probe_desc:
     + " initialDelaySeconds=\(.initialDelaySeconds // 0) periodSeconds=\(.periodSeconds // 10) timeoutSeconds=\(.timeoutSeconds // 1) failureThreshold=\(.failureThreshold // 3)"
   end;
 
+# kubectl prints this instead of logs when a previous container is gone; not log content.
+def clean_log:
+  if type == "string" and test("^unable to retrieve container logs|previous terminated container .* not found") then null else . end;
+
 def pull_cause:
   if test("may require authorization"; "i") then {cause: "the repository does not exist or requires authentication", fix: "Check the image name, then whether the registry needs credentials (imagePullSecrets on the pod or its ServiceAccount; names only)."}
   elif test("not found|manifest unknown|NotFound"; "i") then {cause: "the image or tag does not exist", fix: "Check the image name and tag and confirm the tag was pushed to the registry."}
@@ -88,7 +92,7 @@ def termination($c; $term; $cevs; $ns):
      evidence: ([
        "State: \($c.status.state // {} | keys | first // "unknown")\(if $c.status.state.waiting.reason then " (\($c.status.state.waiting.reason))" else "" end), restarts: \($c.status.restartCount // 0)",
        "Last termination: reason=\($reason) exitCode=\($code)" + (if $term.finishedAt then ", \($term.finishedAt | age($now) | human_duration) ago" else "" end),
-       (if $ran != null then "Ran for \($ran | human_duration) before exiting" + (if $ran < 10 then " (fails during startup)" else "" end) else empty end),
+       (if $ran != null then "Ran for \($ran | human_duration) before exiting" + (if $ran < 10 and $code != 0 then " (fails during startup)" else "" end) else empty end),
        (if ($term.message // "") != "" then "Termination message: \($term.message | .[0:300])" else empty end)
      ] + ($k.extra // []))};
 
@@ -149,7 +153,7 @@ def waiting($c; $cevs; $ns):
         | [$pevs[] | select((.involvedObject.fieldPath // "") | contains("{\($c.name)}"))] as $cevs
         | ($c.status.lastState.terminated // $c.status.state.terminated // null) as $term
         | ($c.status.state.waiting.reason // "") as $wr
-        | ($logmap["\($c.pod)/\($c.name)/previous"] // $logmap["\($c.pod)/\($c.name)/current"] // null | last_lines(8)) as $excerpt
+        | (($logmap["\($c.pod)/\($c.name)/previous"] | clean_log) // ($logmap["\($c.pod)/\($c.name)/current"] | clean_log) // null | last_lines(8)) as $excerpt
         | (waiting($c; $cevs; $ns) | . + {object: $obj, excerpt: null}),
           (if $wr == "ImagePullBackOff" or $wr == "ErrImagePull" or $wr == "InvalidImageName" or $wr == "CreateContainerConfigError" or $wr == "CreateContainerError" or $wr == "RunContainerError" then empty
            elif $term == null then empty

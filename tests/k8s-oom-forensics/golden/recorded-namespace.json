@@ -1,0 +1,48 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "redacted-context",
+  "scope": "namespace sre-oom",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "oom.container_limit",
+      "severity": "high",
+      "object": "pod/sre-oom/mem-hog-6658dd4d6f-5mksm container/app",
+      "title": "Container is OOM-killed by its own memory limit (32Mi)",
+      "evidence": [
+        "Memory limit: 32Mi, request: 16Mi, QoS: Burstable",
+        "Last OOM kill: 20s ago, after running 0s; restarts: 2",
+        "Current working set: not reported for this container"
+      ],
+      "next_steps": [
+        "Graph the working set against the limit over the last day to tell steady growth (a leak) from spikes: container_memory_working_set_bytes{namespace=\"sre-oom\",container=\"app\"}",
+        "Check runtime heap settings against the limit (JVM -Xmx or MaxRAMPercentage, Go GOMEMLIMIT, Node.js --max-old-space-size).",
+        "Proposed (HUMAN-RUN): kubectl set resources deployment/mem-hog -n sre-oom -c app --limits=memory=64Mi (1.5x). Blast radius: rolling restart of every replica. Rollback: kubectl rollout undo deployment/mem-hog -n sre-oom"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "oom.heap_exceeds_limit",
+      "severity": "high",
+      "object": "pod/sre-oom/mem-hog-6658dd4d6f-5mksm container/app",
+      "title": "JVM maximum heap (-Xmx 128Mi) does not fit in the memory limit (32Mi)",
+      "evidence": [
+        "JVM options: -Xmx128m",
+        "Memory limit: 32Mi, request: 16Mi, QoS: Burstable"
+      ],
+      "next_steps": [
+        "Keep the heap well below the limit (about 70-75%) to leave room for metaspace, threads and direct buffers; prefer -XX:MaxRAMPercentage=70 over a fixed -Xmx."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 2 pod(s) on 2 node(s)."
+  ],
+  "gaps": []
+}

@@ -1,0 +1,1253 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-crashloop/cmd-not-found-7dc6f5d58d-hwwh7 to sre-agent-skills-worker2",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c94d58a5b4",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9697883a5",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 936ms (936ms including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9a1463c1f",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9a1a1c075",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9a43a6b2e",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container image \"mirror.gcr.io/library/busybox:1.37\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9b4e972ca",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:42Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Back-off restarting failed container app in pod cmd-not-found-7dc6f5d58d-hwwh7_sre-crashloop(0656bd21-e1f8-4891-a107-5598e90a1574)",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:42Z",
+        "name": "cmd-not-found-7dc6f5d58d-hwwh7.18f333c9f0af6476",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "cmd-not-found-7dc6f5d58d",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: cmd-not-found-7dc6f5d58d-hwwh7",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "cmd-not-found-7dc6f5d58d.18f333c94cf4a255",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "cmd-not-found",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set cmd-not-found-7dc6f5d58d from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "cmd-not-found.18f333c94c9f6fba",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "config-missing-6869d946dc-6qmvt",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-crashloop/config-missing-6869d946dc-6qmvt to sre-agent-skills-worker2",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "config-missing-6869d946dc-6qmvt.18f333c951688a1c",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "config-missing-6869d946dc-6qmvt",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "config-missing-6869d946dc-6qmvt.18f333c96c361133",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "config-missing-6869d946dc-6qmvt",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 155ms (1.164s including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "config-missing-6869d946dc-6qmvt.18f333c9b1a38324",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "config-missing-6869d946dc-6qmvt",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:53Z",
+      "message": "Error: configmap \"checkout-config\" not found",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "config-missing-6869d946dc-6qmvt.18f333c9b1a54363",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Failed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "config-missing-6869d946dc-6qmvt",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:53Z",
+      "message": "Container image \"mirror.gcr.io/library/busybox:1.37\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "config-missing-6869d946dc-6qmvt.18f333c9b4ed605a",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "config-missing-6869d946dc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: config-missing-6869d946dc-6qmvt",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "config-missing-6869d946dc.18f333c95126b48a",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "config-missing",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set config-missing-6869d946dc from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "config-missing.18f333c950c67c58",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-crashloop/exit-zero-6bfd48c898-v6756 to sre-agent-skills-worker",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c94eda8734",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c96c4ef259",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 747ms (747ms including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c998e6d440",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:55Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c99945bbd1",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:55Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c99c694ec2",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:55Z",
+      "message": "Container image \"mirror.gcr.io/library/busybox:1.37\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c9b8ad1b46",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:42Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{migrate}",
+        "kind": "Pod",
+        "name": "exit-zero-6bfd48c898-v6756",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:55Z",
+      "message": "Back-off restarting failed container migrate in pod exit-zero-6bfd48c898-v6756_sre-crashloop(f5282ddd-66a4-45ae-990b-1e22abdcead4)",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:42Z",
+        "name": "exit-zero-6bfd48c898-v6756.18f333c9f4a38b34",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "exit-zero-6bfd48c898",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: exit-zero-6bfd48c898-v6756",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "exit-zero-6bfd48c898.18f333c94e43e89d",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "exit-zero",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set exit-zero-6bfd48c898 from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "exit-zero.18f333c94da63701",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-crashloop/image-missing-7d86f864cc-mg8tc to sre-agent-skills-worker",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c9507ee08e",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:56Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:0.0.0-does-not-exist\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c96c7c1044",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:56Z",
+      "message": "Failed to pull image \"mirror.gcr.io/library/busybox:0.0.0-does-not-exist\": rpc error: code = NotFound desc = failed to pull and unpack image \"mirror.gcr.io/library/busybox:0.0.0-does-not-exist\": failed to resolve reference \"mirror.gcr.io/library/busybox:0.0.0-does-not-exist\": mirror.gcr.io/library/busybox:0.0.0-does-not-exist: not found",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c9a0d39959",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Failed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:56Z",
+      "message": "Error: ErrImagePull",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c9a0dbd61e",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Failed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Back-off pulling image \"mirror.gcr.io/library/busybox:0.0.0-does-not-exist\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c9b8f8511a",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}",
+        "kind": "Pod",
+        "name": "image-missing-7d86f864cc-mg8tc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Error: ImagePullBackOff",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "image-missing-7d86f864cc-mg8tc.18f333c9b903bbd2",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Failed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "image-missing-7d86f864cc",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: image-missing-7d86f864cc-mg8tc",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "image-missing-7d86f864cc.18f333c95050bb3d",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "image-missing",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set image-missing-7d86f864cc from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "image-missing.18f333c94ffcf23b",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-crashloop/liveness-fail-588d5748b8-8pmdm to sre-agent-skills-worker2",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333c94dc94ecb",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333c96983bfd9",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:41Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 118ms (1.054s including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333c9a859cba3",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:50Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333c9a99fa2a7",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:50Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333c9acf2e555",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:52Z",
+      "message": "Liveness probe failed: cat: can't open '/tmp/healthy': No such file or directory\n",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:44Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333ca4ff4046e",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:52Z",
+      "message": "Container app failed liveness probe, will be restarted",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:44Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333ca4ffa8a08",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Killing",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:46Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:50Z",
+      "message": "Container image \"mirror.gcr.io/library/busybox:1.37\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:46Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333cac8da8b05",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:54Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "liveness-fail-588d5748b8-8pmdm",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Back-off restarting failed container app in pod liveness-fail-588d5748b8-8pmdm_sre-crashloop(cc1ea169-f8d0-4535-94c2-87bd445e4e13)",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:54Z",
+        "name": "liveness-fail-588d5748b8-8pmdm.18f333cca5d444e0",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "liveness-fail-588d5748b8",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: liveness-fail-588d5748b8-8pmdm",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "liveness-fail-588d5748b8.18f333c94d716e66",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "liveness-fail",
+        "namespace": "sre-crashloop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set liveness-fail-588d5748b8 from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "liveness-fail.18f333c94d2a6836",
+        "namespace": "sre-crashloop"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {}
+}

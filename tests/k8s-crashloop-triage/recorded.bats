@@ -15,6 +15,7 @@ setup() {
   for id in crashloop.command_not_found crashloop.liveness_kill crashloop.exit_zero crashloop.image_pull crashloop.config_error; do
     assert_finding "$output" "$id"
   done
+  echo "$output" | jq -e '[.findings[].excerpt // "" | select(contains("unable to retrieve"))] | length == 0'
   jq -e '.synthetic == false' "$DIR/meta.json"
   assert_golden "$output" "$SKILL" recorded-namespace.json
 }

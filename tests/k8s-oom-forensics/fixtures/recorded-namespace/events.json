@@ -1,0 +1,459 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-oom/mem-hog-6658dd4d6f-5mksm to sre-agent-skills-worker",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c95cb61021",
+        "namespace": "sre-oom"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c973f8a51f",
+        "namespace": "sre-oom"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 146ms (899ms including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c9a993b5d3",
+        "namespace": "sre-oom"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c9a9f8ed3c",
+        "namespace": "sre-oom"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c9acdfaca3",
+        "namespace": "sre-oom"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:54Z",
+      "message": "Container image \"mirror.gcr.io/library/busybox:1.37\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c9b8e5d750",
+        "namespace": "sre-oom"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:41Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "mem-hog-6658dd4d6f-5mksm",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:55Z",
+      "message": "Back-off restarting failed container app in pod mem-hog-6658dd4d6f-5mksm_sre-oom(048ca130-a8dd-442b-b660-c64e0e0acc4f)",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:41Z",
+        "name": "mem-hog-6658dd4d6f-5mksm.18f333c9f48f82f7",
+        "namespace": "sre-oom"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "mem-hog-6658dd4d6f",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: mem-hog-6658dd4d6f-5mksm",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "mem-hog-6658dd4d6f.18f333c95c6db9e5",
+        "namespace": "sre-oom"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "mem-hog",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set mem-hog-6658dd4d6f from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "mem-hog.18f333c95bd58852",
+        "namespace": "sre-oom"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Successfully assigned sre-oom/steady-56ddd5c589-t6wdb to sre-agent-skills-worker2",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "steady-56ddd5c589-t6wdb.18f333c95eed08c0",
+        "namespace": "sre-oom"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Pulling image \"mirror.gcr.io/library/busybox:1.37\"",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "steady-56ddd5c589-t6wdb.18f333c9765cf3c2",
+        "namespace": "sre-oom"
+      },
+      "reason": "Pulling",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Successfully pulled image \"mirror.gcr.io/library/busybox:1.37\" in 147ms (1.142s including waiting). Image size: 2221436 bytes.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "steady-56ddd5c589-t6wdb.18f333c9ba71f36d",
+        "namespace": "sre-oom"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "steady-56ddd5c589-t6wdb.18f333c9bbf55653",
+        "namespace": "sre-oom"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}",
+        "kind": "Pod",
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:40Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:40Z",
+        "name": "steady-56ddd5c589-t6wdb.18f333c9c202846b",
+        "namespace": "sre-oom"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "ReplicaSet",
+        "name": "steady-56ddd5c589",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Created pod: steady-56ddd5c589-t6wdb",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "steady-56ddd5c589.18f333c95eb060df",
+        "namespace": "sre-oom"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:39Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "steady",
+        "namespace": "sre-oom"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:39Z",
+      "message": "Scaled up replica set steady-56ddd5c589 from 0 to 1",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:39Z",
+        "name": "steady.18f333c95e933247",
+        "namespace": "sre-oom"
+      },
+      "reason": "ScalingReplicaSet",
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {}
+}

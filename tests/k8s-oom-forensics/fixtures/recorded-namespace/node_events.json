@@ -1,0 +1,748 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:40Z",
+      "message": "Starting kubelet.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bba410b2ad",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 8,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:40Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasSufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bba4a36071",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 8,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:40Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasNoDiskPressure",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bba4a371d9",
+        "namespace": "default"
+      },
+      "reason": "NodeHasNoDiskPressure",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 7,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:40Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasSufficientPID",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bba4a37f81",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientPID",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:40Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:40Z",
+      "message": "Updated Node Allocatable limit across pods",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bba6da76a0",
+        "namespace": "default"
+      },
+      "reason": "NodeAllocatableEnforced",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:44Z",
+      "message": "Starting kubelet.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bcafbf040f",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:44Z",
+      "message": "Updated Node Allocatable limit across pods",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bcb242f8c7",
+        "namespace": "default"
+      },
+      "reason": "NodeAllocatableEnforced",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:44Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasSufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bcb845aaf2",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:44Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasNoDiskPressure",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bcb845dd23",
+        "namespace": "default"
+      },
+      "reason": "NodeHasNoDiskPressure",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:44Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:44Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeHasSufficientPID",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:44Z",
+        "name": "sre-agent-skills-control-plane.18f333bcb845ed56",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientPID",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:50Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:50Z",
+      "message": "Node sre-agent-skills-control-plane event: Registered Node sre-agent-skills-control-plane in Controller",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:50Z",
+        "name": "sre-agent-skills-control-plane.18f333bdfd61a2d9",
+        "namespace": "default"
+      },
+      "reason": "RegisteredNode",
+      "reportingComponent": "node-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "node-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "StartKubeProxy",
+      "apiVersion": "v1",
+      "eventTime": "2026-01-01T11:58:52Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:52Z",
+        "name": "sre-agent-skills-control-plane.18f333be67d0ef33",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kube-proxy",
+      "reportingInstance": "kube-proxy-sre-agent-skills-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:02Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-control-plane"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:02Z",
+      "message": "Node sre-agent-skills-control-plane status is now: NodeReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:02Z",
+        "name": "sre-agent-skills-control-plane.18f333c0bf01bbfb",
+        "namespace": "default"
+      },
+      "reason": "NodeReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Starting kubelet.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker.18f333bf745f5cec",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker status is now: NodeHasSufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker.18f333bf75721d78",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker status is now: NodeHasNoDiskPressure",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker.18f333bf75723392",
+        "namespace": "default"
+      },
+      "reason": "NodeHasNoDiskPressure",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker status is now: NodeHasSufficientPID",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker.18f333bf75723fef",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientPID",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Updated Node Allocatable limit across pods",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker.18f333bf7945f7d8",
+        "namespace": "default"
+      },
+      "reason": "NodeAllocatableEnforced",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "StartKubeProxy",
+      "apiVersion": "v1",
+      "eventTime": "2026-01-01T11:58:58Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:59Z",
+        "name": "sre-agent-skills-worker.18f333c001403d32",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kube-proxy",
+      "reportingInstance": "kube-proxy-sre-agent-skills-worker",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:00Z",
+      "message": "Node sre-agent-skills-worker event: Registered Node sre-agent-skills-worker in Controller",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:00Z",
+        "name": "sre-agent-skills-worker.18f333c051837277",
+        "namespace": "default"
+      },
+      "reason": "RegisteredNode",
+      "reportingComponent": "node-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "node-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:09Z",
+      "message": "Node sre-agent-skills-worker status is now: NodeReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:09Z",
+        "name": "sre-agent-skills-worker.18f333c26483a85e",
+        "namespace": "default"
+      },
+      "reason": "NodeReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker2 status is now: NodeHasSufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker2.18f333bf721d17da",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker2 status is now: NodeHasNoDiskPressure",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker2.18f333bf721d7a8d",
+        "namespace": "default"
+      },
+      "reason": "NodeHasNoDiskPressure",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Node sre-agent-skills-worker2 status is now: NodeHasSufficientPID",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker2.18f333bf721d8dd7",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientPID",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:58:56Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:58:56Z",
+      "message": "Updated Node Allocatable limit across pods",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:56Z",
+        "name": "sre-agent-skills-worker2.18f333bf7533251b",
+        "namespace": "default"
+      },
+      "reason": "NodeAllocatableEnforced",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "StartKubeProxy",
+      "apiVersion": "v1",
+      "eventTime": "2026-01-01T11:58:58Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:58:58Z",
+        "name": "sre-agent-skills-worker2.18f333bff6b89611",
+        "namespace": "default"
+      },
+      "reason": "Starting",
+      "reportingComponent": "kube-proxy",
+      "reportingInstance": "kube-proxy-sre-agent-skills-worker2",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:00Z",
+      "message": "Node sre-agent-skills-worker2 event: Registered Node sre-agent-skills-worker2 in Controller",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:00Z",
+        "name": "sre-agent-skills-worker2.18f333c051840733",
+        "namespace": "default"
+      },
+      "reason": "RegisteredNode",
+      "reportingComponent": "node-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "node-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:59:09Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "sre-agent-skills-worker2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:59:09Z",
+      "message": "Node sre-agent-skills-worker2 status is now: NodeReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:59:09Z",
+        "name": "sre-agent-skills-worker2.18f333c261d7e6d6",
+        "namespace": "default"
+      },
+      "reason": "NodeReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "sre-agent-skills-worker2",
+      "source": {
+        "component": "kubelet",
+        "host": "sre-agent-skills-worker2"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {}
+}
