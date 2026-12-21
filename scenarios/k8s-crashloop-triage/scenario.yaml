@@ -1,0 +1,123 @@
+# Reproduces the failures k8s-crashloop-triage must classify.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-crashloop
+---
+# Exit 127: the shell cannot find the command.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cmd-not-found
+  namespace: sre-crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cmd-not-found
+  template:
+    metadata:
+      labels:
+        app: cmd-not-found
+    spec:
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sh", "-c", "start-server --port 8080"]
+---
+# Exit 137 after liveness probe failures (sh as PID 1 ignores SIGTERM).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liveness-fail
+  namespace: sre-crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: liveness-fail
+  template:
+    metadata:
+      labels:
+        app: liveness-fail
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sh", "-c", "sleep 3600"]
+          livenessProbe:
+            exec:
+              command: ["cat", "/tmp/healthy"]
+            initialDelaySeconds: 2
+            periodSeconds: 2
+            failureThreshold: 1
+---
+# Exit 0 under restartPolicy Always.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exit-zero
+  namespace: sre-crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exit-zero
+  template:
+    metadata:
+      labels:
+        app: exit-zero
+    spec:
+      containers:
+        - name: migrate
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sh", "-c", "echo migrations applied"]
+---
+# ImagePullBackOff: the tag does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-missing
+  namespace: sre-crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-missing
+  template:
+    metadata:
+      labels:
+        app: image-missing
+    spec:
+      containers:
+        - name: worker
+          image: mirror.gcr.io/library/busybox:0.0.0-does-not-exist
+          command: ["sleep", "3600"]
+---
+# CreateContainerConfigError: the referenced ConfigMap does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-missing
+  namespace: sre-crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-missing
+  template:
+    metadata:
+      labels:
+        app: config-missing
+    spec:
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "3600"]
+          env:
+            - name: PAYMENTS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: checkout-config
+                  key: payments_url

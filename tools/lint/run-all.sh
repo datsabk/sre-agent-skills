@@ -61,7 +61,10 @@ step "SKILL.md"
 if have yq; then run_check tools/lint/check-skill-md.sh; fi
 
 step "yamllint"
-if have yamllint; then
+if have yamllint && ! grep -qE "^yamllint [0-9]" <<<"$(yamllint --version 2>/dev/null)"; then
+  echo "skipped: the yamllint on PATH is not the Python yamllint (pip install yamllint)"
+  if [ "${REQUIRE_ALL_TOOLS:-0}" = 1 ]; then fail=1; fi
+elif command -v yamllint >/dev/null 2>&1; then
   targets=$(find .github scenarios rbac -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null | sort)
   # shellcheck disable=SC2086
   if [ -n "$targets" ]; then run_check yamllint -s $targets; fi

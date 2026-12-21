@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# setup-cluster.sh - prepare the current kube context (a kind cluster) for the
+# integration tests: install metrics-server and apply every scenario.
+# Test harness only: this is not a skill script and is allowed to change state.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+METRICS_SERVER_VERSION="${METRICS_SERVER_VERSION:-v0.9.2}"
+
+ctx=$(kubectl config current-context)
+case "$ctx" in
+  kind-*) ;;
+  *)
+    echo "refusing to modify context '$ctx': use a kind cluster (kind-*)" >&2
+    exit 2
+    ;;
+esac
+
+kubectl apply -f "https://github.com/kubernetes-sigs/metrics-server/releases/download/${METRICS_SERVER_VERSION}/components.yaml"
+kubectl -n kube-system patch deployment metrics-server --type=json \
+  -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl -n kube-system rollout status deployment/metrics-server --timeout=180s
+
+for dir in "$ROOT"/scenarios/*/; do
+  [ -d "$dir" ] || continue
+  kubectl apply -f "$dir"
+done
+echo "cluster ready: $ctx"

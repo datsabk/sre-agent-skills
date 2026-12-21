@@ -1,0 +1,61 @@
+# Reproduces the memory problems k8s-oom-forensics must classify.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-oom
+---
+# Container OOM kill: `tail /dev/zero` buffers an endless line until the 32Mi
+# limit is hit. The JVM option is deliberately larger than the limit.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mem-hog
+  namespace: sre-oom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mem-hog
+  template:
+    metadata:
+      labels:
+        app: mem-hog
+    spec:
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sh", "-c", "tail /dev/zero"]
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xmx128m"
+          resources:
+            requests:
+              memory: 16Mi
+            limits:
+              memory: 32Mi
+---
+# A healthy pod with plenty of headroom.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: steady
+  namespace: sre-oom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: steady
+  template:
+    metadata:
+      labels:
+        app: steady
+    spec:
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sh", "-c", "sleep 3600"]
+          resources:
+            requests:
+              memory: 16Mi
+            limits:
+              memory: 64Mi
