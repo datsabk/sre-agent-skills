@@ -19,6 +19,21 @@ wait_for_pod() {
   return 1
 }
 
+# wait_for_metrics NS POD_PREFIX [TIMEOUT] -> poll until the metrics API reports the pod.
+wait_for_metrics() {
+  local ns="$1" prefix="$2" timeout="${3:-180}" waited=0
+  while [ "$waited" -lt "$timeout" ]; do
+    if kubectl get --raw "/apis/metrics.k8s.io/v1beta1/namespaces/$ns/pods" 2>/dev/null |
+      jq -e --arg p "$prefix" '[.items[].metadata.name | startswith($p)] | any' >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 5
+    waited=$((waited + 5))
+  done
+  echo "timed out after ${timeout}s waiting for metrics of $ns/$prefix*" >&2
+  return 1
+}
+
 # wait_for_scenarios -> block until every scenario reached its failure state.
 wait_for_scenarios() {
   wait_for_pod sre-crashloop app=cmd-not-found '.status.containerStatuses[0].lastState.terminated.exitCode == 127'
@@ -28,4 +43,5 @@ wait_for_scenarios() {
   wait_for_pod sre-crashloop app=config-missing '.status.containerStatuses[0].state.waiting.reason == "CreateContainerConfigError"'
   wait_for_pod sre-oom app=mem-hog '.status.containerStatuses[0].lastState.terminated.reason == "OOMKilled"'
   wait_for_pod sre-oom app=steady '.status.containerStatuses[0].ready == true'
+  wait_for_metrics sre-oom steady
 }
