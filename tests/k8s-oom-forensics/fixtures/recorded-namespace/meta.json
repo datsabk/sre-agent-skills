@@ -1,0 +1,7 @@
+{
+  "captured_at": "2026-01-01T12:00:00Z",
+  "context": "redacted-context",
+  "tool": "oom-forensics",
+  "version": "0.1.0",
+  "synthetic": false
+}

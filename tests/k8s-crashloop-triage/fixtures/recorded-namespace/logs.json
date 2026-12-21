@@ -1,0 +1,8 @@
+{
+  "cmd-not-found-7dc6f5d58d-hwwh7/app/previous": "unable to retrieve container logs for containerd://e312b15228cddf794d6efd3f006ea537a6ea4f63f19871d1ba46f80ebf69d525\n",
+  "cmd-not-found-7dc6f5d58d-hwwh7/app/current": "sh: start-server: not found\n",
+  "exit-zero-6bfd48c898-v6756/migrate/previous": "unable to retrieve container logs for containerd://6fd6c9c35e3b790d258f710808104ca2fcb23907253a5f240ff3770c16351de7\n",
+  "exit-zero-6bfd48c898-v6756/migrate/current": "migrations applied\n",
+  "liveness-fail-588d5748b8-8pmdm/app/previous": "",
+  "liveness-fail-588d5748b8-8pmdm/app/current": ""
+}

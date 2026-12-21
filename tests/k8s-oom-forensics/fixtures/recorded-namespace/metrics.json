@@ -1,0 +1,29 @@
+{
+  "kind": "PodMetricsList",
+  "apiVersion": "metrics.k8s.io/v1beta1",
+  "metadata": {},
+  "items": [
+    {
+      "metadata": {
+        "name": "steady-56ddd5c589-t6wdb",
+        "namespace": "sre-oom",
+        "creationTimestamp": "2026-01-01T12:00:00Z",
+        "labels": {
+          "app": "steady",
+          "pod-template-hash": "56ddd5c589"
+        }
+      },
+      "timestamp": "2026-01-01T11:59:58Z",
+      "window": "14.986s",
+      "containers": [
+        {
+          "name": "app",
+          "usage": {
+            "cpu": "0",
+            "memory": "340Ki"
+          }
+        }
+      ]
+    }
+  ]
+}
