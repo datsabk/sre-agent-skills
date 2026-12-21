@@ -1,0 +1,47 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "oom.besteffort",
+      "severity": "medium",
+      "object": "pod/shop/batch-import-4f5e6d7c8-b9n8m",
+      "title": "Pod has no memory requests or limits (BestEffort QoS), so it is evicted first under node memory pressure",
+      "evidence": [
+        "QoS class: BestEffort"
+      ],
+      "next_steps": [
+        "Set memory requests (and usually limits) from observed usage so the scheduler reserves memory for it."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "oom.no_limit_kill",
+      "severity": "high",
+      "object": "pod/shop/batch-import-4f5e6d7c8-b9n8m container/importer",
+      "title": "Container was OOM-killed without a memory limit: the node itself ran out of memory",
+      "evidence": [
+        "Memory limit: n/a, request: n/a, QoS: BestEffort",
+        "Last OOM kill: 15m10s ago; restarts: 2",
+        "Current working set: unknown (metrics API unavailable)"
+      ],
+      "next_steps": [
+        "Set a memory request and limit from observed usage so one container cannot exhaust the node.",
+        "Check node memory pressure with the k8s-node-pressure skill."
+      ],
+      "route_to": "k8s-node-pressure",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 1 pod(s) on 1 node(s).",
+    "Metrics API data was not available, so working-set comparisons were skipped."
+  ],
+  "gaps": []
+}

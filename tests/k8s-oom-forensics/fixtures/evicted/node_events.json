@@ -1,0 +1,8 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "kind-worker2.1", "namespace": "default"}, "type": "Warning", "reason": "EvictionThresholdMet",
+   "message": "Attempting to reclaim memory", "involvedObject": {"kind": "Node", "name": "kind-worker2"}, "count": 3,
+   "firstTimestamp": "2026-01-01T11:38:00Z", "lastTimestamp": "2026-01-01T11:41:00Z"},
+  {"metadata": {"name": "kind-worker2.2", "namespace": "default"}, "type": "Warning", "reason": "SystemOOM",
+   "message": "System OOM encountered, victim process: python3, pid: 41234", "involvedObject": {"kind": "Node", "name": "kind-worker2"}, "count": 2,
+   "firstTimestamp": "2026-01-01T11:39:00Z", "lastTimestamp": "2026-01-01T11:40:30Z"}
+]}

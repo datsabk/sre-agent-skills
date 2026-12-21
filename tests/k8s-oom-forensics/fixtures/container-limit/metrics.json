@@ -1,0 +1,4 @@
+{"kind": "PodMetricsList", "apiVersion": "metrics.k8s.io/v1beta1", "items": [
+  {"metadata": {"name": "payments-api-6d8f9c7b5-abcde", "namespace": "shop"}, "timestamp": "2026-01-01T11:59:50Z", "window": "15s",
+   "containers": [{"name": "app", "usage": {"cpu": "180m", "memory": "246784Ki"}}]}
+]}

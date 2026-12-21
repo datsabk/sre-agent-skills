@@ -1,0 +1,6 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "report-gen-58d7c6b4f9-w2e3r.1", "namespace": "shop"}, "type": "Warning", "reason": "Evicted",
+   "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 92160Ki. Container report was using 1843200Ki, request is 256Mi, has larger consumption of memory.",
+   "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "report-gen-58d7c6b4f9-w2e3r"}, "count": 1,
+   "firstTimestamp": "2026-01-01T11:41:00Z", "lastTimestamp": "2026-01-01T11:41:00Z"}
+]}

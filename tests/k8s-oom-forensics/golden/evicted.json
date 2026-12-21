@@ -1,0 +1,62 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "oom.evicted_memory_pressure",
+      "severity": "high",
+      "object": "pod/shop/report-gen-58d7c6b4f9-w2e3r",
+      "title": "Pod was evicted because its node ran low on memory (node-pressure eviction, not a container OOM kill)",
+      "evidence": [
+        "Message: The node was low on resource: memory. Threshold quantity: 100Mi, available: 92160Ki. Container report was using 1843200Ki, request is 256Mi, has larger consumption of memory.",
+        "Node: kind-worker2",
+        "Container report was using 1.7Gi against a request of 256Mi"
+      ],
+      "next_steps": [
+        "The kubelet evicts the pods whose usage most exceeds their memory request first; set the request close to real usage so the scheduler reserves that memory.",
+        "Check the node's memory pressure and what else runs there with the k8s-node-pressure skill."
+      ],
+      "route_to": "k8s-node-pressure",
+      "excerpt": null
+    },
+    {
+      "id": "oom.node_memory_pressure",
+      "severity": "high",
+      "object": "node/kind-worker2",
+      "title": "Node kind-worker2 reports MemoryPressure",
+      "evidence": [
+        "MemoryPressure=True since 2026-01-01T11:38:00Z: kubelet has insufficient memory available",
+        "Allocatable memory: 7.6Gi"
+      ],
+      "next_steps": [
+        "The kubelet is evicting pods on this node; run the k8s-node-pressure skill to see what consumes memory there."
+      ],
+      "route_to": "k8s-node-pressure",
+      "excerpt": null
+    },
+    {
+      "id": "oom.system_oom",
+      "severity": "medium",
+      "object": "node/kind-worker2",
+      "title": "Kernel OOM killer fired on node kind-worker2 (2 time(s))",
+      "evidence": [
+        "Latest: System OOM encountered, victim process: python3, pid: 41234 at 2026-01-01T11:40:30Z"
+      ],
+      "next_steps": [
+        "SystemOOM events mean the node as a whole ran out of memory; check node memory pressure and pods without limits."
+      ],
+      "route_to": "k8s-node-pressure",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 1 pod(s) on 1 node(s).",
+    "Metrics API data was not available, so working-set comparisons were skipped."
+  ],
+  "gaps": []
+}

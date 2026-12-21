@@ -1,0 +1,8 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "search-7b6c5d4e3-r5t6y", "namespace": "shop", "labels": {"app": "search", "pod-template-hash": "7b6c5d4e3"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "search-7b6c5d4e3", "controller": true}]},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker",
+     "containers": [{"name": "app", "image": "ghcr.io/example/search:7.2.0", "resources": {"requests": {"memory": "128Mi"}, "limits": {"memory": "512Mi"}}}]},
+   "status": {"phase": "Running", "qosClass": "Burstable",
+     "containerStatuses": [{"name": "app", "ready": true, "restartCount": 0, "state": {"running": {"startedAt": "2026-01-01T06:00:00Z"}}, "lastState": {}}]}}
+]}

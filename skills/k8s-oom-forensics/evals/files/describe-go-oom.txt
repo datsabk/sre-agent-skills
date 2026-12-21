@@ -1,0 +1,30 @@
+Name:             ingest-6f7a8b9c0-t5y6u
+Namespace:        shop
+Node:             kind-worker/192.0.2.3
+Status:           Running
+Controlled By:    ReplicaSet/ingest-6f7a8b9c0
+Containers:
+  ingest:
+    Image:          ghcr.io/example/ingest:1.8.0
+    State:          Running
+      Started:      Thu, 01 Jan 2026 11:51:02 +0000
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 01 Jan 2026 11:49:40 +0000
+      Finished:     Thu, 01 Jan 2026 11:51:00 +0000
+    Ready:          True
+    Restart Count:  9
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:     100m
+      memory:  64Mi
+    Environment:
+      GOGC:          100
+      BATCH_SIZE:    5000
+QoS Class:       Burstable
+Events:
+  Type     Reason   Age                From     Message
+  ----     ------   ----               ----     -------
+  Warning  BackOff  2m (x30 over 40m)  kubelet  Back-off restarting failed container ingest in pod ingest-6f7a8b9c0-t5y6u_shop

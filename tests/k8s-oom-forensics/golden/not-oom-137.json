@@ -1,0 +1,33 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "oom.not_oom_137",
+      "severity": "medium",
+      "object": "pod/shop/api-5f6d7c8b9-k8s2m container/app",
+      "title": "Exit code 137 without OOMKilled: the container was SIGKILLed, but not for memory",
+      "evidence": [
+        "Last termination: reason=Error exitCode=137; restarts: 4",
+        "Memory limit: 512Mi, request: 256Mi, QoS: Burstable",
+        "Current working set: unknown (metrics API unavailable)"
+      ],
+      "next_steps": [
+        "Exit 137 without the OOMKilled reason usually means a liveness probe kill or an external SIGKILL; run k8s-crashloop-triage."
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 1 pod(s) on 1 node(s).",
+    "Metrics API data was not available, so working-set comparisons were skipped.",
+    "No OOM kills or memory evictions found in the selected pods."
+  ],
+  "gaps": []
+}

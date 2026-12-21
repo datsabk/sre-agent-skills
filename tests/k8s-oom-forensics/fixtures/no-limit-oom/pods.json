@@ -1,0 +1,9 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "batch-import-4f5e6d7c8-b9n8m", "namespace": "shop", "labels": {"app": "batch-import", "pod-template-hash": "4f5e6d7c8"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "batch-import-4f5e6d7c8", "controller": true}]},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker", "containers": [{"name": "importer", "image": "ghcr.io/example/batch-import:2.0.0"}]},
+   "status": {"phase": "Running", "qosClass": "BestEffort",
+     "containerStatuses": [{"name": "importer", "ready": true, "restartCount": 2,
+       "state": {"running": {"startedAt": "2026-01-01T11:45:00Z"}},
+       "lastState": {"terminated": {"exitCode": 137, "reason": "OOMKilled", "startedAt": "2026-01-01T11:20:00Z", "finishedAt": "2026-01-01T11:44:50Z"}}}]}}
+]}

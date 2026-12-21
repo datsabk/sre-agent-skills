@@ -1,0 +1,60 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "oom.near_limit",
+      "severity": "medium",
+      "object": "pod/shop/search-7b6c5d4e3-r5t6y container/app",
+      "title": "Working set is 95% of the memory limit; an OOM kill is likely",
+      "evidence": [
+        "Memory limit: 512Mi, request: 128Mi, QoS: Burstable",
+        "Current working set: 487Mi (95% of the limit)"
+      ],
+      "next_steps": [
+        "Watch the trend; if it keeps growing, raise the limit or fix the leak before the container is killed."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "oom.request_below_usage",
+      "severity": "low",
+      "object": "pod/shop/search-7b6c5d4e3-r5t6y container/app",
+      "title": "Working set (487Mi) is more than twice the memory request (128Mi)",
+      "evidence": [
+        "Memory limit: 512Mi, request: 128Mi, QoS: Burstable",
+        "Current working set: 487Mi (95% of the limit)"
+      ],
+      "next_steps": [
+        "Under node memory pressure the kubelet evicts the pods furthest above their request first; raise the request toward real usage."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "oom.node_overcommitted",
+      "severity": "medium",
+      "object": "node/kind-worker",
+      "title": "Memory limits on node kind-worker add up to 162% of allocatable memory",
+      "evidence": [
+        "Sum of container memory limits (running and pending pods): 13Gi; allocatable: 8Gi"
+      ],
+      "next_steps": [
+        "If several pods peak together the node runs out of memory and pods are killed or evicted; align requests with real usage or spread the workloads."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 1 pod(s) on 1 node(s).",
+    "No OOM kills or memory evictions found in the selected pods."
+  ],
+  "gaps": []
+}

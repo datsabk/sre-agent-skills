@@ -1,0 +1,2 @@
+{"apiVersion": "v1", "kind": "Node", "metadata": {"name": "kind-worker"},
+ "status": {"allocatable": {"memory": "8Gi"}, "conditions": [{"type": "MemoryPressure", "status": "False"}]}}

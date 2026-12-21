@@ -1,0 +1,4 @@
+{"apiVersion": "v1", "kind": "Node", "metadata": {"name": "kind-worker2"},
+ "status": {"allocatable": {"cpu": "4", "memory": "8025424Ki", "pods": "110"},
+   "conditions": [{"type": "MemoryPressure", "status": "True", "reason": "KubeletHasInsufficientMemory", "message": "kubelet has insufficient memory available", "lastTransitionTime": "2026-01-01T11:38:00Z"},
+                  {"type": "Ready", "status": "True"}]}}

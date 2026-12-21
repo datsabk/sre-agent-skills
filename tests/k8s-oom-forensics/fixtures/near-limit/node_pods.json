@@ -1,0 +1,6 @@
+{"kind": "List", "items": [
+  {"metadata": {"name": "search-7b6c5d4e3-r5t6y", "namespace": "shop"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "app", "resources": {"limits": {"memory": "512Mi"}}}]}, "status": {"phase": "Running"}},
+  {"metadata": {"name": "analytics-1", "namespace": "data"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "spark", "resources": {"limits": {"memory": "8Gi"}}}]}, "status": {"phase": "Running"}},
+  {"metadata": {"name": "cache-0", "namespace": "shop"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "redis", "resources": {"limits": {"memory": "4Gi"}}}, {"name": "exporter", "resources": {"limits": {"memory": "512Mi"}}}]}, "status": {"phase": "Running"}},
+  {"metadata": {"name": "old-job-x", "namespace": "data"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "job", "resources": {"limits": {"memory": "16Gi"}}}]}, "status": {"phase": "Succeeded"}}
+]}

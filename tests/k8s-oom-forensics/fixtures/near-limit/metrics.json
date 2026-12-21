@@ -1,0 +1,3 @@
+{"kind": "PodMetricsList", "apiVersion": "metrics.k8s.io/v1beta1", "items": [
+  {"metadata": {"name": "search-7b6c5d4e3-r5t6y", "namespace": "shop"}, "containers": [{"name": "app", "usage": {"cpu": "400m", "memory": "487Mi"}}]}
+]}

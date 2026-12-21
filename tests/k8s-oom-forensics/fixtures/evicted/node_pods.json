@@ -1,0 +1,4 @@
+{"kind": "List", "items": [
+  {"metadata": {"name": "report-gen-58d7c6b4f9-w2e3r", "namespace": "shop"}, "spec": {"nodeName": "kind-worker2", "containers": [{"name": "report", "resources": {"requests": {"memory": "256Mi"}}}]}, "status": {"phase": "Failed"}},
+  {"metadata": {"name": "orders-8a9b0c1d2-zx12c", "namespace": "shop"}, "spec": {"nodeName": "kind-worker2", "containers": [{"name": "app", "resources": {"limits": {"memory": "2Gi"}}}]}, "status": {"phase": "Running"}}
+]}

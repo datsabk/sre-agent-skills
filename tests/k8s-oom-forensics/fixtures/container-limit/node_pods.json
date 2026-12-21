@@ -1,0 +1,5 @@
+{"kind": "List", "items": [
+  {"metadata": {"name": "payments-api-6d8f9c7b5-abcde", "namespace": "shop"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "app", "resources": {"limits": {"memory": "256Mi"}}}]}, "status": {"phase": "Running"}},
+  {"metadata": {"name": "cart-5d4c8b7f6-h2k9p", "namespace": "shop"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "app", "resources": {"limits": {"memory": "512Mi"}}}]}, "status": {"phase": "Running"}},
+  {"metadata": {"name": "search-7b6c5d4e3-r5t6y", "namespace": "shop"}, "spec": {"nodeName": "kind-worker", "containers": [{"name": "app", "resources": {"limits": {"memory": "1Gi"}}}]}, "status": {"phase": "Running"}}
+]}

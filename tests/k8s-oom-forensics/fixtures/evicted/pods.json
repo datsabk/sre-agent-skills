@@ -1,0 +1,10 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"metadata": {"name": "report-gen-58d7c6b4f9-w2e3r", "namespace": "shop", "labels": {"app": "report-gen", "pod-template-hash": "58d7c6b4f9"},
+     "ownerReferences": [{"kind": "ReplicaSet", "name": "report-gen-58d7c6b4f9", "controller": true}]},
+   "spec": {"restartPolicy": "Always", "nodeName": "kind-worker2",
+     "containers": [{"name": "report", "image": "ghcr.io/example/report-gen:0.9.0", "resources": {"requests": {"memory": "256Mi"}}}]},
+   "status": {"phase": "Failed", "qosClass": "Burstable", "reason": "Evicted",
+     "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 92160Ki. Container report was using 1843200Ki, request is 256Mi, has larger consumption of memory.",
+     "containerStatuses": [{"name": "report", "ready": false, "restartCount": 0,
+       "state": {"terminated": {"exitCode": 137, "reason": "Error", "startedAt": "2026-01-01T10:00:00Z", "finishedAt": "2026-01-01T11:41:10Z"}}, "lastState": {}}]}}
+]}

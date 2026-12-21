@@ -1,0 +1,15 @@
+{
+  "tool": "oom-forensics",
+  "title": "OOM forensics",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Analyzed 1 pod(s) on 1 node(s).",
+    "No OOM kills or memory evictions found in the selected pods."
+  ],
+  "gaps": []
+}
