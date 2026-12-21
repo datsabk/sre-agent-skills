@@ -15,7 +15,7 @@
       "evidence": [
         "State: waiting (CrashLoopBackOff), restarts: 6",
         "Last termination: reason=Completed exitCode=0, 4m58s ago",
-        "Ran for 2s before exiting (fails during startup)"
+        "Ran for 2s before exiting"
       ],
       "next_steps": [
         "The main process must stay in the foreground; check for daemonizing flags or a one-shot command.",

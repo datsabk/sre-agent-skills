@@ -17,3 +17,9 @@ All notable changes to this project are documented here. The format follows
 - `install.sh` for Agent Skills clients and a Claude Code plugin marketplace manifest.
 - Read-only RBAC manifest and an opt-in Claude Code hook that blocks mutating commands.
 - Lint, unit (Bash 3.2/5, GNU/BSD, jq 1.6/1.7) and kind integration tests in CI.
+- Fixtures recorded from the kind scenarios (sanitized) with golden replay tests for both skills.
+
+### Fixed
+
+- `k8s-crashloop-triage` no longer shows kubectl's "unable to retrieve container logs" message as a log excerpt; it falls back to the current logs.
+- The "fails during startup" note is no longer added to clean exits (exit code 0).

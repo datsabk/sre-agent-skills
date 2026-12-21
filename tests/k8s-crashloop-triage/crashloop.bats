@@ -62,6 +62,7 @@ triage() { run_skill "$SKILL" crashloop-triage.sh --from-dir "$(fixture "$SKILL"
   triage exit-zero --json
   [ "$status" -eq 1 ]
   assert_finding "$output" crashloop.exit_zero medium
+  echo "$output" | jq -e '[.findings[0].evidence[] | select(contains("fails during startup"))] | length == 0'
   assert_golden "$output" "$SKILL" exit-zero.json
 }
 
