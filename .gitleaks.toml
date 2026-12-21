@@ -1,0 +1,10 @@
+# gitleaks configuration: default rules, plus an allowlist for the synthetic
+# credentials that test log redaction (they are fake and must stay in the tests).
+title = "sre-agent-skills"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic credentials in the redaction tests"
+paths = ['''tests/lib/ro\.bats''']
