@@ -1,0 +1,13 @@
+{
+  "name": "sre-agent-skills",
+  "description": "Read-only, tested Agent Skills for Kubernetes and observability troubleshooting: deterministic diagnostic scripts, a four-layer safety model and published evals.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Abhishek Kothari",
+    "url": "https://github.com/datsabk"
+  },
+  "homepage": "https://github.com/datsabk/sre-agent-skills",
+  "repository": "https://github.com/datsabk/sre-agent-skills",
+  "license": "Apache-2.0",
+  "keywords": ["kubernetes", "sre", "observability", "prometheus", "opentelemetry", "incident-response", "agent-skills", "read-only"]
+}

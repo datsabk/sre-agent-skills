@@ -1,0 +1,23 @@
+{
+  "name": "sre-agent-skills",
+  "owner": {
+    "name": "Abhishek Kothari",
+    "url": "https://github.com/datsabk"
+  },
+  "metadata": {
+    "description": "Read-only, tested Agent Skills for Kubernetes and observability troubleshooting."
+  },
+  "plugins": [
+    {
+      "name": "sre-agent-skills",
+      "source": "./",
+      "description": "Read-only, tested Agent Skills for Kubernetes and observability troubleshooting: deterministic diagnostic scripts, a four-layer safety model and published evals.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Abhishek Kothari"
+      },
+      "license": "Apache-2.0",
+      "keywords": ["kubernetes", "sre", "observability", "agent-skills"]
+    }
+  ]
+}
