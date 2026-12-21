@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# pre-push - block pushes whose commits (diffs, messages, author/committer)
+# contain a term from a private denylist that is never committed.
+# Install with `make hooks`. Denylist: $SRE_AGENT_SKILLS_DENYLIST or
+# ~/.config/sre-agent-skills/denylist.txt (one case-insensitive whole-word term per line).
+set -euo pipefail
+DENYLIST="${SRE_AGENT_SKILLS_DENYLIST:-$HOME/.config/sre-agent-skills/denylist.txt}"
+if [ ! -s "$DENYLIST" ]; then
+  echo "pre-push: no denylist at $DENYLIST; skipping the confidentiality check" >&2
+  exit 0
+fi
+patterns=$(mktemp)
+trap 'rm -f "$patterns"' EXIT
+grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$DENYLIST" >"$patterns" || true
+[ -s "$patterns" ] || exit 0
+
+zero=0000000000000000000000000000000000000000
+hits=0
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  if git log -p --format='commit %H%nAuthor: %an <%ae>%nCommitter: %cn <%ce>%n%n%B' "$range" |
+    grep -n -i -w -F -f "$patterns"; then
+    hits=1
+  fi
+done
+if [ "$hits" = 1 ]; then
+  echo "pre-push: blocked: the lines above match terms in $DENYLIST" >&2
+  exit 1
+fi
+exit 0

@@ -8,7 +8,7 @@ export TEST_BASH
 
 UNIT_DIRS := $(wildcard tests/lib tests/lint tests/install tests/extras) $(wildcard $(addprefix tests/,$(SKILLS)))
 
-.PHONY: help sync check-sync lint unit test integration record hooks
+.PHONY: help sync check-sync lint unit test integration record hooks sweep
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
@@ -35,3 +35,6 @@ record: ## Re-record fixtures from the kind scenarios
 
 hooks: ## Install the local pre-push denylist hook
 	@ln -sf ../../tools/dev/pre-push .git/hooks/pre-push && echo "installed .git/hooks/pre-push"
+
+sweep: ## Check files and history against your private denylist
+	@tools/dev/sweep.sh
