@@ -1,0 +1,22 @@
+name: New skill proposal
+description: Propose a new troubleshooting skill.
+labels: [new-skill]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem it diagnoses
+      description: The symptoms a user would describe to an agent.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Read-only evidence it would collect
+      description: Which kubectl reads or HTTP GETs, and what they reveal.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it on kind

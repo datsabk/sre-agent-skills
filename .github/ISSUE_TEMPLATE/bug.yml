@@ -1,0 +1,24 @@
+name: Bug report
+description: A script, the installer or the tooling does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command you ran and its output (remove anything sensitive).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, bash --version, jq --version, kubectl version --client
+    validations:
+      required: true

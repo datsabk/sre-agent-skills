@@ -20,6 +20,8 @@ kubectl -n kube-system patch deployment metrics-server --type=json \
   -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
 kubectl -n kube-system rollout status deployment/metrics-server --timeout=180s
 
+kubectl apply -f "$ROOT/rbac/sre-agent-readonly.yaml"
+
 for dir in "$ROOT"/scenarios/*/; do
   [ -d "$dir" ] || continue
   kubectl apply -f "$dir"

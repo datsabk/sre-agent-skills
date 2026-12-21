@@ -6,7 +6,7 @@ BATS ?= bats
 TEST_BASH ?= bash
 export TEST_BASH
 
-UNIT_DIRS := $(wildcard tests/lib tests/lint tests/install) $(wildcard $(addprefix tests/,$(SKILLS)))
+UNIT_DIRS := $(wildcard tests/lib tests/lint tests/install tests/extras) $(wildcard $(addprefix tests/,$(SKILLS)))
 
 .PHONY: help sync check-sync lint unit test integration record hooks
 

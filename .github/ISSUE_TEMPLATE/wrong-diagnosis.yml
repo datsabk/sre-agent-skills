@@ -1,0 +1,37 @@
+name: Wrong diagnosis
+description: A skill classified a failure incorrectly or missed it.
+labels: [wrong-diagnosis]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - k8s-crashloop-triage
+        - k8s-oom-forensics
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the skill reported
+    validations:
+      required: true
+  - type: textarea
+    id: truth
+    attributes:
+      label: What was actually wrong
+    validations:
+      required: true
+  - type: textarea
+    id: capture
+    attributes:
+      label: Sanitized capture
+      description: Run the script with `--save-dir ./capture`, review the files (they are sanitized but check anyway), and attach them as a zip.
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Confidentiality
+      options:
+        - label: I removed company, customer and cluster-specific names from anything attached.
+          required: true
