@@ -63,7 +63,7 @@ setup() {
 
 @test "live: works under the read-only identity without data gaps" {
   local token server ca kc="$BATS_TEST_TMPDIR/ro.kubeconfig"
-  token=$(kubectl -n sre-agent create token sre-agent --duration=10m)
+  token=$(kubectl -n sre-agent create token sre-agent --duration=1h)
   server=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
   ca=$(kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.certificate-authority-data}')
   printf '%s' "$ca" | base64 -d >"$BATS_TEST_TMPDIR/ca.crt" 2>/dev/null || printf '%s' "$ca" | base64 -D >"$BATS_TEST_TMPDIR/ca.crt"
