@@ -100,13 +100,35 @@ jobs:
       - name: Ensure jq (Linux)
         if: runner.os == 'Linux'
         run: command -v jq || { sudo apt-get update -qq && sudo apt-get install -y -qq jq; }
+      - name: Install promtool (Linux)
+        if: runner.os == 'Linux'
+        env:
+          PROMETHEUS_VERSION: "3.17.0"
+        run: |
+          base="https://github.com/prometheus/prometheus/releases/download/v${PROMETHEUS_VERSION}"
+          dir="prometheus-${PROMETHEUS_VERSION}.linux-amd64"
+          tarball="$dir.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" "$base/$tarball"
+          curl -sSfL -o "$RUNNER_TEMP/sha256sums.txt" "$base/sha256sums.txt"
+          (cd "$RUNNER_TEMP" && grep " $tarball\$" sha256sums.txt | sha256sum -c -)
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$HOME/.local/bin" --strip-components=1 "$dir/promtool"
+          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
       - name: Tool versions
         run: |
           "$TEST_BASH" --version | head -1
           jq --version
           bats --version
+          if command -v promtool >/dev/null; then promtool --version | head -1; fi
       - name: Unit tests
         run: make unit 2>&1 | tee "$RUNNER_TEMP/unit.tap"
+      - name: promtool tests ran (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if grep 'skip promtool is not installed' "$RUNNER_TEMP/unit.tap"; then
+            echo "::error::promtool tests were skipped on Linux, where promtool is installed"
+            exit 1
+          fi
       - name: Annotate failures
         if: failure()
         run: tools/dev/tap-annotate.sh "$RUNNER_TEMP/unit.tap"
