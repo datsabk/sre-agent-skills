@@ -12,7 +12,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.21.0",
+    "@anthropic-ai/sdk": "1.23.0",
     "agent-skills-eval": "0.1.1"
   }
 }
