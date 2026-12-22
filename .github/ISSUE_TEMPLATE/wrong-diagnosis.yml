@@ -9,6 +9,16 @@ body:
       options:
         - k8s-crashloop-triage
         - k8s-oom-forensics
+        - k8s-pdb-drain-readiness
+        - k8s-pending-pod-scheduling
+        - k8s-node-pressure
+        - k8s-service-connectivity
+        - k8s-rbac-audit
+        - promql-cardinality-audit
+        - prometheus-alert-rule-review
+        - slo-burn-rate-alerts
+        - otel-collector-debugging
+        - blameless-postmortem
     validations:
       required: true
   - type: textarea

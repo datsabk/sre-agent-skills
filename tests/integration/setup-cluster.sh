@@ -23,8 +23,12 @@ kubectl wait --for=condition=Available apiservice/v1beta1.metrics.k8s.io --timeo
 
 kubectl apply -f "$ROOT/rbac/sre-agent-readonly.yaml"
 
-for dir in "$ROOT"/scenarios/*/; do
-  [ -d "$dir" ] || continue
-  kubectl apply -f "$dir"
+for f in "$ROOT"/scenarios/*/scenario.yaml; do
+  [ -e "$f" ] || continue
+  kubectl apply -f "$f"
+done
+for f in "$ROOT"/scenarios/*/compose.yaml; do
+  [ -e "$f" ] || continue
+  docker compose -f "$f" up -d --wait --wait-timeout 240
 done
 echo "cluster ready: $ctx"

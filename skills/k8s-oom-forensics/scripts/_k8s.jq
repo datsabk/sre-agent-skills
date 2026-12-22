@@ -37,13 +37,14 @@ def mem_bytes:
   if . == null then null
   elif type == "number" then .
   else
+    # jq 1.6 drops named groups that matched the empty string, hence `.u // ""`.
     (capture("^(?<n>[0-9]+(\\.[0-9]+)?)(?<u>[A-Za-z]*)$") // null) as $c
     | if $c == null then null
       else
         ({"": 1, "m": 0.001, "k": 1000, "K": 1000, "M": 1000000, "G": 1000000000,
           "T": 1000000000000, "P": 1000000000000000,
           "Ki": 1024, "Mi": 1048576, "Gi": 1073741824, "Ti": 1099511627776,
-          "Pi": 1125899906842624}[$c.u]) as $mult
+          "Pi": 1125899906842624}[$c.u // ""]) as $mult
         | if $mult == null then null else ($c.n | tonumber) * $mult end
       end
   end;
@@ -55,6 +56,31 @@ def human_bytes:
   elif . >= 1048576 then "\(. / 1048576 | floor)Mi"
   elif . >= 1024 then "\(. / 1024 | floor)Ki"
   else "\(. | floor)B"
+  end;
+
+# Kubernetes CPU quantity -> millicores (number), or null when unparseable.
+# Accepts cores ("1", "1.5"), millicores ("250m"), and the metrics API's
+# micro- and nanocores ("500u", "123456789n").
+def cpu_milli:
+  if . == null then null
+  elif type == "number" then . * 1000
+  else
+    # jq 1.6 drops named groups that matched the empty string, hence `.u // ""`.
+    (capture("^(?<n>[0-9]+(\\.[0-9]+)?)(?<u>[mun]?)$") // null) as $c
+    | ($c.u // "") as $u
+    | if $c == null then null
+      elif $u == "" then ($c.n | tonumber) * 1000
+      elif $u == "m" then ($c.n | tonumber)
+      elif $u == "u" then ($c.n | tonumber) / 1000
+      else ($c.n | tonumber) / 1000000
+      end
+  end;
+
+# Millicores -> "250m" below one core, otherwise cores with one decimal ("1.5").
+def human_cpu:
+  if . == null then "n/a"
+  elif . >= 1000 then "\((. / 100 | floor) / 10)"
+  else "\(. | floor)m"
   end;
 
 # Integer percentage of $part in $whole, or null.
@@ -105,3 +131,63 @@ def last_lines($n):
 def finding($id; $severity; $object; $title; $evidence; $next; $route):
   {id: $id, severity: $severity, object: $object, title: $title,
    evidence: $evidence, next_steps: $next, route_to: $route, excerpt: null};
+
+# LabelSelector (matchLabels + matchExpressions) against a label map.
+# A null selector matches nothing; an empty selector ({}) matches everything.
+def selector_matches($labels):
+  if . == null then false
+  else
+    ($labels // {}) as $l
+    | ((.matchLabels // {}) | to_entries | all(. as $e | $l[$e.key] == $e.value))
+      and ((.matchExpressions // []) | all(
+        . as $x
+        | if $x.operator == "In" then ($l | has($x.key)) and ((($x.values // []) | index($l[$x.key])) != null)
+          elif $x.operator == "NotIn" then (($l | has($x.key)) | not) or ((($x.values // []) | index($l[$x.key])) == null)
+          elif $x.operator == "Exists" then ($l | has($x.key))
+          elif $x.operator == "DoesNotExist" then ($l | has($x.key) | not)
+          else false
+          end))
+  end;
+
+# Plain map selector (Service .spec.selector). Empty or null selects nothing,
+# because such a Service gets no automatic endpoints.
+def map_selector_matches($labels):
+  if . == null or . == {} then false
+  else to_entries | all(. as $e | ($labels // {})[$e.key] == $e.value)
+  end;
+
+# Requests of one container: {cpu: millicores, mem: bytes}, missing values as 0.
+def container_requests:
+  {cpu: (((.resources.requests.cpu // null) | cpu_milli) // 0),
+   mem: (((.resources.requests.memory // null) | mem_bytes) // 0)};
+
+# Effective scheduling request of a pod: max(sum of app containers and native
+# sidecars, largest regular init container) plus pod overhead.
+def pod_requests:
+  ([(.spec.containers // [])[] | container_requests]
+   + [(.spec.initContainers // [])[] | select(.restartPolicy == "Always") | container_requests]) as $run
+  | ([(.spec.initContainers // [])[] | select(.restartPolicy != "Always") | container_requests]) as $init
+  | {cpu: (([($run | map(.cpu) | add // 0), ($init | map(.cpu) | max // 0)] | max)
+            + (((.spec.overhead.cpu // null) | cpu_milli) // 0)),
+     mem: (([($run | map(.mem) | add // 0), ($init | map(.mem) | max // 0)] | max)
+            + (((.spec.overhead.memory // null) | mem_bytes) // 0))};
+
+# A pod that still holds node resources (not Succeeded or Failed).
+def is_active_pod:
+  (.status.phase // "") as $ph | ($ph != "Succeeded" and $ph != "Failed");
+
+# A node condition object by type, or null.
+def node_condition($type):
+  ((.status.conditions // []) | map(select(.type == $type)) | first) // null;
+
+# Does one toleration (input) tolerate $taint ({key, value, effect})?
+def tolerates($taint):
+  (.operator // "Equal") as $op
+  | (if $op == "Exists" then ((.key // "") == "" or .key == $taint.key)
+     else (.key == $taint.key and (.value // "") == ($taint.value // ""))
+     end)
+    and ((.effect // "") == "" or .effect == $taint.effect);
+
+# Is the taint (input) tolerated by any of $tolerations?
+def taint_tolerated($tolerations):
+  . as $t | any(($tolerations // [])[]; tolerates($t));

@@ -48,6 +48,20 @@ Rules: Bash 3.2 compatible, no GNU-only flags, every cluster call through `kro`/
 HTTP call through `http_get`/`collect_http*`. In replay mode (`--from-dir`) the same `collect*`
 calls read files instead, so one code path serves live runs, tests and evals.
 
+| Helper | Capture |
+|---|---|
+| `collect NAME ARGS...` / `collect_opt` | `kubectl ARGS` JSON (required / optional: failure becomes a data gap) |
+| `collect_append NAME ARGS...` | Several `kubectl` calls merged into one List (for example pods per node) |
+| `collect_logs KEY ARGS...` | Redacted `kubectl logs` text into `logs.json[KEY]` |
+| `collect_http NAME URL` / `collect_http_opt` | JSON from an HTTP GET (Prometheus API) |
+| `collect_http_text NAME URL` | Text body from an HTTP GET (for example `/metrics`), stored as a JSON string |
+| `collect_files NAME PATH...` | Local YAML/JSON inputs as `[{path, docs: [...]}]` (YAML needs mikefarah yq v4) |
+| `collect_text NAME PATH` | A local text file (for example a postmortem draft) as a JSON string |
+| `ro_default NAME JSON` | Create a capture with a default when nothing collected it |
+
+Also available: `ro_require CMD HINT` (exit 2 if a tool is missing), `ro_urlencode STRING`
+(query parameters), and `RO_NEEDS_KUBECTL=0` before `ro_init` for skills that never call kubectl.
+
 ## The analysis program
 
 `<name>.jq` starts with `include "_k8s";`, reads each capture as `$name[0]`, uses `$now` for every
@@ -60,7 +74,15 @@ time calculation, and outputs `{title, findings, notes}`. Each finding is
   change is phrased as "Proposed (HUMAN-RUN): ..." with blast radius and rollback.
 - `route_to` names a sibling skill when the problem belongs there.
 
-Stay on jq 1.6: no builtins added later, no `walk`, and only integers or strings in output.
+Stay on jq 1.6: no builtins added later (`pick`, `abs`, `toarray`, `trim`, `ltrimstr`-on-non-strings,
+`add(f)`, `getpath` with `?//`), always write the `else` branch of `if` (jq 1.6 requires it), no `walk`,
+and only integers or strings in output (no floats).
+
+Shared helpers in `_k8s.jq` include `items`, `ts_epoch`, `age($now)`, `human_duration`, `mem_bytes`,
+`human_bytes`, `cpu_milli`, `human_cpu`, `pct($a; $b)`, `container_views`, `container_requests`,
+`pod_requests`, `pod_ref`, `owner_workload`, `is_active_pod`, `node_condition($type)`,
+`selector_matches($labels)`, `map_selector_matches($labels)`, `taint_tolerated($tolerations)`,
+`events_for($kind; $ns; $name)`, `event_time`, `event_count`, `last_lines($n)` and `finding(...)`.
 
 ## Tests
 
@@ -68,7 +90,17 @@ Stay on jq 1.6: no builtins added later, no `walk`, and only integers or strings
    Prefer recordings from kind (`make record`); synthetic ones set `"synthetic": true`.
 2. Write bats tests that assert finding ids and key evidence, then lock the full output with
    `assert_golden` (`UPDATE_GOLDEN=1 bats tests/<name>` after reviewing the output).
-3. If the failure can be reproduced, add `scenarios/<name>/` and a live test in `tests/integration/`.
+3. If the failure can be reproduced, add a scenario and a live test in `tests/integration/<name>.bats`:
+
+| File in `scenarios/<name>/` | Purpose |
+|---|---|
+| `scenario.yaml` | Kubernetes manifests applied to the kind cluster (use a dedicated `sre-<short>` namespace) |
+| `compose.yaml` | A Docker Compose stack started next to the cluster (Prometheus, collectors); publish ports on localhost |
+| `wait.sh` | Blocks until the scenario reached the state the tests expect (uses `tests/integration/integration_helpers.bash`) |
+| `record.args` | Lines of `<fixture-name> <script> <args...>`; `make record` writes `tests/<name>/fixtures/recorded-<fixture-name>/` |
+
+The kind cluster is shared by every skill: never taint, cordon or drain nodes in a scenario, and
+keep resource requests small.
 
 ## Evals
 

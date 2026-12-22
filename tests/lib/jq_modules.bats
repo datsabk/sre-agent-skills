@@ -128,3 +128,53 @@ jqk() { run --separate-stderr jq -nr -L "$REPO_ROOT/lib" "include \"_k8s\"; $1";
   [ "$(jq -c . "$BATS_TEST_TMPDIR/saved/pods.json")" = '{"metadata":{"name":"p"}}' ]
   jq -e '.captured_at == "2026-01-01T12:00:00Z" and .context == "redacted-context" and .tool == "demo"' "$BATS_TEST_TMPDIR/saved/meta.json"
 }
+
+@test "cpu_milli and human_cpu" {
+  jqk '["250m", "1", "1.5", "123456789n", "500u", null, "bogus"] | map(cpu_milli) | map(tostring) | join(",")'
+  [ "$output" = "250,1000,1500,123.456789,0.5,null,null" ]
+  jqk '[250, 1000, 1500, 4000] | map(human_cpu) | join(",")'
+  [ "$output" = "250m,1,1.5,4" ]
+}
+
+@test "selector_matches implements matchLabels and every matchExpressions operator" {
+  jqk '{app: "web", tier: "fe"} as $l | [
+    ({matchLabels: {app: "web"}} | selector_matches($l)),
+    ({matchLabels: {app: "api"}} | selector_matches($l)),
+    ({} | selector_matches($l)),
+    (null | selector_matches($l)),
+    ({matchExpressions: [{key: "tier", operator: "In", values: ["fe", "be"]}]} | selector_matches($l)),
+    ({matchExpressions: [{key: "tier", operator: "NotIn", values: ["fe"]}]} | selector_matches($l)),
+    ({matchExpressions: [{key: "zone", operator: "NotIn", values: ["a"]}]} | selector_matches($l)),
+    ({matchExpressions: [{key: "app", operator: "Exists"}]} | selector_matches($l)),
+    ({matchExpressions: [{key: "app", operator: "DoesNotExist"}]} | selector_matches($l))
+  ] | map(tostring) | join(",")'
+  [ "$output" = "true,false,true,false,true,false,true,true,false" ]
+}
+
+@test "map_selector_matches treats an empty Service selector as matching nothing" {
+  jqk '{app: "web"} as $l | [({app: "web"} | map_selector_matches($l)), ({app: "api"} | map_selector_matches($l)), ({} | map_selector_matches($l)), (null | map_selector_matches($l))] | map(tostring) | join(",")'
+  [ "$output" = "true,false,false,false" ]
+}
+
+@test "pod_requests sums app containers and native sidecars, takes the max with init containers, adds overhead" {
+  jqk '{spec: {containers: [{resources: {requests: {cpu: "250m", memory: "128Mi"}}}, {resources: {requests: {cpu: "250m"}}}],
+          initContainers: [{resources: {requests: {cpu: "2", memory: "64Mi"}}}, {restartPolicy: "Always", resources: {requests: {cpu: "100m", memory: "32Mi"}}}],
+          overhead: {cpu: "10m"}}} | pod_requests | "\(.cpu) \(.mem)"'
+  [ "$output" = "2010 167772160" ]
+}
+
+@test "is_active_pod, node_condition and taint toleration" {
+  jqk '[({status: {phase: "Running"}} | is_active_pod), ({status: {phase: "Succeeded"}} | is_active_pod)] | map(tostring) | join(",")'
+  [ "$output" = "true,false" ]
+  jqk '{status: {conditions: [{type: "Ready", status: "True"}, {type: "DiskPressure", status: "False"}]}} | node_condition("DiskPressure").status'
+  [ "$output" = "False" ]
+  jqk '{key: "dedicated", value: "gpu", effect: "NoSchedule"} as $t | [
+    ($t | taint_tolerated([{key: "dedicated", operator: "Equal", value: "gpu", effect: "NoSchedule"}])),
+    ($t | taint_tolerated([{key: "dedicated", operator: "Exists"}])),
+    ($t | taint_tolerated([{operator: "Exists"}])),
+    ($t | taint_tolerated([{key: "dedicated", value: "cpu"}])),
+    ($t | taint_tolerated([{key: "dedicated", operator: "Exists", effect: "NoExecute"}])),
+    ($t | taint_tolerated(null))
+  ] | map(tostring) | join(",")'
+  [ "$output" = "true,true,true,false,false,false" ]
+}

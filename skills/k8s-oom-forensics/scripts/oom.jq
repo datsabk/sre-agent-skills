@@ -12,7 +12,7 @@ def jvm_heap($opts):
   else
     {xmx: (($opts | capture("-Xmx(?<n>[0-9]+)(?<u>[kKmMgG]?)")) // null
            | if . == null then null
-             else (.n | tonumber) * ({"": 1, "k": 1024, "K": 1024, "m": 1048576, "M": 1048576, "g": 1073741824, "G": 1073741824}[.u])
+             else (.n | tonumber) * ({"": 1, "k": 1024, "K": 1024, "m": 1048576, "M": 1048576, "g": 1073741824, "G": 1073741824}[.u // ""])
              end),
      ram_pct: (($opts | capture("MaxRAMPercentage=(?<p>[0-9.]+)")) // null
                | if . == null then null else (.p | tonumber) end)}
