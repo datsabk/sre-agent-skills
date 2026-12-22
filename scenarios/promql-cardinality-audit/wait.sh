@@ -25,3 +25,6 @@ wait_for_query() {
 wait_for_query 'count({job="avalanche"}) > 10000'
 wait_for_query 'rate(prometheus_tsdb_head_series_created_total[1h]) > 0'
 wait_for_query 'sum(scrape_samples_post_metric_relabeling{job="avalanche"}) > 10000'
+# Churn is only reported once avalanche rotated its series (--series-interval=60):
+# the head then still holds the previous generation, which is no longer scraped.
+wait_for_query 'max(prometheus_tsdb_head_series) > 1.25 * sum(scrape_samples_post_metric_relabeling)'
