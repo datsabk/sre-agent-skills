@@ -79,7 +79,7 @@ def parse_sched:
     | if $m == null then {total: null, reasons: [{count: null, reason: $parts.head, category: ($parts.head | reason_category)}], preemption: $parts.pre}
       else
         ($m.total | tonumber) as $total
-        | ($m.rest | sub("^ +"; "") | sub("[. ]+$"; "")) as $body
+        | (($m.rest // "") | sub("^ +"; "") | sub("[. ]+$"; "")) as $body
         | [$body | match("(?:^|, )([0-9]+) (.+?)(?=, [0-9]+ |$)"; "g") | {count: (.captures[0].string | tonumber), reason: .captures[1].string}] as $rs
         | {total: $total,
            reasons: ((if ($rs | length) > 0 then $rs elif $body != "" then [{count: $total, reason: $body}] else [] end)
@@ -297,7 +297,7 @@ def create_failure($msg):
     (($msg | capture("exceeded quota: (?<quota>[^,]+), requested: (?<requested>.*?), used: (?<used>.*?), limited: (?<limited>.*)$")) // {}) as $q
     | {id: "pending.quota_exceeded", quota: ($q.quota // null),
        title: "Pods cannot be created: ResourceQuota \($q.quota // "?") is used up",
-       extra: (if $q.quota then ["Requested \($q.requested), used \($q.used), limit \($q.limited)"] else [] end),
+       extra: (if $q.quota then ["Requested \($q.requested // ""), used \($q.used // ""), limit \($q.limited // "")"] else [] end),
        next: ["Free quota (scale down or delete unused workloads) or ask the namespace owner to raise the quota; the controller retries on its own once there is room.",
               "Proposed (HUMAN-RUN), by the namespace owner: raise spec.hard of ResourceQuota \($q.quota // "<quota>") in source control (or kubectl edit resourcequota \($q.quota // "<quota>") -n <namespace>). Blast radius: the namespace can consume more cluster capacity. Rollback: restore the previous spec.hard values."]}
   elif ($msg | test("failed quota: .*must specify")) then
