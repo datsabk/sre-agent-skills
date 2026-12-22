@@ -25,23 +25,24 @@ setup() {
 }
 
 # stderr is kept out of $output: kubectl warns "resource 'nodes' is not namespace
-# scoped" there for cluster-scoped resources.
+# scoped" there for cluster-scoped resources. Subresources need --subresource:
+# "nodes/proxy" would mean the node named "proxy".
 can_i() { run --separate-stderr kubectl auth can-i "$@"; }
 
 @test "read-only identity is denied writes, exec, proxies and Secrets" {
-  for args in "get secrets -A" "list secrets -n sre-crashloop" "create pods/exec -n sre-crashloop" "get nodes/proxy" \
-    "delete pods -n sre-crashloop" "patch deployments -n sre-crashloop" "create serviceaccounts/token -n sre-agent" "impersonate users"; do
+  for args in "get secrets -A" "list secrets -n sre-crashloop" "create pods --subresource=exec -n sre-crashloop" "get nodes --subresource=proxy" \
+    "delete pods -n sre-crashloop" "patch deployments -n sre-crashloop" "create serviceaccounts --subresource=token -n sre-agent" "impersonate users"; do
     # shellcheck disable=SC2086
     can_i $args
-    [ "$output" = "no" ] || { echo "allowed: $args"; return 1; }
+    [ "$output" = "no" ] || { echo "allowed: $args -> $output"; return 1; }
   done
 }
 
 @test "read-only identity can read what the skills need" {
-  for args in "list pods -A" "get pods/log -n sre-crashloop" "list events -n default" "list nodes" "list pods.metrics.k8s.io -n sre-oom"; do
+  for args in "list pods -A" "get pods --subresource=log -n sre-crashloop" "list events -n default" "list nodes" "list pods.metrics.k8s.io -n sre-oom"; do
     # shellcheck disable=SC2086
     can_i $args
-    [ "$output" = "yes" ] || { echo "denied: $args"; return 1; }
+    [ "$output" = "yes" ] || { echo "denied: $args -> $output"; return 1; }
   done
 }
 
