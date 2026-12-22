@@ -1,0 +1,36 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:15:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:15:00Z",
+      "message": "invalid capacity 0 on image filesystem",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:15:00Z",
+        "name": "worker-1.18f3k1",
+        "namespace": "default"
+      },
+      "reason": "InvalidDiskCapacity",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

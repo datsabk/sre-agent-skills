@@ -1,0 +1,101 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "metadata": {
+        "name": "local-pv-worker-1"
+      },
+      "spec": {
+        "capacity": {
+          "storage": "10Gi"
+        },
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "persistentVolumeReclaimPolicy": "Retain",
+        "storageClassName": "local-ssd",
+        "volumeMode": "Filesystem",
+        "local": {
+          "path": "/mnt/disks/ssd1"
+        },
+        "claimRef": {
+          "kind": "PersistentVolumeClaim",
+          "namespace": "shop",
+          "name": "data-orders-db-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "worker-1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "phase": "Bound"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "metadata": {
+        "name": "local-pv-worker-2"
+      },
+      "spec": {
+        "capacity": {
+          "storage": "10Gi"
+        },
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "persistentVolumeReclaimPolicy": "Retain",
+        "storageClassName": "local-ssd",
+        "volumeMode": "Filesystem",
+        "local": {
+          "path": "/mnt/disks/ssd1"
+        },
+        "claimRef": {
+          "kind": "PersistentVolumeClaim",
+          "namespace": "shop",
+          "name": "data-orders-db-1"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "worker-2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "phase": "Bound"
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

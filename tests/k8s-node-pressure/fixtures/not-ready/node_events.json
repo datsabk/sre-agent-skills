@@ -1,0 +1,142 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:51:52Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:51:52Z",
+      "message": "Node worker-1 status is now: NodeNotReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:51:52Z",
+        "name": "worker-1.18f3b1",
+        "namespace": "default"
+      },
+      "reason": "NodeNotReady",
+      "reportingComponent": "node-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "node-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:46:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:46:00Z",
+      "message": "Node worker-2 status is now: NodeNotReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:46:00Z",
+        "name": "worker-2.18f3b2",
+        "namespace": "default"
+      },
+      "reason": "NodeNotReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-2",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:46:03Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:46:03Z",
+      "message": "Node worker-2 status is now: NodeNotReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:46:03Z",
+        "name": "worker-2.18f3b3",
+        "namespace": "default"
+      },
+      "reason": "NodeNotReady",
+      "reportingComponent": "node-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "node-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:20:05Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:40:10Z",
+      "message": "Node worker-3 status is now: NodeNotReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:20:05Z",
+        "name": "worker-3.18f3b4",
+        "namespace": "default"
+      },
+      "reason": "NodeNotReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-3",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-3"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:21:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:41:30Z",
+      "message": "Node worker-3 status is now: NodeReady",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:21:00Z",
+        "name": "worker-3.18f3b5",
+        "namespace": "default"
+      },
+      "reason": "NodeReady",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-3",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-3"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

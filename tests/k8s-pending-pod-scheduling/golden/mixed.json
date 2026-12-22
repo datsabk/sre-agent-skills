@@ -1,0 +1,110 @@
+{
+  "tool": "pending-pods",
+  "title": "Pending pod scheduling",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "pending.scheduling_gated",
+      "severity": "medium",
+      "object": "pod/shop/batch-import-x7k2p",
+      "title": "Pod has scheduling gates, so the scheduler does not consider it yet",
+      "evidence": [
+        "schedulingGates: example.com/queue",
+        "PodScheduled: SchedulingGated Scheduling is blocked due to non-empty scheduling gates"
+      ],
+      "next_steps": [
+        "The controller that added the gate (queueing, quota or provisioning system) must remove it; find it from the gate name and check its logs.",
+        "Removing a gate by hand bypasses that controller; leave it to the owner of the gate."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.untolerated_taint",
+      "severity": "high",
+      "object": "pod/shop/edge-proxy-8d9e0f1a2-c3v4b",
+      "title": "Nodes carry taints the pod does not tolerate",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) didn't have free ports for the requested pod ports, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Node control-plane: node-role.kubernetes.io/control-plane:NoSchedule",
+        "Node worker-2: dedicated=gpu:NoSchedule",
+        "Pod tolerations (besides the defaults): none"
+      ],
+      "next_steps": [
+        "Add a matching toleration only if the pod is meant for those nodes (dedicated pools); otherwise the pod needs untainted nodes."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.host_port_conflict",
+      "severity": "high",
+      "object": "pod/shop/edge-proxy-8d9e0f1a2-c3v4b",
+      "title": "The pod's hostPort is already taken on the candidate nodes",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) didn't have free ports for the requested pod ports, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Pod hostPorts: 8080/TCP",
+        "Used on worker-1 by shop/edge-proxy-old-4e5f6"
+      ],
+      "next_steps": [
+        "Drop hostPort unless it is required (use a Service), or run at most one such pod per node (a DaemonSet)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.untolerated_taint",
+      "severity": "high",
+      "object": "pod/shop/web-spread-9a0b1c2d3-n5m6l",
+      "title": "Nodes carry taints the pod does not tolerate",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) didn't match pod topology spread constraints (missing required label), 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Node control-plane: node-role.kubernetes.io/control-plane:NoSchedule",
+        "Node worker-2: dedicated=gpu:NoSchedule",
+        "Pod tolerations (besides the defaults): none"
+      ],
+      "next_steps": [
+        "Add a matching toleration only if the pod is meant for those nodes (dedicated pools); otherwise the pod needs untainted nodes."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.topology_spread",
+      "severity": "high",
+      "object": "pod/shop/web-spread-9a0b1c2d3-n5m6l",
+      "title": "Topology spread constraints cannot be satisfied",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) didn't match pod topology spread constraints (missing required label), 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Constraint: topologyKey=topology.kubernetes.io/zone maxSkew=1 whenUnsatisfiable=DoNotSchedule; nodes without the label: control-plane, worker-1, worker-2"
+      ],
+      "next_steps": [
+        "Label every node with the topology key, raise maxSkew, or use whenUnsatisfiable: ScheduleAnyway if spreading is a preference."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.scheduled_not_started",
+      "severity": "medium",
+      "object": "pod/shop/api-1a2b3c4d5-r7t8y",
+      "title": "Pod is already scheduled to worker-1; it is Pending because its containers have not started",
+      "evidence": [
+        "Container app: waiting (ImagePullBackOff)"
+      ],
+      "next_steps": [
+        "This is not a scheduling problem: image pulls, volume mounts or init containers hold it. Run the k8s-crashloop-triage skill."
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 4 Pending pod(s) against 3 node(s); 4 object(s) need attention."
+  ],
+  "gaps": []
+}

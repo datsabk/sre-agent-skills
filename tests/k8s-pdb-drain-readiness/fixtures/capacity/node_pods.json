@@ -1,0 +1,1154 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kube-apiserver-control-plane",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "component": "kube-apiserver",
+          "tier": "control-plane"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "name": "control-plane",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ],
+        "annotations": {
+          "kubernetes.io/config.mirror": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "kubernetes.io/config.source": "file"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.k8s.io/kube-apiserver:v1.37.0",
+            "resources": {
+              "requests": {
+                "cpu": "250m"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "control-plane"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "registry.k8s.io/kube-apiserver:v1.37.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kube-proxy-4kq7x",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "k8s-app": "kube-proxy"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "kube-proxy",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "resources": {}
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "control-plane"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kube-proxy-8hz2m",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "k8s-app": "kube-proxy"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "kube-proxy",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "resources": {}
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kube-proxy-p3v9t",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "k8s-app": "kube-proxy"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "kube-proxy",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "resources": {}
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-2"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "training-2b3c4d5e6-k1l2m",
+        "namespace": "ml",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "training",
+          "pod-template-hash": "2b3c4d5e6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "training-2b3c4d5e6",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/training:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "3",
+                "memory": "8Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-2"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/training:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "batch-6f7a8b9c0-a1s2d",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "batch",
+          "pod-template-hash": "6f7a8b9c0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "batch-6f7a8b9c0",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/batch:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "1500m",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/batch:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "batch-6f7a8b9c0-f3g4h",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "batch",
+          "pod-template-hash": "6f7a8b9c0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "batch-6f7a8b9c0",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/batch:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "1500m",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/batch:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "api-7c8d9e0f1-j5k6l",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "7c8d9e0f1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "api-7c8d9e0f1",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/api:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/api:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "api-7c8d9e0f1-z7x8c",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "api",
+          "pod-template-hash": "7c8d9e0f1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "api-7c8d9e0f1",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/api:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/api:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reports-8e9f0a1b2-v9b0n",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "reports",
+          "pod-template-hash": "8e9f0a1b2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reports-8e9f0a1b2",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/reports:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "200m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1",
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "In",
+                      "values": [
+                        "worker-1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/reports:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reports-8e9f0a1b2-m3q4w",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T09:00:00Z",
+        "labels": {
+          "app": "reports",
+          "pod-template-hash": "8e9f0a1b2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reports-8e9f0a1b2",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/reports:1.0.0",
+            "resources": {
+              "requests": {
+                "cpu": "200m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "serviceAccountName": "default",
+        "schedulerName": "default-scheduler",
+        "priority": 0,
+        "enableServiceLinks": true,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "tolerations": [
+          {
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          },
+          {
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "effect": "NoExecute",
+            "tolerationSeconds": 300
+          }
+        ],
+        "nodeName": "worker-1",
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "In",
+                      "values": [
+                        "worker-1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True"
+          },
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "hostIP": "10.0.0.11",
+        "podIP": "10.244.1.10",
+        "startTime": "2026-01-01T09:00:05Z",
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/reports:1.0.0",
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T09:00:10Z"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

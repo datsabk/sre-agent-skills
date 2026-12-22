@@ -21,6 +21,14 @@ All notable changes to this project are documented here. The format follows
 - Eval runner (`tools/eval/`, `make eval`, `make eval-matrix`, `make eval-gate`): agent-skills-eval
   with a Claude provider on the official SDK, Ollama targets, an up-front cost estimate, the
   published matrix summary and the release gate. CI runs its mocked unit tests only.
+- `k8s-pdb-drain-readiness` skill: READY / RISKY / BLOCKED drain verdict per node from PDBs with no
+  disruptions allowed, overlapping PDBs, unmanaged pods, emptyDir and local PV data, single replicas,
+  long grace periods and spare capacity on the other nodes.
+- `k8s-pending-pod-scheduling` skill: parses FailedScheduling messages and cross-checks capacity,
+  taints, selectors and affinity, PVCs and StorageClasses, topology spread, hostPorts, scheduling
+  gates, preemption, cluster-autoscaler events and replicas that were never created (quota, LimitRange).
+- `k8s-node-pressure` skill: NotReady/Unknown nodes, memory, disk and PID pressure, stale heartbeats,
+  kubelet evictions by resource, node events, requests vs limits vs usage and kubelet version skew.
 
 ### Fixed
 

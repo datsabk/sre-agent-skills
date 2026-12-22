@@ -1,0 +1,120 @@
+# Reproduces what k8s-pending-pod-scheduling must explain. Nothing here touches nodes.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-pending
+---
+# Requests more CPU than any kind node has: Insufficient cpu.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-hog
+  namespace: sre-pending
+  labels:
+    app: cpu-hog
+spec:
+  containers:
+    - name: app
+      image: mirror.gcr.io/library/busybox:1.37
+      command: ["sleep", "86400"]
+      resources:
+        requests:
+          cpu: "64"
+          memory: 8Mi
+---
+# nodeSelector that matches no node.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-match
+  namespace: sre-pending
+  labels:
+    app: no-match
+spec:
+  nodeSelector:
+    example.com/pool: does-not-exist
+  containers:
+    - name: app
+      image: mirror.gcr.io/library/busybox:1.37
+      command: ["sleep", "86400"]
+      resources:
+        requests:
+          cpu: 5m
+          memory: 8Mi
+---
+# A claim for a StorageClass that does not exist, and a pod that uses it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: missing-class
+  namespace: sre-pending
+spec:
+  storageClassName: does-not-exist
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pvc-user
+  namespace: sre-pending
+  labels:
+    app: pvc-user
+spec:
+  containers:
+    - name: app
+      image: mirror.gcr.io/library/busybox:1.37
+      command: ["sleep", "86400"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+      resources:
+        requests:
+          cpu: 5m
+          memory: 8Mi
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: missing-class
+---
+# A quota of one pod and a 3-replica Deployment: two pods are never created.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-pending-quota
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: pod-count
+  namespace: sre-pending-quota
+spec:
+  hard:
+    pods: "1"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quota-web
+  namespace: sre-pending-quota
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: quota-web
+  template:
+    metadata:
+      labels:
+        app: quota-web
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "86400"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi

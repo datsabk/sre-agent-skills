@@ -1,0 +1,101 @@
+{
+  "tool": "node-pressure",
+  "title": "Node pressure",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "all nodes",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "node.cordoned",
+      "severity": "medium",
+      "object": "node/worker-1",
+      "title": "Node worker-1 is cordoned: no new pods are scheduled on it",
+      "evidence": [
+        "spec.unschedulable=true",
+        "Taint node.kubernetes.io/unschedulable:NoSchedule",
+        "Pods still running on it: 4 (cordoning does not evict pods)"
+      ],
+      "next_steps": [
+        "Confirm the cordon is intentional (maintenance, a drain in progress, or a node being replaced); a forgotten cordon silently removes capacity.",
+        "Proposed (HUMAN-RUN): kubectl uncordon worker-1 once the node is healthy and the work is finished. Blast radius: the scheduler places new pods on worker-1 again. Rollback: kubectl cordon worker-1"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.heartbeat_stale",
+      "severity": "low",
+      "object": "node/worker-2",
+      "title": "Node worker-2 is Ready, but its status was last updated 14m ago",
+      "evidence": [
+        "Ready condition lastHeartbeatTime: 2026-01-01T11:46:00Z",
+        "The kubelet posts node status at least every 5m (nodeStatusReportFrequency default) and renews its Lease in kube-node-lease every 10s; the Lease alone keeps the node Ready"
+      ],
+      "next_steps": [
+        "Check whether the kubelet still renews its Lease: kubectl get lease worker-2 -n kube-node-lease -o jsonpath='{.spec.renewTime}' (needs read access to leases).",
+        "A stale status with a fresh Lease means the kubelet's status loop is stuck; ask someone with node access to read journalctl -u kubelet --since -30min.",
+        "If the capture is old, or the clock of the machine running the script is wrong, this finding is a false alarm."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.stale_condition_taint",
+      "severity": "low",
+      "object": "node/worker-2",
+      "title": "Node worker-2 has taint node.kubernetes.io/disk-pressure:NoSchedule, but DiskPressure=False",
+      "evidence": [
+        "Taint node.kubernetes.io/disk-pressure:NoSchedule added 2h48m ago",
+        "Condition: DiskPressure=False"
+      ],
+      "next_steps": [
+        "The node lifecycle controller (kube-controller-manager) adds and removes node.kubernetes.io/* taints from the node's conditions; a mismatch that lasts more than a minute means it is not reconciling, or someone added the taint by hand.",
+        "Check kube-controller-manager health and logs before removing the taint.",
+        "Proposed (HUMAN-RUN): kubectl taint nodes worker-2 node.kubernetes.io/disk-pressure:NoSchedule-. Blast radius: pods without a matching toleration can be scheduled on (or stay on) worker-2 again. Rollback: kubectl taint nodes worker-2 node.kubernetes.io/disk-pressure:NoSchedule"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.out_of_service",
+      "severity": "high",
+      "object": "node/worker-3",
+      "title": "Node worker-3 is Ready but still tainted out-of-service, so pods are deleted from it and cannot run there",
+      "evidence": [
+        "Taint node.kubernetes.io/out-of-service=nodeshutdown:NoExecute added 50m ago",
+        "Ready=True since 2026-01-01T11:36:00Z (24m ago)"
+      ],
+      "next_steps": [
+        "The out-of-service taint is added by hand during non-graceful node shutdown recovery; remove it once the node is repaired.",
+        "Proposed (HUMAN-RUN): kubectl taint nodes worker-3 node.kubernetes.io/out-of-service:NoExecute-. Blast radius: pods can be scheduled on worker-3 again. Rollback: kubectl taint nodes worker-3 node.kubernetes.io/out-of-service=nodeshutdown:NoExecute"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.rebooted",
+      "severity": "medium",
+      "object": "node/worker-3",
+      "title": "Node worker-3 rebooted 1 time(s) recently",
+      "evidence": [
+        "Event Rebooted x1, last 24m20s ago: Node worker-3 has been rebooted, boot id: 5d1e2f3a-4b5c-6d7e-8f90-a1b2c3d4e5f6"
+      ],
+      "next_steps": [
+        "Every pod on the node restarted. Find out why: planned maintenance, a kernel panic, a hardware or cloud host event; check the machine's console and system logs.",
+        "Unplanned reboots often follow memory exhaustion; look for SystemOOM events and MemoryPressure before the reboot."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 3 node(s): 3 Ready, 0 NotReady or Unknown, 1 cordoned.",
+    "API server v1.37.0. Kubelet versions: v1.37.0 (3 node(s)).",
+    "node/worker-1: Ready, cordoned, kubelet v1.37.0, 4 pod(s) of 110; CPU requests 550m (14%), limits 1.6 (40%), usage 402m (10%) of 3.9 allocatable; memory requests 562Mi (3%), limits 1Gi (7%), usage 3.1Gi (21%) of 14.5Gi allocatable",
+    "node/worker-2: Ready, kubelet v1.37.0, 3 pod(s) of 110; CPU requests 600m (15%), limits 1.1 (28%), usage 253m (6%) of 3.9 allocatable; memory requests 1Gi (7%), limits 1Gi (7%), usage 2.5Gi (17%) of 14.5Gi allocatable",
+    "node/worker-3: Ready, kubelet v1.37.0, 2 pod(s) of 110; CPU requests 100m (2%), limits 100m (2%), usage 120m (3%) of 3.9 allocatable; memory requests 50Mi (0%), limits 50Mi (0%), usage 1.1Gi (8%) of 14.5Gi allocatable"
+  ],
+  "gaps": []
+}

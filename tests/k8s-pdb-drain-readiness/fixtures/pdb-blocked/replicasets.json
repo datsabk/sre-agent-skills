@@ -1,0 +1,138 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "checkout-7f9c6d5b8",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "checkout",
+          "pod-template-hash": "7f9c6d5b8"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "checkout",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "checkout",
+            "pod-template-hash": "7f9c6d5b8"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 1,
+        "fullyLabeledReplicas": 1,
+        "readyReplicas": 1,
+        "availableReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "cart-6b8d9f7c5",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "cart",
+          "pod-template-hash": "6b8d9f7c5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "3",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "cart",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "cart",
+            "pod-template-hash": "6b8d9f7c5"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 3,
+        "fullyLabeledReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "nightly-5c4b3a2d1",
+        "namespace": "batch",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "nightly",
+          "pod-template-hash": "5c4b3a2d1"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "nightly",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "nightly",
+            "pod-template-hash": "5c4b3a2d1"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 2,
+        "availableReplicas": 2
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

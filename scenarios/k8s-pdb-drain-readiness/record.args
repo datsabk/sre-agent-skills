@@ -1,0 +1,2 @@
+# <fixture-name> <script> <args...>  (recorded into tests/<skill>/fixtures/recorded-<fixture-name>/)
+worker drain-readiness.sh --node sre-agent-skills-worker

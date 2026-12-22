@@ -1,0 +1,75 @@
+{
+  "tool": "node-pressure",
+  "title": "Node pressure",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "all nodes",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "node.pid_pressure",
+      "severity": "high",
+      "object": "node/worker-1",
+      "title": "Node worker-1 reports PIDPressure: it is running out of process IDs",
+      "evidence": [
+        "PIDPressure=True since 2026-01-01T11:44:00Z (16m ago); reason KubeletHasInsufficientPID: kubelet has insufficient PID available",
+        "Taint node.kubernetes.io/pid-pressure:NoSchedule: new pods without a matching toleration are not scheduled here",
+        "Event EvictionThresholdMet x2, last 13m ago: Attempting to reclaim pids",
+        "Event NodeHasInsufficientPID x1, last 16m ago: Node worker-1 status is now: NodeHasInsufficientPID",
+        "Pods evicted for PIDs: 2 (see node.evicted_pids)"
+      ],
+      "next_steps": [
+        "Processes and threads on the node are close to the PID limit; new processes (including the kubelet's own) fail, and the kubelet evicts the pods using the most PIDs.",
+        "Find the workload that forks or spawns threads without bound (a shell loop, a thread leak); ask someone with node access: ps -e -o pid,nlwp,comm --sort=-nlwp | head.",
+        "Proposed (HUMAN-RUN): set podPidsLimit in the kubelet configuration so one pod cannot exhaust the node. Blast radius: processes in pods above the limit fail to start, and the kubelet must be restarted on each node. Rollback: remove podPidsLimit and restart the kubelet."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.evicted_pids",
+      "severity": "high",
+      "object": "node/worker-1",
+      "title": "2 pod(s) were evicted from node worker-1 because it ran low on process IDs",
+      "evidence": [
+        "Evictions: 2, latest 12m ago",
+        "Eviction threshold: 3277 PIDs must stay free; 2891 were free",
+        "shop/checkout-7f8e9d0c1-rst56 (Deployment checkout): rejected at admission because the node had condition [PIDPressure], 12m ago",
+        "shop/crawler-7b8c9d0e1-fghij (Deployment crawler): evicted while the node was low on pids, 14m ago"
+      ],
+      "next_steps": [
+        "Find the workload that forks processes or spawns threads without bound; a kubelet podPidsLimit keeps one pod from exhausting the node.",
+        "List evicted pods: kubectl get events -A --field-selector reason=Evicted --sort-by=.lastTimestamp"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "node.network_unavailable",
+      "severity": "high",
+      "object": "node/worker-2",
+      "title": "Node worker-2 reports NetworkUnavailable: pod networking on it is not configured",
+      "evidence": [
+        "NetworkUnavailable=True since 2026-01-01T11:55:00Z (5m ago); reason NoRouteCreated: RouteController failed to create a route",
+        "Taint node.kubernetes.io/network-unavailable:NoSchedule: new pods without a matching toleration are not scheduled here"
+      ],
+      "next_steps": [
+        "NetworkUnavailable is set by the cloud route controller or the CNI plugin, not by the kubelet; pods on this node cannot reach pods elsewhere until it clears.",
+        "Check the CNI pods on the node: kubectl get pods -n kube-system -o wide --field-selector spec.nodeName=worker-2; for cloud routes, read the cloud-controller-manager logs."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Analyzed 2 node(s): 2 Ready, 0 NotReady or Unknown, 0 cordoned.",
+    "Node metrics (metrics.k8s.io) were not available, so actual CPU and memory usage was not compared with allocatable.",
+    "The API server version was not available, so kubelet and kube-proxy version skew was not checked.",
+    "node/worker-1: Ready, kubelet v1.37.0, 3 pod(s) of 110; CPU requests 350m (8%), limits 1.1 (28%) of 3.9 allocatable; memory requests 306Mi (2%), limits 562Mi (3%) of 14.5Gi allocatable",
+    "node/worker-2: Ready, kubelet v1.37.0, 3 pod(s) of 110; CPU requests 600m (15%), limits 1.1 (28%) of 3.9 allocatable; memory requests 1Gi (7%), limits 1Gi (7%) of 14.5Gi allocatable"
+  ],
+  "gaps": [
+    "node_metrics: kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes failed: Error from server (ServiceUnavailable): the server is currently unable to handle the request"
+  ]
+}

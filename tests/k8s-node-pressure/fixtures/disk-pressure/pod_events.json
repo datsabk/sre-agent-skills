@@ -1,0 +1,130 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:40:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "log-shipper-5f6a7b8c9-abcde",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:40:00Z",
+      "message": "The node was low on resource: ephemeral-storage. Threshold quantity: 2013459Ki, available: 1572864Ki. Container shipper was using 6291456Ki, request is 0, has larger consumption of ephemeral-storage. ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:40:00Z",
+        "name": "log-shipper-5f6a7b8c9-abcde.18f3d1",
+        "namespace": "shop",
+        "annotations": {
+          "starved_resource": "ephemeral-storage"
+        }
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:47:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "cache-warmer-7a8b9c0d1-vwxyz",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:47:00Z",
+      "message": "The node was low on resource: ephemeral-storage. Threshold quantity: 2013459Ki, available: 1703936Ki. Container warmer was using 3145728Ki, request is 0, has larger consumption of ephemeral-storage. ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:47:00Z",
+        "name": "cache-warmer-7a8b9c0d1-vwxyz.18f3d2",
+        "namespace": "shop",
+        "annotations": {
+          "starved_resource": "ephemeral-storage"
+        }
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:52:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "report-gen-58d7c6b4f9-w2e3r",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:52:00Z",
+      "message": "The node was low on resource: ephemeral-storage. Threshold quantity: 2013459Ki, available: 1835008Ki. Container report was using 2097152Ki, request is 0, has larger consumption of ephemeral-storage. ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:52:00Z",
+        "name": "report-gen-58d7c6b4f9-w2e3r.18f3d3",
+        "namespace": "shop",
+        "annotations": {
+          "starved_resource": "ephemeral-storage"
+        }
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:20:02Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "thumbnailer-6c7d8e9f0-qrstu",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:20:02Z",
+      "message": "Usage of EmptyDir volume \"scratch\" exceeds the limit \"1Gi\". ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:20:02Z",
+        "name": "thumbnailer-6c7d8e9f0-qrstu.18f3d4",
+        "namespace": "shop"
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

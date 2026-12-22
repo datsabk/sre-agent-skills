@@ -1,0 +1,15 @@
+{
+  "tool": "pending-pods",
+  "title": "Pending pod scheduling",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Checked 0 Pending pod(s) against 3 node(s); 0 object(s) need attention.",
+    "No Pending pods and no workloads with pods that failed to be created."
+  ],
+  "gaps": []
+}

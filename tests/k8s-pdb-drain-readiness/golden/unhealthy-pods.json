@@ -1,0 +1,67 @@
+{
+  "tool": "drain-readiness",
+  "title": "Drain readiness",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "node worker-1",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "drain.pdb_blocks",
+      "severity": "high",
+      "object": "pod/shop/inventory-8d7c6b5a4-m1n2b",
+      "title": "Eviction of this not-Ready pod is blocked by PodDisruptionBudget inventory-pdb, which is already violated",
+      "evidence": [
+        "PodDisruptionBudget inventory-pdb: minAvailable=2, disruptionsAllowed=0, currentHealthy=1, desiredHealthy=2, expectedPods=3, unhealthyPodEvictionPolicy=IfHealthyBudget (default)",
+        "Pod Ready: false",
+        "Workload: Deployment inventory with 3 replica(s)",
+        "With unhealthyPodEvictionPolicy IfHealthyBudget (the default) a not-Ready pod can be evicted only while currentHealthy >= desiredHealthy (1 < 2 here)."
+      ],
+      "next_steps": [
+        "kubectl get pdb inventory-pdb -n shop -o yaml",
+        "Fix the pods that are not Ready first (run k8s-crashloop-triage on namespace shop); the drain retries this eviction until they recover.",
+        "Proposed (HUMAN-RUN): set unhealthyPodEvictionPolicy: AlwaysAllow on the budget in source control so broken pods never block node maintenance. Blast radius: not-Ready pods of this workload can be evicted at any time. Rollback: remove the field again."
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    },
+    {
+      "id": "drain.unhealthy_pod_policy",
+      "severity": "info",
+      "object": "pod/shop/search-9e8f7a6b5-j7h8g",
+      "title": "Pod is not Ready; PodDisruptionBudget search-pdb allows evicting it anyway (unhealthyPodEvictionPolicy: AlwaysAllow)",
+      "evidence": [
+        "PodDisruptionBudget search-pdb: minAvailable=2, disruptionsAllowed=0, currentHealthy=1, desiredHealthy=2, expectedPods=2, unhealthyPodEvictionPolicy=AlwaysAllow",
+        "Pod Ready: false"
+      ],
+      "next_steps": [],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "drain.verdict",
+      "severity": "high",
+      "object": "node/worker-1",
+      "title": "BLOCKED: draining worker-1 would not complete",
+      "evidence": [
+        "Node: Ready",
+        "Pods on the node: 3 (2 to evict, 1 DaemonSet pod(s) left in place with --ignore-daemonsets, 0 static pod(s) skipped, 0 already terminating, 0 finished)",
+        "Findings: drain.pdb_blocks x1",
+        "Recreated pods request 200m CPU / 256Mi; other Ready, uncordoned nodes: 2 (1 with NoSchedule/NoExecute taints)"
+      ],
+      "next_steps": [
+        "Resolve the high-severity findings for this node first; as things stand the drain hangs or fails.",
+        "Proposed (HUMAN-RUN), only after the blockers are resolved: kubectl cordon worker-1 && kubectl drain worker-1 --ignore-daemonsets. Blast radius: evicts 2 pod(s) (shop/inventory-8d7c6b5a4-m1n2b, shop/search-9e8f7a6b5-j7h8g); no new pods are scheduled on worker-1 until it is uncordoned. Rollback: kubectl uncordon worker-1 (evicted pods do not move back by themselves).",
+        "To test the evictions against the budgets without evicting anything, a human can run the server-side dry run: kubectl drain worker-1 --ignore-daemonsets --dry-run=server --timeout=60s"
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 1 node(s): 1 BLOCKED, 0 RISKY, 0 READY. Each node is evaluated as if it were the only one drained.",
+    "The capacity check is approximate: it uses pod requests, nodeSelector, required node affinity, taints and PersistentVolume node affinity, and ignores pod (anti-)affinity and topology spread."
+  ],
+  "gaps": []
+}

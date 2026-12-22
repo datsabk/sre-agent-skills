@@ -1,0 +1,211 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "control-plane",
+        "creationTimestamp": "2025-12-01T08:00:00Z",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "control-plane",
+          "kubernetes.io/os": "linux",
+          "node-role.kubernetes.io/control-plane": ""
+        }
+      },
+      "spec": {
+        "taints": [
+          {
+            "key": "node-role.kubernetes.io/control-plane",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "capacity": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:01:00Z"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.37.0",
+          "containerRuntimeVersion": "containerd://2.2.0",
+          "osImage": "Debian GNU/Linux 12 (bookworm)"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "worker-1",
+        "creationTimestamp": "2025-12-01T08:00:00Z",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "worker-1",
+          "kubernetes.io/os": "linux",
+          "disktype": "hdd"
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "capacity": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:01:00Z"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.37.0",
+          "containerRuntimeVersion": "containerd://2.2.0",
+          "osImage": "Debian GNU/Linux 12 (bookworm)"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "worker-2",
+        "creationTimestamp": "2025-12-01T08:00:00Z",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "worker-2",
+          "kubernetes.io/os": "linux",
+          "disktype": "hdd"
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "capacity": {
+          "cpu": "4",
+          "memory": "16Gi",
+          "pods": "110",
+          "ephemeral-storage": "100Gi"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-01-01T11:59:30Z",
+            "lastTransitionTime": "2025-12-01T08:01:00Z"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.37.0",
+          "containerRuntimeVersion": "containerd://2.2.0",
+          "osImage": "Debian GNU/Linux 12 (bookworm)"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

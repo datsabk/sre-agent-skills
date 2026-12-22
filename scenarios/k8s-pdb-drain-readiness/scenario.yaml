@@ -1,0 +1,139 @@
+# Reproduces what k8s-pdb-drain-readiness must predict for node sre-agent-skills-worker.
+# Everything is pinned to that worker; the node itself is never cordoned or drained.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-drain
+---
+# One replica guarded by minAvailable: 1 -> the eviction can never succeed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: solo
+  namespace: sre-drain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: solo
+  template:
+    metadata:
+      labels:
+        app: solo
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: sre-agent-skills-worker
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "86400"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: solo
+  namespace: sre-drain
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: solo
+---
+# Two replicas with minAvailable: 1 -> one disruption allowed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pair
+  namespace: sre-drain
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pair
+  template:
+    metadata:
+      labels:
+        app: pair
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: sre-agent-skills-worker
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "86400"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pair
+  namespace: sre-drain
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: pair
+---
+# A bare pod: drain needs --force and the pod is gone for good.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: orphan
+  namespace: sre-drain
+  labels:
+    app: orphan
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: sre-agent-skills-worker
+  terminationGracePeriodSeconds: 2
+  containers:
+    - name: app
+      image: mirror.gcr.io/library/busybox:1.37
+      command: ["sleep", "86400"]
+      resources:
+        requests:
+          cpu: 5m
+          memory: 8Mi
+---
+# emptyDir data: drain needs --delete-emptydir-data.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scratch
+  namespace: sre-drain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scratch
+  template:
+    metadata:
+      labels:
+        app: scratch
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: sre-agent-skills-worker
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "86400"]
+          volumeMounts:
+            - name: scratch
+              mountPath: /scratch
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+      volumes:
+        - name: scratch
+          emptyDir: {}

@@ -1,0 +1,117 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:35:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:35:00Z",
+      "message": "Node worker-1 status is now: NodeHasDiskPressure",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:35:00Z",
+        "name": "worker-1.18f3c1",
+        "namespace": "default"
+      },
+      "reason": "NodeHasDiskPressure",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:35:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:52:00Z",
+      "message": "Attempting to reclaim ephemeral-storage",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:35:00Z",
+        "name": "worker-1.18f3c2",
+        "namespace": "default"
+      },
+      "reason": "EvictionThresholdMet",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 6,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:30:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:55:00Z",
+      "message": "Insufficient free disk space on the node's image filesystem (93% of 19.2 GiB used). Failed to free sufficient space by deleting unused images (freed 0 bytes). Investigate disk usage, as it could be used by active images, logs, volumes, or other data.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:30:00Z",
+        "name": "worker-1.18f3c3",
+        "namespace": "default"
+      },
+      "reason": "FreeDiskSpaceFailed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 5,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:35:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:55:00Z",
+      "message": "Insufficient free disk space on the node's image filesystem (93% of 19.2 GiB used). Failed to free sufficient space by deleting unused images (freed 0 bytes). Investigate disk usage, as it could be used by active images, logs, volumes, or other data.",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:35:00Z",
+        "name": "worker-1.18f3c4",
+        "namespace": "default"
+      },
+      "reason": "ImageGCFailed",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

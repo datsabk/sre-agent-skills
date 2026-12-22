@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:44:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:44:00Z",
+      "message": "Node worker-1 status is now: NodeHasInsufficientPID",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:44:00Z",
+        "name": "worker-1.18f3g1",
+        "namespace": "default"
+      },
+      "reason": "NodeHasInsufficientPID",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:44:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:47:00Z",
+      "message": "Attempting to reclaim pids",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:44:00Z",
+        "name": "worker-1.18f3g2",
+        "namespace": "default"
+      },
+      "reason": "EvictionThresholdMet",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
