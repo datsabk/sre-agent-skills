@@ -49,7 +49,7 @@ def scan_lines:
           | .out += [{n: $n, raw: $l, text: ($b.t | gsub("`[^`]*`"; "") | gsub("https?://[^\\s)>\\]]+"; ""))}]
         end)
   | .out
-  | map(. + {heading: ((.text | capture("^(?<h>#{1,6})\\s+(?<t>.*?)\\s*#*\\s*$") | {level: (.h | length), title: .t})
+  | map(. + {heading: ((.text | capture("^(?<h>#{1,6})\\s+(?<t>.*?)\\s*#*\\s*$") | {level: (.h | length), title: (.t // "")})
                        // (.text | capture("^\\s*(\\*\\*|__)(?<t>[^*_]+?)(\\*\\*|__):?\\s*$") | {level: 7, title: .t})
                        // null)});
 

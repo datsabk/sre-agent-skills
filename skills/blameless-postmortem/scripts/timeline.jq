@@ -103,9 +103,9 @@ def objref: if .ns == "" then "\(.kind | ascii_downcase)/\(.name)" else "\(.kind
        detail: ((.message | clip(200)) + (if .count > 1 then " (x\(.count), last \(.last | iso))" else "" end))}]
    + [$alert_list[] | . as $a
       | ({epoch: $a.start, rank: 1, source: "alert", what: "firing: \($a.labels.alertname // "unnamed")",
-          detail: ([(if $a.labels.severity then "severity=\($a.labels.severity)" else empty end), ($a.labels | labels_text)] | map(select(. != "")) | join(" "))
+          detail: (([(if $a.labels.severity then "severity=\($a.labels.severity)" else empty end), ($a.labels | labels_text)] | map(select(. != "")) | join(" "))
                   + (if $a.summary != "" then ": \($a.summary | clip(160))" else "" end)
-                  + (if $a.shape == "api" then " (still \($a.state) at export)" else "" end)}
+                  + (if $a.shape == "api" then " (still \($a.state) at export)" else "" end))}
          | select(in_window(.epoch; .epoch))),
         (if $a.resolved and $a.end != null then
            {epoch: $a.end, rank: 1, source: "alert", what: "resolved: \($a.labels.alertname // "unnamed")",
