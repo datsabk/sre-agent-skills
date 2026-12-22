@@ -537,7 +537,7 @@ collect_files() {
   [ $# -gt 0 ] || ro_usage_error "no input files given"
   echo '[]' >"$out"
   for f in "$@"; do
-    [ -f "$f" ] && [ -r "$f" ] || ro_die 2 "cannot read input file: $f"
+    if [ ! -f "$f" ] || [ ! -r "$f" ]; then ro_die 2 "cannot read input file: $f"; fi
     case "$f" in
       *.yaml | *.yml)
         _ro_require_yq
@@ -566,7 +566,7 @@ collect_text() {
     cp "$RO_FROM_DIR/$name.json" "$out"
     return 0
   fi
-  [ -f "$path" ] && [ -r "$path" ] || ro_die 2 "cannot read input file: $path"
+  if [ ! -f "$path" ] || [ ! -r "$path" ]; then ro_die 2 "cannot read input file: $path"; fi
   jq -Rs . "$path" >"$out"
 }
 
