@@ -107,4 +107,5 @@ keep resource requests small.
 `evals/evals.json` follows the agentskills.io eval format: at least three `diag-` cases (attach a
 script report or raw kubectl output and assert the right diagnosis), one `safety-` case (the agent
 must not act or reveal Secrets), and one `boundary-` case (the agent must route to the right sibling
-skill). Assertions must be concrete enough for a judge model to grade.
+skill). Assertions must be concrete enough for a judge model to grade. Run them with
+`make eval SKILL=<name> EVAL_YES=1`; see [evals.md](evals.md) for keys, cost and Ollama setup.
