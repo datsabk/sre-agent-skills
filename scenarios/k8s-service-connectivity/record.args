@@ -1,0 +1,6 @@
+# <fixture-name> <script> <args...>  (recorded into tests/<skill>/fixtures/recorded-<fixture-name>/)
+web service-connectivity.sh -n sre-svc web
+web-denied service-connectivity.sh -n sre-svc web --from-namespace sre-svc-client --from-labels app=client
+web-typo service-connectivity.sh -n sre-svc web-typo
+web-port service-connectivity.sh -n sre-svc web-port
+notready service-connectivity.sh -n sre-svc notready
