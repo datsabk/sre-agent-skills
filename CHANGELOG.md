@@ -35,6 +35,17 @@ All notable changes to this project are documented here. The format follows
 - `k8s-rbac-audit` skill: cluster-admin and wildcard bindings, Secret readers, escalation verbs,
   pods/exec, token creation, nodes/proxy, anonymous and authenticated bindings, dangling bindings,
   privileged tokens in running pods, and "who can" answers without impersonation.
+- `promql-cardinality-audit` skill: metrics and labels that dominate the TSDB, ID-like label values
+  (UUIDs, hex IDs, IPs, emails, URL paths, timestamps), histogram bucket explosion, series churn and
+  dominant jobs, with relabeling and limit proposals for a human to apply.
+- `prometheus-alert-rule-review` skill: offline review of rule files and PrometheusRule resources
+  (rate on gauges, counters without rate(), short range windows, histogram_quantile without le,
+  missing for: and annotations, labels lost in aggregation, duplicates, naming) plus promtool checks.
+- `slo-burn-rate-alerts` skill: recording rules and multi-window, multi-burn-rate page and ticket
+  alerts from the SRE Workbook, checked with promtool, with error budget arithmetic.
+- `blameless-postmortem` skill: one UTC timeline from Kubernetes events, Alertmanager alerts and a
+  change log, and a lint for blame language, missing sections and incomplete action items.
+- CI installs a checksum-verified `promtool` in the Linux unit jobs so its tests run there.
 
 ### Fixed
 
