@@ -1,0 +1,42 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/web from namespace batch pods app=report-job",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.netpol_allowed",
+      "severity": "info",
+      "object": "service/shop/web",
+      "title": "NetworkPolicy allows ingress from pods with app=report-job in batch on port 8080/TCP",
+      "evidence": [
+        "Source: pods with app=report-job in namespace batch (namespace labels: kubernetes.io/metadata.name=batch,role=batch)",
+        "Destination: 2 backend pod(s) of Service web on port 8080/TCP (Service port 80)",
+        "Backend pods are isolated for ingress by: default-deny-ingress, allow-checkout, allow-metrics-range, allow-batch-udp, allow-report-job, allow-office",
+        "default-deny-ingress: no ingress rules, so it allows nothing (default deny: selects every pod)",
+        "allow-checkout rule 1: from pods with app=checkout in namespace shop; any port -> the source does not match",
+        "allow-metrics-range rule 1: from any pod in namespaces with role=monitoring; ports 9000-9100/TCP -> neither the source nor the port matches",
+        "allow-batch-udp rule 1: from any pod in namespaces with kubernetes.io/metadata.name=batch; ports 8080/UDP -> the port does not match",
+        "allow-report-job rule 1: from pods with app=report-job in namespaces with role=batch; ports 8080-8090/TCP -> allows",
+        "allow-office rule 1: from ipBlock 198.51.100.0/24; ports 8080/TCP -> may allow (ipBlock 198.51.100.0/24 needs IP addresses to evaluate)"
+      ],
+      "next_steps": [
+        "Ingress policy is not the blocker; check the other findings, egress policies on the client and DNS."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/web: type ClusterIP, clusterIP 10.96.120.15, selector app=web; ports: http 80/TCP -> targetPort http.",
+    "Backends: 2 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: web.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "NetworkPolicies take effect only if the cluster's network plugin enforces them.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n batch --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --labels=app=report-job --command -- sh -c 'nslookup web.shop.svc.cluster.local; /agnhost connect --timeout=3s web.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace batch carrying the client's labels, so any Service that selects them may route traffic to it while it runs; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n batch --ignore-not-found."
+  ],
+  "gaps": []
+}

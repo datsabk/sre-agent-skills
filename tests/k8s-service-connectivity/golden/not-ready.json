@@ -1,0 +1,41 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/checkout",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.no_ready_backends",
+      "severity": "critical",
+      "object": "service/shop/checkout",
+      "title": "None of the 2 pod(s) behind Service checkout is Ready, so it has no ready endpoints",
+      "evidence": [
+        "Selector app=checkout matches 2 pod(s); Ready: 0",
+        "Pod checkout-7b9c8d6f4-z8w2n: container checkout running but failing its readiness probe (httpGet /healthz port 8080)",
+        "Pod checkout-7b9c8d6f4-h3j5l: container checkout running but failing its readiness probe (httpGet /healthz port 8080)",
+        "EndpointSlice endpoints: 2, ready=false: 2",
+        "Endpoint 10.244.1.20 (pod checkout-7b9c8d6f4-z8w2n) ready=false serving=false terminating=false",
+        "Endpoint 10.244.2.21 (pod checkout-7b9c8d6f4-h3j5l) ready=false serving=false terminating=false",
+        "Effect: kube-proxy rejects connections to a Service with no ready endpoints (clients see connection refused)"
+      ],
+      "next_steps": [
+        "Find out why the pods are not Ready: run the k8s-crashloop-triage skill for -n shop -l app=checkout.",
+        "Read the readiness probe failures: kubectl describe pod checkout-7b9c8d6f4-z8w2n -n shop"
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/checkout: type ClusterIP, clusterIP 10.96.120.15, selector app=checkout; ports: http 80/TCP -> targetPort 8080.",
+    "Backends: 2 matching pod(s), 0 Ready; EndpointSlices: 1 slice(s), 0 ready endpoint(s).",
+    "In-cluster DNS name: checkout.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "No NetworkPolicies in shop: ingress to the backends is not restricted by policy.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup checkout.shop.svc.cluster.local; /agnhost connect --timeout=3s checkout.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

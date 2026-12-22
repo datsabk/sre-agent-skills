@@ -1,0 +1,35 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/web",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.dns_unavailable",
+      "severity": "critical",
+      "object": "deployment/kube-system/coredns",
+      "title": "Cluster DNS has no available replicas or ready endpoints, so Service names do not resolve",
+      "evidence": [
+        "Deployment coredns: 0 of 2 replica(s) available",
+        "kube-dns ready endpoints: 0"
+      ],
+      "next_steps": [
+        "Check the DNS pods: kubectl get pods -n kube-system -l k8s-app=kube-dns -o wide",
+        "Run the k8s-crashloop-triage skill for -n kube-system -l k8s-app=kube-dns if they restart or fail probes."
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/web: type ClusterIP, clusterIP 10.96.120.15, selector app=web; ports: http 80/TCP -> targetPort http.",
+    "Backends: 2 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: web.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "No NetworkPolicies in shop: ingress to the backends is not restricted by policy.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup web.shop.svc.cluster.local; /agnhost connect --timeout=3s web.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

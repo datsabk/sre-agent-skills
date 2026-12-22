@@ -1,0 +1,37 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/checkout",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.netpol_blocks_all_ingress",
+      "severity": "high",
+      "object": "service/shop/checkout",
+      "title": "No NetworkPolicy rule allows ingress to the backends of Service checkout on port 8080/TCP",
+      "evidence": [
+        "Backend pods are isolated for ingress by: default-deny-all",
+        "Default-deny ingress policies in shop: default-deny-all",
+        "Only traffic from each pod's own node (kubelet probes) gets through, so the pods can be Ready while every client times out"
+      ],
+      "next_steps": [
+        "Confirm: kubectl get networkpolicy -n shop -o yaml",
+        "Proposed (HUMAN-RUN): add a NetworkPolicy in shop for the intended clients, in source control, with this spec: {\"podSelector\":{\"matchLabels\":{\"app\":\"checkout\"}},\"policyTypes\":[\"Ingress\"],\"ingress\":[{\"from\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"<client-namespace>\"}},\"podSelector\":{\"matchLabels\":{\"<client-label>\":\"<value>\"}}}],\"ports\":[{\"port\":8080,\"protocol\":\"TCP\"}]}]}. Blast radius: the pods that peer matches can connect to these pods on port 8080/TCP. Rollback: delete that policy."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/checkout: type ClusterIP, clusterIP 10.96.120.15, selector app=checkout; ports: http 80/TCP -> targetPort 8080.",
+    "Backends: 2 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: checkout.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "NetworkPolicies take effect only if the cluster's network plugin enforces them.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup checkout.shop.svc.cluster.local; /agnhost connect --timeout=3s checkout.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

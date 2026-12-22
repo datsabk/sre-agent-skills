@@ -1,0 +1,33 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/payments-api",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.external_name_ip",
+      "severity": "high",
+      "object": "service/shop/payments-api",
+      "title": "ExternalName is an IP address (192.0.2.10), which cluster DNS cannot resolve",
+      "evidence": [
+        "type: ExternalName, externalName: 192.0.2.10",
+        "Cluster DNS answers payments-api.shop.svc.cluster.local with a CNAME to 192.0.2.10; DNS treats it as a host name made of digits, so it never resolves to that address"
+      ],
+      "next_steps": [
+        "Proposed (HUMAN-RUN): replace the ExternalName with a Service without a selector plus an EndpointSlice for 192.0.2.10 (in source control). Blast radius: every client of payments-api switches to the new address at once. Rollback: re-apply the previous ExternalName Service."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/payments-api: type ExternalName, externalName 192.0.2.10, no selector; ports: https 443/TCP -> targetPort 443.",
+    "In-cluster DNS name: payments-api.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup payments-api.shop.svc.cluster.local; /agnhost connect --timeout=3s payments-api.shop.svc.cluster.local:443 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}
