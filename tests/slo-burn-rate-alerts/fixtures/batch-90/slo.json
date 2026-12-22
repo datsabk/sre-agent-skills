@@ -1,0 +1,8 @@
+{
+  "service": "report-batch",
+  "objective": "90",
+  "window": "30d",
+  "errors": "sum(rate(batch_jobs_total{job=\"report-batch\",result=\"failed\"}[{{range}}]))",
+  "total": "sum(rate(batch_jobs_total{job=\"report-batch\"}[{{range}}]))",
+  "labels": {"team": "reporting"}
+}

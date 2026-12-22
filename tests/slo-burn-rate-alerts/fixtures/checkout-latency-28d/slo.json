@@ -1,0 +1,8 @@
+{
+  "service": "checkout",
+  "objective": "99.5",
+  "window": "28d",
+  "errors": "sum(rate(http_request_duration_seconds_count{job=\"checkout\"}[{{range}}]))\n  - sum(rate(http_request_duration_seconds_bucket{job=\"checkout\",le=\"0.3\"}[{{range}}]))",
+  "total": "sum(rate(http_request_duration_seconds_count{job=\"checkout\"}[{{range}}]))",
+  "labels": {"team": "payments", "slo": "latency"}
+}

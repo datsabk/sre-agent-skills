@@ -1,0 +1,106 @@
+{
+  "tool": "slo-burn-rate",
+  "title": "SLO burn-rate alerts",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "SLO checkout, 99.9% over 30d",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "slo.error_budget",
+      "severity": "info",
+      "object": "slo/checkout",
+      "title": "Error budget: 0.1% of events, or 43.2 minutes of total outage per 30d",
+      "evidence": [
+        "Objective: 99.9% of events are good over a rolling 30d window",
+        "Error budget: 0.001 of events (0.1%)",
+        "As downtime: 43.2 minutes per 30d; a total outage (a 1000x burn) uses it up in 43m12s",
+        "Bad events: sum(rate(http_requests_total{job=\"checkout\",code=~\"5..\"}[{{range}}]))",
+        "All events: sum(rate(http_requests_total{job=\"checkout\"}[{{range}}]))",
+        "Static labels on every rule: service=checkout"
+      ],
+      "next_steps": [
+        "Check that the SLI counts what users experience (references/choosing-slis.md).",
+        "Print the rules without --explain, save them to a file, then run: promtool check rules <file>"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "slo.page_fast_burn",
+      "severity": "info",
+      "object": "slo/checkout alert/ErrorBudgetBurnPage 1h/5m",
+      "title": "Page: 14.4x burn over 1h and 5m fires after 2% of the budget is spent",
+      "evidence": [
+        "Condition: slo:sli_error:ratio_rate1h > 0.0144 and slo:sli_error:ratio_rate5m > 0.0144 (14.4 x 0.001)",
+        "Budget spent when it fires: 2% (14.4 x 1h / 30d), for any constant error rate above the threshold",
+        "Time to exhaustion at 14.4x: 2d2h (30d / 14.4)",
+        "Detection time at 100% errors: 52s (0.0144 x 1h), plus scrape and rule-evaluation delay",
+        "Reset time: stops firing about 5m after the errors stop (the short window)",
+        "Low traffic: below 70 events per 1h, one bad event alone exceeds the threshold"
+      ],
+      "next_steps": [],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "slo.page_slow_burn",
+      "severity": "info",
+      "object": "slo/checkout alert/ErrorBudgetBurnPage 6h/30m",
+      "title": "Page: 6x burn over 6h and 30m fires after 5% of the budget is spent",
+      "evidence": [
+        "Condition: slo:sli_error:ratio_rate6h > 0.006 and slo:sli_error:ratio_rate30m > 0.006 (6 x 0.001)",
+        "Budget spent when it fires: 5% (6 x 6h / 30d), for any constant error rate above the threshold",
+        "Time to exhaustion at 6x: 5d (30d / 6)",
+        "Detection time at 100% errors: 2m10s (0.006 x 6h), plus scrape and rule-evaluation delay",
+        "Reset time: stops firing about 30m after the errors stop (the short window)",
+        "Low traffic: below 167 events per 6h, one bad event alone exceeds the threshold"
+      ],
+      "next_steps": [],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "slo.ticket_fast_burn",
+      "severity": "info",
+      "object": "slo/checkout alert/ErrorBudgetBurnTicket 1d/2h",
+      "title": "Ticket: 3x burn over 1d and 2h fires after 10% of the budget is spent",
+      "evidence": [
+        "Condition: slo:sli_error:ratio_rate1d > 0.003 and slo:sli_error:ratio_rate2h > 0.003 (3 x 0.001)",
+        "Budget spent when it fires: 10% (3 x 1d / 30d), for any constant error rate above the threshold",
+        "Time to exhaustion at 3x: 10d (30d / 3)",
+        "Detection time at 100% errors: 4m19s (0.003 x 1d), plus scrape and rule-evaluation delay",
+        "Reset time: stops firing about 2h after the errors stop (the short window)",
+        "Low traffic: below 334 events per 1d, one bad event alone exceeds the threshold"
+      ],
+      "next_steps": [],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "slo.ticket_slow_burn",
+      "severity": "info",
+      "object": "slo/checkout alert/ErrorBudgetBurnTicket 3d/6h",
+      "title": "Ticket: 1x burn over 3d and 6h fires after 10% of the budget is spent",
+      "evidence": [
+        "Condition: slo:sli_error:ratio_rate3d > 0.001 and slo:sli_error:ratio_rate6h > 0.001 (1 x 0.001)",
+        "Budget spent when it fires: 10% (1 x 3d / 30d), for any constant error rate above the threshold",
+        "Time to exhaustion at 1x: 30d (30d / 1)",
+        "Detection time at 100% errors: 4m19s (0.001 x 3d), plus scrape and rule-evaluation delay",
+        "Reset time: stops firing about 6h after the errors stop (the short window)",
+        "Low traffic: below 1000 events per 3d, one bad event alone exceeds the threshold"
+      ],
+      "next_steps": [],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Parameters from the Google SRE Workbook, \"Alerting on SLOs\" (multiwindow, multi-burn-rate alerts): page at 14.4x over 1h and 5m or 6x over 6h and 30m; ticket at 3x over 1d and 2h or 1x over 3d and 6h. Threshold = burn rate x (1 - objective).",
+    "The 5m recording rule needs a scrape interval of 75s or less (a rate() range of at least 4 scrapes).",
+    "Route severity=\"page\" to the pager and severity=\"ticket\" to a ticket queue, and inhibit the ticket alert while the page alert fires for the same service (references/why-multiple-windows.md).",
+    "--explain does not check the PromQL; without --explain the script validates the generated rules with promtool check rules when promtool is installed."
+  ],
+  "gaps": []
+}
