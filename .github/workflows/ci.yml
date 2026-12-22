@@ -67,6 +67,9 @@ jobs:
             --exclude 'scorecard\.dev' --exclude 'security/advisories'
             './**/*.md'
           fail: true
+      # After the link check, so lychee never scans tools/eval/node_modules.
+      - name: Eval runner unit tests (mocked; no model calls)
+        run: cd tools/eval && npm ci && npm test
 
   unit:
     name: unit (${{ matrix.label }})

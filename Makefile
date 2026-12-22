@@ -8,7 +8,19 @@ export TEST_BASH
 
 UNIT_DIRS := $(wildcard tests/lib tests/lint tests/install tests/extras) $(wildcard $(addprefix tests/,$(SKILLS)))
 
-.PHONY: help sync check-sync lint unit test integration record hooks sweep
+.PHONY: help sync check-sync lint unit test integration record hooks sweep eval eval-matrix eval-gate
+
+# Evals (tools/eval). Model calls cost money: run.mjs prints an estimate and
+# starts only with EVAL_YES=1 (make eval EVAL_YES=1 ...).
+EVAL_DIR := tools/eval
+EVAL_DEPS := $(EVAL_DIR)/node_modules/.package-lock.json
+EVAL_PUBLISHED := claude-haiku-5-5,ollama:llama3.1:8b,ollama:qwen2.5-coder:7b
+TARGETS ?= claude-haiku-5-5
+JUDGE ?= claude-sonnet-5-5
+SKILL ?=
+EVAL_ID ?=
+MATRIX ?= $(lastword $(sort $(wildcard docs/evals/*/matrix.json)))
+EVAL_RUN = node $(EVAL_DIR)/run.mjs --judge $(JUDGE) $(foreach s,$(SKILL),--skill $(s)) $(foreach e,$(EVAL_ID),--eval-id $(e))
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
@@ -38,3 +50,17 @@ hooks: ## Install the local pre-push denylist hook
 
 sweep: ## Check files and history against your private denylist
 	@tools/dev/sweep.sh
+
+$(EVAL_DEPS): $(EVAL_DIR)/package-lock.json
+	cd $(EVAL_DIR) && npm ci --no-audit --no-fund
+
+eval: $(EVAL_DEPS) ## Run evals (TARGETS=a,b SKILL=name JUDGE=model EVAL_YES=1; paid)
+	$(EVAL_RUN) --targets $(TARGETS)
+
+eval-matrix: $(EVAL_DEPS) ## Run the published matrix (Haiku + two Ollama models), then summarize
+	$(EVAL_RUN) --targets $(EVAL_PUBLISHED)
+	node $(EVAL_DIR)/summarize.mjs
+
+eval-gate: ## Release gate over the latest docs/evals/*/matrix.json (or MATRIX=path)
+	@test -n "$(MATRIX)" || { echo "eval-gate: no docs/evals/*/matrix.json yet; run make eval-matrix"; exit 2; }
+	node $(EVAL_DIR)/gate.mjs $(MATRIX) --skills skills
