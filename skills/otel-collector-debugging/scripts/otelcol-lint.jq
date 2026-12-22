@@ -18,7 +18,7 @@ def signal_words: ["traces", "metrics", "logs", "profiles"];
 # Host part of an endpoint ("host:port", "scheme://host:port/path", "[::1]:4317").
 def endpoint_host:
   sub("^[A-Za-z][A-Za-z0-9+.-]*://"; "") | sub("/.*$"; "") | sub("^[^@]*@"; "")
-  | if startswith("[") then (capture("^\\[(?<h>[^\\]]*)\\]") // {h: ""}).h
+  | if startswith("[") then ((capture("^\\[(?<h>[^\\]]*)\\]") // {}).h // "")
     else sub(":[^:]*$"; "")
     end;
 def is_placeholder: test("\\$\\{");

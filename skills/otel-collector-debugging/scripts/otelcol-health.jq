@@ -61,7 +61,7 @@ def int: floor;
 def log_lines: if type == "string" then split("\n") | map(select(test("\\S"))) else [] end;
 def clip: if length > 300 then .[0:300] + "..." else . end;
 def component_of: (capture("\"otelcol\\.component\\.id\": ?\"(?<c>[^\"]+)\"") // capture("\"name\": ?\"(?<c>[^\"]+)\"") // {c: null}).c;
-def error_of: (capture("\"error\": ?\"(?<e>(?:[^\"\\\\]|\\\\.)*)\"") // {e: null}).e | if . == null then null else gsub("\\\\\""; "\"") end;
+def error_of: ((capture("\"error\": ?\"(?<e>(?:[^\"\\\\]|\\\\.)*)\"") | {e: (.e // "")}) // {e: null}).e | if . == null then null else gsub("\\\\\""; "\"") end;
 
 ($metrics_first[0] | parse_prom) as $m1
 | ($metrics_second[0] | parse_prom) as $m2
