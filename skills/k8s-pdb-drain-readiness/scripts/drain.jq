@@ -383,7 +383,7 @@ def analyze_node($node; $allnodes; $nodemap; $npods; $allpdbs; $maps; $pvcmap; $
 | [$targets[] as $tn | ($nodemap[$tn] // null) | select(. != null) as $node
    | analyze_node($node; $allnodes; $nodemap; $npods; $allpdbs; $maps; $pvcmap; $pvmap; $usage; $inspected) | .[]] as $all
 | [$all[] | {id, severity, object, title, evidence: (.evidence // []), next_steps: (.next_steps // []), route_to: (.route_to // null), excerpt: null}] as $findings
-| [$findings[] | select(.id == "drain.verdict") | .title | split(":")[0]] as $verdicts
+| [$findings[] | select(.id == "drain.verdict") | .title | split(":") | .[0]] as $verdicts
 | {
     title: "Drain readiness",
     findings: $findings,
