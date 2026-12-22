@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Explicit bash runs steps with -eo pipefail, so `make ... | tee` fails when make fails.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
