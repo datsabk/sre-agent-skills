@@ -1,0 +1,64 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-6d9f8c7b5-k2m4n.18a7c3f2sched",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:50:00Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "checkout-6d9f8c7b5-k2m4n",
+        "namespace": "shop"
+      },
+      "reason": "FailedScheduling",
+      "type": "Warning",
+      "message": "0/3 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 2 Insufficient cpu. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.",
+      "action": "Scheduling",
+      "eventTime": "2026-01-01T11:50:00.123456Z",
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "series": {
+        "count": 9,
+        "lastObservedTime": "2026-01-01T11:58:00.654321Z"
+      },
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-control-plane",
+      "source": {}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-6d9f8c7b5-k2m4n.18a7c3f217",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:57:00Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "checkout-6d9f8c7b5-k2m4n",
+        "namespace": "shop"
+      },
+      "reason": "NotTriggerScaleUp",
+      "type": "Normal",
+      "message": "pod didn't trigger scale-up: 1 max node group size reached, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }",
+      "count": 5,
+      "firstTimestamp": "2026-01-01T11:40:00Z",
+      "lastTimestamp": "2026-01-01T11:57:00Z",
+      "source": {
+        "component": "cluster-autoscaler"
+      },
+      "reportingComponent": "cluster-autoscaler",
+      "reportingInstance": ""
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "tool": "pending-pods",
+  "title": "Pending pod scheduling",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "pending.storageclass_missing",
+      "severity": "high",
+      "object": "pod/shop/orders-db-0",
+      "title": "Claim data-orders-db-0 asks for StorageClass \"fast-ssd\", which does not exist, so it is never provisioned",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Claim shop/data-orders-db-0: Pending, storageClassName=fast-ssd",
+        "StorageClasses in the cluster: standard",
+        "Claim event: ProvisioningFailed: storageclass.storage.k8s.io \"fast-ssd\" not found"
+      ],
+      "next_steps": [
+        "Point storageClassName at an existing class (claims are immutable: recreate the claim), or have the cluster owner create the class."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.pvc_not_found",
+      "severity": "high",
+      "object": "pod/shop/reports-6b7c8d9e0-z9x8c",
+      "title": "The pod references PersistentVolumeClaim reports-data, which does not exist",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: persistentvolumeclaim \"reports-data\" not found. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Claim shop/reports-data: not found"
+      ],
+      "next_steps": [
+        "Create the claim or fix claimName in the pod template (a StatefulSet creates its claims from volumeClaimTemplates)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.pvc_unbound",
+      "severity": "high",
+      "object": "pod/shop/search-0",
+      "title": "Claim index-search-0 cannot be bound or provisioned (StorageClass standard, provisioner rancher.io/local-path)",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't find available persistent volumes to bind. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Claim shop/index-search-0: Pending, volumeBindingMode=WaitForFirstConsumer",
+        "2 node(s): node(s) didn't find available persistent volumes to bind",
+        "Claim event: ProvisioningFailed: failed to provision volume with StorageClass \"standard\": configuration error, no node was specified"
+      ],
+      "next_steps": [
+        "Check the provisioner for this class (its controller logs) and the claim: kubectl describe pvc index-search-0 -n shop"
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 3 Pending pod(s) against 3 node(s); 3 object(s) need attention."
+  ],
+  "gaps": []
+}

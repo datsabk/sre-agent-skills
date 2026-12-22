@@ -1,0 +1,61 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "data-orders-db-0.18a7c3f218",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:58:00Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-orders-db-0",
+        "namespace": "shop"
+      },
+      "reason": "ProvisioningFailed",
+      "type": "Warning",
+      "message": "storageclass.storage.k8s.io \"fast-ssd\" not found",
+      "count": 14,
+      "firstTimestamp": "2026-01-01T11:40:00Z",
+      "lastTimestamp": "2026-01-01T11:58:00Z",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "index-search-0.18a7c3f218",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:55:00Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "index-search-0",
+        "namespace": "shop"
+      },
+      "reason": "ProvisioningFailed",
+      "type": "Warning",
+      "message": "failed to provision volume with StorageClass \"standard\": configuration error, no node was specified",
+      "count": 3,
+      "firstTimestamp": "2026-01-01T11:40:00Z",
+      "lastTimestamp": "2026-01-01T11:55:00Z",
+      "source": {
+        "component": "rancher.io/local-path_local-path-provisioner-7b8c9d"
+      },
+      "reportingComponent": "rancher.io/local-path_local-path-provisioner-7b8c9d",
+      "reportingInstance": ""
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

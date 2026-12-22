@@ -1,0 +1,57 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "data-orders-db-0",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:40:00Z"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        },
+        "volumeMode": "Filesystem",
+        "storageClassName": "fast-ssd"
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "index-search-0",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T11:40:00Z"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "1Gi"
+          }
+        },
+        "volumeMode": "Filesystem",
+        "storageClassName": "standard"
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "tool": "pending-pods",
+  "title": "Pending pod scheduling",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "namespace shop",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "pending.node_selector_mismatch",
+      "severity": "high",
+      "object": "pod/shop/ml-batch-7c4d5e6f7-h8j9k",
+      "title": "No node matches the pod's nodeSelector or required node affinity",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "nodeSelector disktype=ssd: 0 node(s) match; values on nodes: hdd",
+        "Computed for control-plane: taint: node-role.kubernetes.io/control-plane:NoSchedule",
+        "Computed for worker-1: node_affinity: labels do not match",
+        "Computed for worker-2: node_affinity: labels do not match"
+      ],
+      "next_steps": [
+        "Compare with the labels that exist: kubectl get nodes --show-labels",
+        "Fix the selector or affinity in the workload's manifest, or label the intended nodes (a node change for a human, in source control or with kubectl label)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "pending.node_selector_mismatch",
+      "severity": "high",
+      "object": "pod/shop/analytics-5f6a7b8c9-q1w2e",
+      "title": "No node matches the pod's nodeSelector or required node affinity",
+      "evidence": [
+        "Scheduler: 0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+        "Required node affinity term: topology.kubernetes.io/zone In [zone-c]",
+        "Computed for control-plane: taint: node-role.kubernetes.io/control-plane:NoSchedule",
+        "Computed for worker-1: node_affinity: labels do not match",
+        "Computed for worker-2: node_affinity: labels do not match"
+      ],
+      "next_steps": [
+        "Compare with the labels that exist: kubectl get nodes --show-labels",
+        "Fix the selector or affinity in the workload's manifest, or label the intended nodes (a node change for a human, in source control or with kubectl label)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 2 Pending pod(s) against 3 node(s); 2 object(s) need attention."
+  ],
+  "gaps": []
+}
