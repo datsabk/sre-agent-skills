@@ -1,0 +1,122 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config tail.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.deprecated_component",
+      "severity": "low",
+      "object": "processor/batch",
+      "title": "Processor batch is deprecated upstream",
+      "evidence": [
+        "Status in v0.167.0 metadata: deprecated for traces, metrics, logs since 2026-11-24",
+        "Exporter-level batching becomes the default in v0.171.0 and removal of the batch processor is planned for v0.177.0 (upstream migration guide)",
+        "On collectors older than v0.167.0 the batch processor is not deprecated and remains the usual choice"
+      ],
+      "next_steps": [
+        "Migration: Use exporter-level batching or the `queue_batch` processor. See the [migration guide](https://opentelemetry.io/blog/2026/collector-batching-migration/).",
+        "Proposed (HUMAN-RUN): remove batch from the pipelines and set sending_queue: {batch: {enabled: true}} on each exporter (raise sending_queue.queue_size, which now holds unbatched requests), or use the queue_batch processor. Blast radius: export request sizes and queue capacity of those exporters. Rollback: restore the batch processor in the pipelines."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.deprecated_alias",
+      "severity": "info",
+      "object": "exporter/otlp/backend",
+      "title": "Exporter type otlp is a deprecated alias of otlp_grpc",
+      "evidence": [
+        "v0.167.0 metadata: type otlp_grpc, deprecated_type otlp"
+      ],
+      "next_steps": [
+        "Still accepted; rename to otlp_grpc only on collectors that already know the new name (older versions accept only otlp)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.double_batching",
+      "severity": "low",
+      "object": "pipeline/traces",
+      "title": "Pipeline traces batches twice: batch processor plus exporter batching",
+      "evidence": [
+        "Exporters with sending_queue.batch: otlp/backend"
+      ],
+      "next_steps": [
+        "The collector warns about this at startup. Keep exporter-level batching and remove the batch processor."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.tls_insecure_remote",
+      "severity": "medium",
+      "object": "exporter/otlp/backend",
+      "title": "Exporter otlp/backend sends telemetry without TLS to a non-local endpoint",
+      "evidence": [
+        "Endpoint: tempo.observability.svc.cluster.local:4317",
+        "tls.insecure: true (plaintext connection)"
+      ],
+      "next_steps": [
+        "Telemetry (and any auth headers) travel in clear text and the backend is not authenticated.",
+        "Proposed (HUMAN-RUN): remove insecure: true, use https:// or set tls.ca_file to the backend CA (mTLS with cert_file/key_file where required). Blast radius: exports from this exporter fail until the backend presents a trusted certificate. Rollback: restore the previous tls block."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.receiver_default_localhost",
+      "severity": "low",
+      "object": "receiver/otlp",
+      "title": "OTLP receiver otlp uses the default endpoint, which is localhost",
+      "evidence": [
+        "Protocols without an endpoint: grpc (defaults localhost:4317 for grpc, localhost:4318 for http since v0.110.0)"
+      ],
+      "next_steps": [
+        "Fine for an agent that only receives from its own pod or host; a gateway or Deployment receiving from other pods must bind to ${env:MY_POD_IP}:4317 (or 0.0.0.0), otherwise clients get connection refused."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.telemetry_metrics_disabled",
+      "severity": "low",
+      "object": "service.telemetry",
+      "title": "Collector internal metrics are disabled (level: none)",
+      "evidence": [
+        "service.telemetry.metrics.level: none"
+      ],
+      "next_steps": [
+        "Without internal metrics there is no visibility into refused, failed or queued data; use level: normal (the default)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.tail_sampling_no_lb",
+      "severity": "high",
+      "object": "pipeline/traces",
+      "title": "tail_sampling needs every span of a trace on the same collector instance",
+      "evidence": [
+        "Pipelines with tail_sampling: traces",
+        "Replicas: 3",
+        "No load_balancing exporter with routing_key: traceID in this config"
+      ],
+      "next_steps": [
+        "With more than one replica behind a plain Service, spans of one trace land on different instances and each samples an incomplete trace (broken traces, wrong decisions).",
+        "Proposed (HUMAN-RUN): deploy a first collector tier with the load_balancing exporter (routing_key: traceID, resolver k8s or dns pointing at a headless Service of this tier). Blast radius: all trace traffic is re-routed through the new tier. Rollback: point senders back at this tier directly."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Pipelines: traces [otlp] -> [memory_limiter, tail_sampling, batch] -> [otlp/backend]",
+    "Upstream validate not run (no otelcol-contrib or otelcol on PATH, --no-validate, or a replay)."
+  ],
+  "gaps": []
+}

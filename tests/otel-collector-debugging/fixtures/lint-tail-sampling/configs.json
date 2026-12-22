@@ -1,0 +1,70 @@
+[
+  {
+    "path": "tail.yaml",
+    "docs": [
+      {
+        "receivers": {
+          "otlp": {
+            "protocols": {
+              "grpc": {}
+            }
+          }
+        },
+        "processors": {
+          "memory_limiter": {
+            "check_interval": "1s",
+            "limit_percentage": 75
+          },
+          "tail_sampling": {
+            "decision_wait": "10s",
+            "policies": [
+              {
+                "name": "errors",
+                "type": "status_code",
+                "status_code": {
+                  "status_codes": [
+                    "ERROR"
+                  ]
+                }
+              }
+            ]
+          },
+          "batch": {}
+        },
+        "exporters": {
+          "otlp/backend": {
+            "endpoint": "tempo.observability.svc.cluster.local:4317",
+            "tls": {
+              "insecure": true
+            },
+            "sending_queue": {
+              "batch": {}
+            }
+          }
+        },
+        "service": {
+          "telemetry": {
+            "metrics": {
+              "level": "none"
+            }
+          },
+          "pipelines": {
+            "traces": {
+              "receivers": [
+                "otlp"
+              ],
+              "processors": [
+                "memory_limiter",
+                "tail_sampling",
+                "batch"
+              ],
+              "exporters": [
+                "otlp/backend"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+]

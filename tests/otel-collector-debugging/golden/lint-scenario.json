@@ -1,0 +1,139 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config otelcol-config.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.unused_component",
+      "severity": "medium",
+      "object": "exporter/debug",
+      "title": "Exporter debug is defined but not used in any pipeline",
+      "evidence": [
+        "Not referenced by any of: traces",
+        "The collector ignores unused components silently"
+      ],
+      "next_steps": [
+        "If data should reach this exporter, add it to the pipeline's exporters list; otherwise remove it."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.extension_not_enabled",
+      "severity": "medium",
+      "object": "extension/zpages",
+      "title": "Extension zpages is configured but not enabled in service.extensions",
+      "evidence": [
+        "Enabled extensions: health_check"
+      ],
+      "next_steps": [
+        "Add zpages to service.extensions, or delete its configuration."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.deprecated_component",
+      "severity": "low",
+      "object": "processor/batch",
+      "title": "Processor batch is deprecated upstream",
+      "evidence": [
+        "Status in v0.167.0 metadata: deprecated for traces, metrics, logs since 2026-11-24",
+        "Exporter-level batching becomes the default in v0.171.0 and removal of the batch processor is planned for v0.177.0 (upstream migration guide)",
+        "On collectors older than v0.167.0 the batch processor is not deprecated and remains the usual choice"
+      ],
+      "next_steps": [
+        "Migration: Use exporter-level batching or the `queue_batch` processor. See the [migration guide](https://opentelemetry.io/blog/2026/collector-batching-migration/).",
+        "Proposed (HUMAN-RUN): remove batch from the pipelines and set sending_queue: {batch: {enabled: true}} on each exporter (raise sending_queue.queue_size, which now holds unbatched requests), or use the queue_batch processor. Blast radius: export request sizes and queue capacity of those exporters. Rollback: restore the batch processor in the pipelines."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.deprecated_alias",
+      "severity": "info",
+      "object": "exporter/otlp/blackhole",
+      "title": "Exporter type otlp is a deprecated alias of otlp_grpc",
+      "evidence": [
+        "v0.167.0 metadata: type otlp_grpc, deprecated_type otlp"
+      ],
+      "next_steps": [
+        "Still accepted; rename to otlp_grpc only on collectors that already know the new name (older versions accept only otlp)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.memory_limiter_not_first",
+      "severity": "medium",
+      "object": "pipeline/traces",
+      "title": "memory_limiter is not the first processor in pipeline traces",
+      "evidence": [
+        "Processors: batch -> memory_limiter",
+        "memory_limiter is at position 2"
+      ],
+      "next_steps": [
+        "Upstream recommends memory_limiter first, so it refuses data before other processors buffer it and backpressure reaches the receivers.",
+        "Proposed (HUMAN-RUN): move memory_limiter to the front of this pipeline's processors list. Blast radius: this pipeline's processing order. Rollback: restore the previous order."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.tls_insecure_remote",
+      "severity": "high",
+      "object": "exporter/otlp/blackhole",
+      "title": "Exporter otlp/blackhole sends telemetry without TLS to a non-local endpoint",
+      "evidence": [
+        "Endpoint: blackhole.invalid:4317",
+        "tls.insecure: true (plaintext connection)"
+      ],
+      "next_steps": [
+        "Telemetry (and any auth headers) travel in clear text and the backend is not authenticated.",
+        "Proposed (HUMAN-RUN): remove insecure: true, use https:// or set tls.ca_file to the backend CA (mTLS with cert_file/key_file where required). Blast radius: exports from this exporter fail until the backend presents a trusted certificate. Rollback: restore the previous tls block."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.bind_all_interfaces",
+      "severity": "low",
+      "object": "receiver/otlp",
+      "title": "Receiver otlp listens on all network interfaces",
+      "evidence": [
+        "protocols.grpc.endpoint: 0.0.0.0:4317",
+        "Since v0.110.0 (feature gate component.UseLocalHostAsDefaultHost, stable) server endpoints default to localhost; this config opts back in to every interface"
+      ],
+      "next_steps": [
+        "Inside a container or pod this is often required, but bind to the specific address instead where possible: ${env:MY_POD_IP}:<port> from the downward API in Kubernetes, or the service name in Docker Compose.",
+        "Limit who can reach the port with a NetworkPolicy, security group or host firewall."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.bind_all_interfaces",
+      "severity": "low",
+      "object": "service.telemetry",
+      "title": "Internal metrics are served on all network interfaces",
+      "evidence": [
+        "service.telemetry.metrics.readers pull prometheus host: 0.0.0.0, port: 8888",
+        "The default host is 127.0.0.1"
+      ],
+      "next_steps": [
+        "Needed when something outside the pod or container scrapes the collector; restrict access to the port with a NetworkPolicy or firewall."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Pipelines: traces [otlp] -> [batch, memory_limiter] -> [otlp/blackhole]",
+    "Upstream validate not run (no otelcol-contrib or otelcol on PATH, --no-validate, or a replay)."
+  ],
+  "gaps": []
+}

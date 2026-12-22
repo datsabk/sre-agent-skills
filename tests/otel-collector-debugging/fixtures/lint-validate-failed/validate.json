@@ -1,0 +1,6 @@
+{
+  "binary": "otelcol-contrib",
+  "version": "otelcol-contrib version 0.167.0",
+  "exit_code": 1,
+  "output": "Error: invalid configuration: exporters::otlp_grpc/backend: unsupported compression type \"zstdx\"\n2026/01/01 12:00:00 collector server run finished with error: invalid configuration: exporters::otlp_grpc/backend: unsupported compression type \"zstdx\"\n"
+}

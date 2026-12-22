@@ -1,0 +1,30 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config gateway.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.validate_failed",
+      "severity": "critical",
+      "object": "config",
+      "title": "otelcol-contrib validate rejects the configuration",
+      "evidence": [
+        "Exit code: 1",
+        "Validator: otelcol-contrib version 0.167.0"
+      ],
+      "next_steps": [
+        "Fix the error in the excerpt; the collector refuses to start with this configuration."
+      ],
+      "route_to": null,
+      "excerpt": "Error: invalid configuration: exporters::otlp_grpc/backend: unsupported compression type \"zstdx\"\n2026/01/01 12:00:00 collector server run finished with error: invalid configuration: exporters::otlp_grpc/backend: unsupported compression type \"zstdx\""
+    }
+  ],
+  "notes": [
+    "Pipelines: traces [otlp] -> [memory_limiter, k8s_attributes] -> [otlp_grpc/backend]; logs [otlp] -> [memory_limiter] -> [otlp_grpc/backend]"
+  ],
+  "gaps": []
+}

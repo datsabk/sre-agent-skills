@@ -1,0 +1,15 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config healthy.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Pipelines: traces [otlp] -> [memory_limiter, k8s_attributes] -> [otlp_grpc/backend]; logs [otlp] -> [memory_limiter] -> [otlp_grpc/backend]",
+    "Upstream validate not run (no otelcol-contrib or otelcol on PATH, --no-validate, or a replay)."
+  ],
+  "gaps": []
+}

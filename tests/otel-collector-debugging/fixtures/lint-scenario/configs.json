@@ -1,0 +1,91 @@
+[
+  {
+    "path": "otelcol-config.yaml",
+    "docs": [
+      {
+        "extensions": {
+          "health_check": {},
+          "zpages": {}
+        },
+        "receivers": {
+          "otlp": {
+            "protocols": {
+              "grpc": {
+                "endpoint": "0.0.0.0:4317"
+              }
+            }
+          }
+        },
+        "processors": {
+          "batch": {
+            "timeout": "200ms"
+          },
+          "memory_limiter": {
+            "check_interval": "1s",
+            "limit_mib": 200,
+            "spike_limit_mib": 40
+          }
+        },
+        "exporters": {
+          "otlp/blackhole": {
+            "endpoint": "blackhole.invalid:4317",
+            "tls": {
+              "insecure": true
+            },
+            "timeout": "2s",
+            "retry_on_failure": {
+              "enabled": true,
+              "initial_interval": "1s",
+              "max_interval": "2s",
+              "max_elapsed_time": "5s"
+            },
+            "sending_queue": {
+              "enabled": true,
+              "num_consumers": 2,
+              "queue_size": 20
+            }
+          },
+          "debug": {
+            "verbosity": "detailed"
+          }
+        },
+        "service": {
+          "extensions": [
+            "health_check"
+          ],
+          "telemetry": {
+            "metrics": {
+              "level": "normal",
+              "readers": [
+                {
+                  "pull": {
+                    "exporter": {
+                      "prometheus": {
+                        "host": "0.0.0.0",
+                        "port": 8888
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pipelines": {
+            "traces": {
+              "receivers": [
+                "otlp"
+              ],
+              "processors": [
+                "batch",
+                "memory_limiter"
+              ],
+              "exporters": [
+                "otlp/blackhole"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+]

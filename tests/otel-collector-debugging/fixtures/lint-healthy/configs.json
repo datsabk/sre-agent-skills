@@ -1,0 +1,97 @@
+[
+  {
+    "path": "healthy.yaml",
+    "docs": [
+      {
+        "extensions": {
+          "health_check": {
+            "endpoint": "${env:MY_POD_IP}:13133"
+          }
+        },
+        "receivers": {
+          "otlp": {
+            "protocols": {
+              "grpc": {
+                "endpoint": "${env:MY_POD_IP}:4317"
+              },
+              "http": {
+                "endpoint": "${env:MY_POD_IP}:4318"
+              }
+            }
+          }
+        },
+        "processors": {
+          "memory_limiter": {
+            "check_interval": "1s",
+            "limit_percentage": 80,
+            "spike_limit_percentage": 20
+          },
+          "k8s_attributes": {}
+        },
+        "exporters": {
+          "otlp_grpc/backend": {
+            "endpoint": "otlp.example.com:4317",
+            "tls": {
+              "ca_file": "/etc/otelcol/ca.pem"
+            },
+            "headers": {
+              "authorization": "[REDACTED]"
+            },
+            "sending_queue": {
+              "queue_size": 5000,
+              "batch": {
+                "enabled": true
+              }
+            }
+          }
+        },
+        "service": {
+          "extensions": [
+            "health_check"
+          ],
+          "telemetry": {
+            "metrics": {
+              "readers": [
+                {
+                  "pull": {
+                    "exporter": {
+                      "prometheus": {
+                        "host": "${env:MY_POD_IP}",
+                        "port": 8888
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pipelines": {
+            "traces": {
+              "receivers": [
+                "otlp"
+              ],
+              "processors": [
+                "memory_limiter",
+                "k8s_attributes"
+              ],
+              "exporters": [
+                "otlp_grpc/backend"
+              ]
+            },
+            "logs": {
+              "receivers": [
+                "otlp"
+              ],
+              "processors": [
+                "memory_limiter"
+              ],
+              "exporters": [
+                "otlp_grpc/backend"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+]
