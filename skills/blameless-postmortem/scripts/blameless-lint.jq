@@ -61,9 +61,9 @@ def scan_lines:
    | ($lines | to_entries | map(select(.value.heading != null and (.value.heading.title | ascii_downcase | test($r.re))))) as $hits
    | if ($hits | length) == 0 then {name: $r.name, found: false, lines: []}
      else ($hits[0].key) as $i | ($hits[0].value.heading.level) as $lv
-       | ([$lines[($i + 1):] | to_entries[] | select(.value.heading != null and .value.heading.level <= $lv) | .key] | first // null) as $end
+       | ([$lines[($i + 1):] | to_entries[] | select(.value.heading != null and .value.heading.level <= $lv) | .key] | first // null) as $stop
        | {name: $r.name, found: true, heading_line: $hits[0].value.n,
-          lines: ($lines[($i + 1):] | if $end == null then . else .[0:$end] end | map(select(.heading == null and (.text | test("\\S")))))}
+          lines: ($lines[($i + 1):] | if $stop == null then . else .[0:$stop] end | map(select(.heading == null and (.text | test("\\S")))))}
      end] as $sections
 | def section($name): ($sections | map(select(.name == $name)) | first);
 
