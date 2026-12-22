@@ -1,0 +1,171 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:48:20Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:49:10Z",
+      "message": "System OOM encountered, victim process: java, pid: 48211",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:48:20Z",
+        "name": "worker-1.18f3e1",
+        "namespace": "default"
+      },
+      "reason": "SystemOOM",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:50:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:50:00Z",
+      "message": "Node worker-1 status is now: NodeHasInsufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:50:00Z",
+        "name": "worker-1.18f3e2",
+        "namespace": "default"
+      },
+      "reason": "NodeHasInsufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 3,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:50:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-1"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:53:30Z",
+      "message": "Attempting to reclaim memory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:50:00Z",
+        "name": "worker-1.18f3e3",
+        "namespace": "default"
+      },
+      "reason": "EvictionThresholdMet",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:25:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:25:00Z",
+      "message": "Node worker-2 status is now: NodeHasInsufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:25:00Z",
+        "name": "worker-2.18f3e4",
+        "namespace": "default"
+      },
+      "reason": "NodeHasInsufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-2",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-2"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:25:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:25:00Z",
+      "message": "Attempting to reclaim memory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:25:00Z",
+        "name": "worker-2.18f3e5",
+        "namespace": "default"
+      },
+      "reason": "EvictionThresholdMet",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-2",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-2"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:31:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "name": "worker-2"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:31:00Z",
+      "message": "Node worker-2 status is now: NodeHasSufficientMemory",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:31:00Z",
+        "name": "worker-2.18f3e6",
+        "namespace": "default"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-2",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-2"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,839 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:05:00Z",
+        "labels": {
+          "k8s-app": "kube-proxy"
+        },
+        "name": "kube-proxy-r5t6y",
+        "namespace": "kube-system",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "kube-proxy"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "kube-proxy",
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "resources": {}
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-01T09:05:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "name": "kube-proxy",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-01T09:05:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2025-12-01T09:05:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:05:00Z",
+        "labels": {
+          "k8s-app": "kindnet"
+        },
+        "name": "kindnet-r5t6y",
+        "namespace": "kube-system",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "kindnet"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "kindnet-cni",
+            "image": "docker.io/kindest/kindnetd:v20250512-df8de77b",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "50Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "50Mi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-01T09:05:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "docker.io/kindest/kindnetd:v20250512-df8de77b",
+            "name": "kindnet-cni",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-01T09:05:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Guaranteed",
+        "startTime": "2025-12-01T09:05:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:54:10Z",
+        "labels": {
+          "app": "report-gen",
+          "pod-template-hash": "58d7c6b4f9"
+        },
+        "name": "report-gen-58d7c6b4f9-h7j8k",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "report-gen-58d7c6b4f9"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/report-gen:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "4Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-01-01T11:54:10Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/report-gen:1.4.2",
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-01-01T11:54:10Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-01-01T11:54:10Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-30T08:00:00Z",
+        "labels": {
+          "app": "payments-api",
+          "pod-template-hash": "6d8f9c7b5"
+        },
+        "name": "payments-api-6d8f9c7b5-n4m5b",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "payments-api-6d8f9c7b5"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/payments-api:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-30T08:00:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/payments-api:1.4.2",
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-30T08:00:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2025-12-30T08:00:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-30T08:00:00Z",
+        "labels": {
+          "app": "payments-api",
+          "pod-template-hash": "6d8f9c7b5"
+        },
+        "name": "payments-api-6d8f9c7b5-v6c7x",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "payments-api-6d8f9c7b5"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/payments-api:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-30T08:00:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/payments-api:1.4.2",
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-30T08:00:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2025-12-30T08:00:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-30T08:00:00Z",
+        "labels": {
+          "app": "search-indexer"
+        },
+        "name": "search-indexer-0",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "search-indexer"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "indexer",
+            "image": "ghcr.io/example/search-indexer:3.1.0",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "4Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-30T08:00:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/search-indexer:3.1.0",
+            "name": "indexer",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-30T08:00:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2025-12-30T08:00:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:30:00Z",
+        "labels": {
+          "batch.kubernetes.io/job-name": "batch-import-29475000"
+        },
+        "name": "batch-import-29475000-zx9cv",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "batch-import-29475000"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "importer",
+            "image": "ghcr.io/example/batch-import:0.8.1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "Evicted",
+        "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 61440Ki. Container importer was using 1258291Ki, request is 0, has larger consumption of memory. ",
+        "qosClass": "BestEffort",
+        "startTime": "2026-01-01T11:30:00Z",
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-01-01T11:51:00Z",
+            "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 61440Ki. Container importer was using 1258291Ki, request is 0, has larger consumption of memory. ",
+            "reason": "TerminationByKubelet",
+            "status": "True",
+            "type": "DisruptionTarget"
+          },
+          {
+            "lastTransitionTime": "2026-01-01T11:51:00Z",
+            "reason": "PodFailed",
+            "status": "False",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/batch-import:0.8.1",
+            "name": "importer",
+            "ready": false,
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "exitCode": 137,
+                "finishedAt": "2026-01-01T11:51:00Z",
+                "reason": "Error",
+                "startedAt": "2026-01-01T09:30:00Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T09:30:00Z",
+        "labels": {
+          "app": "report-gen",
+          "pod-template-hash": "58d7c6b4f9"
+        },
+        "name": "report-gen-58d7c6b4f9-w2e3r",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "report-gen-58d7c6b4f9"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "report",
+            "image": "ghcr.io/example/report-gen:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "4Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-1",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "Evicted",
+        "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 87040Ki. Container report was using 3145728Ki, request is 512Mi, has larger consumption of memory. ",
+        "qosClass": "Burstable",
+        "startTime": "2026-01-01T09:30:00Z",
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-01-01T11:53:30Z",
+            "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 87040Ki. Container report was using 3145728Ki, request is 512Mi, has larger consumption of memory. ",
+            "reason": "TerminationByKubelet",
+            "status": "True",
+            "type": "DisruptionTarget"
+          },
+          {
+            "lastTransitionTime": "2026-01-01T11:53:30Z",
+            "reason": "PodFailed",
+            "status": "False",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/report-gen:1.4.2",
+            "name": "report",
+            "ready": false,
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "exitCode": 137,
+                "finishedAt": "2026-01-01T11:53:30Z",
+                "reason": "Error",
+                "startedAt": "2026-01-01T09:30:00Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:05:00Z",
+        "labels": {
+          "k8s-app": "kube-proxy"
+        },
+        "name": "kube-proxy-b7n8m",
+        "namespace": "kube-system",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "kube-proxy"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "kube-proxy",
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "resources": {}
+          }
+        ],
+        "nodeName": "worker-2",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-01T09:05:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "registry.k8s.io/kube-proxy:v1.37.0",
+            "name": "kube-proxy",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-01T09:05:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "BestEffort",
+        "startTime": "2025-12-01T09:05:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:05:00Z",
+        "labels": {
+          "k8s-app": "kindnet"
+        },
+        "name": "kindnet-b7n8m",
+        "namespace": "kube-system",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "kindnet"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "kindnet-cni",
+            "image": "docker.io/kindest/kindnetd:v20250512-df8de77b",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "50Mi"
+              },
+              "limits": {
+                "cpu": "100m",
+                "memory": "50Mi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-2",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-01T09:05:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "docker.io/kindest/kindnetd:v20250512-df8de77b",
+            "name": "kindnet-cni",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-01T09:05:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Guaranteed",
+        "startTime": "2025-12-01T09:05:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-30T08:00:00Z",
+        "labels": {
+          "app": "orders",
+          "pod-template-hash": "5c4b3a2d1"
+        },
+        "name": "orders-5c4b3a2d1-lmnop",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "orders-5c4b3a2d1"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/orders:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "1500m",
+                "memory": "6Gi"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "8Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-2",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-30T08:00:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/orders:1.4.2",
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-30T08:00:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2025-12-30T08:00:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2025-12-30T08:00:00Z",
+        "labels": {
+          "app": "checkout",
+          "pod-template-hash": "7f8e9d0c1"
+        },
+        "name": "checkout-7f8e9d0c1-qwert",
+        "namespace": "shop",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "checkout-7f8e9d0c1"
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "ghcr.io/example/checkout:1.4.2",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "3Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "worker-2",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "terminationGracePeriodSeconds": 30
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2025-12-30T08:00:00Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "image": "ghcr.io/example/checkout:1.4.2",
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2025-12-30T08:00:00Z"
+              }
+            }
+          }
+        ],
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2025-12-30T08:00:00Z"
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

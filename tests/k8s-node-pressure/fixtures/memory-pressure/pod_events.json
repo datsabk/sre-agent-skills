@@ -1,0 +1,71 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:51:00Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "batch-import-29475000-zx9cv",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:51:00Z",
+      "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 61440Ki. Container importer was using 1258291Ki, request is 0, has larger consumption of memory. ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:51:00Z",
+        "name": "batch-import-29475000-zx9cv.18f3f1",
+        "namespace": "shop",
+        "annotations": {
+          "starved_resource": "memory"
+        }
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-01-01T11:53:30Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "report-gen-58d7c6b4f9-w2e3r",
+        "namespace": "shop"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-01-01T11:53:30Z",
+      "message": "The node was low on resource: memory. Threshold quantity: 100Mi, available: 87040Ki. Container report was using 3145728Ki, request is 512Mi, has larger consumption of memory. ",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:53:30Z",
+        "name": "report-gen-58d7c6b4f9-w2e3r.18f3f2",
+        "namespace": "shop",
+        "annotations": {
+          "starved_resource": "memory"
+        }
+      },
+      "reason": "Evicted",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

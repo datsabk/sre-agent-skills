@@ -1,0 +1,304 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:00:00Z",
+        "name": "control-plane-1",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "control-plane-1",
+          "kubernetes.io/os": "linux",
+          "node-role.kubernetes.io/control-plane": ""
+        }
+      },
+      "spec": {
+        "podCIDR": "10.244.0.0/24",
+        "podCIDRs": [
+          "10.244.0.0/24"
+        ],
+        "taints": [
+          {
+            "effect": "NoSchedule",
+            "key": "node-role.kubernetes.io/control-plane"
+          }
+        ]
+      },
+      "status": {
+        "addresses": [
+          {
+            "address": "192.0.2.10",
+            "type": "InternalIP"
+          },
+          {
+            "address": "control-plane-1",
+            "type": "Hostname"
+          }
+        ],
+        "allocatable": {
+          "cpu": "3920m",
+          "ephemeral-storage": "95551679124",
+          "hugepages-2Mi": "0",
+          "memory": "15257920Ki",
+          "pods": "110"
+        },
+        "capacity": {
+          "cpu": "4",
+          "ephemeral-storage": "103675824Ki",
+          "hugepages-2Mi": "0",
+          "memory": "16380224Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:01:00Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "architecture": "amd64",
+          "bootID": "0b6f2c1e-0a2b-4c3d-9e8f-1a2b3c4d5e6f",
+          "containerRuntimeVersion": "containerd://2.1.4",
+          "kernelVersion": "6.8.0-60-generic",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.37.0",
+          "machineID": "9f8e7d6c5b4a03c2d1e0f9a8b7c6d",
+          "operatingSystem": "linux",
+          "osImage": "Ubuntu 24.04.3 LTS",
+          "systemUUID": "4c4c4544-0000-1010-8030-b2c04f4e3132"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:00:00Z",
+        "name": "worker-1",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "worker-1",
+          "kubernetes.io/os": "linux"
+        }
+      },
+      "spec": {
+        "podCIDR": "10.244.1.0/24",
+        "podCIDRs": [
+          "10.244.1.0/24"
+        ]
+      },
+      "status": {
+        "addresses": [
+          {
+            "address": "192.0.2.11",
+            "type": "InternalIP"
+          },
+          {
+            "address": "worker-1",
+            "type": "Hostname"
+          }
+        ],
+        "allocatable": {
+          "cpu": "3920m",
+          "ephemeral-storage": "95551679124",
+          "hugepages-2Mi": "0",
+          "memory": "15257920Ki",
+          "pods": "110"
+        },
+        "capacity": {
+          "cpu": "4",
+          "ephemeral-storage": "103675824Ki",
+          "hugepages-2Mi": "0",
+          "memory": "16380224Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:01:00Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "architecture": "amd64",
+          "bootID": "0b6f2c1e-1a2b-4c3d-9e8f-1a2b3c4d5e6f",
+          "containerRuntimeVersion": "containerd://2.1.4",
+          "kernelVersion": "6.8.0-60-generic",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.37.0",
+          "machineID": "9f8e7d6c5b4a13c2d1e0f9a8b7c6d",
+          "operatingSystem": "linux",
+          "osImage": "Ubuntu 24.04.3 LTS",
+          "systemUUID": "4c4c4544-0010-1010-8030-b2c04f4e3132"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2025-12-01T09:00:00Z",
+        "name": "worker-2",
+        "labels": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "worker-2",
+          "kubernetes.io/os": "linux"
+        }
+      },
+      "spec": {
+        "podCIDR": "10.244.2.0/24",
+        "podCIDRs": [
+          "10.244.2.0/24"
+        ]
+      },
+      "status": {
+        "addresses": [
+          {
+            "address": "192.0.2.12",
+            "type": "InternalIP"
+          },
+          {
+            "address": "worker-2",
+            "type": "Hostname"
+          }
+        ],
+        "allocatable": {
+          "cpu": "3920m",
+          "ephemeral-storage": "95551679124",
+          "hugepages-2Mi": "0",
+          "memory": "15257920Ki",
+          "pods": "110"
+        },
+        "capacity": {
+          "cpu": "4",
+          "ephemeral-storage": "103675824Ki",
+          "hugepages-2Mi": "0",
+          "memory": "16380224Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:00:00Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-01-01T11:58:30Z",
+            "lastTransitionTime": "2025-12-01T09:01:00Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "nodeInfo": {
+          "architecture": "amd64",
+          "bootID": "0b6f2c1e-2a2b-4c3d-9e8f-1a2b3c4d5e6f",
+          "containerRuntimeVersion": "containerd://2.1.4",
+          "kernelVersion": "6.8.0-60-generic",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.37.0",
+          "machineID": "9f8e7d6c5b4a23c2d1e0f9a8b7c6d",
+          "operatingSystem": "linux",
+          "osImage": "Ubuntu 24.04.3 LTS",
+          "systemUUID": "4c4c4544-0020-1010-8030-b2c04f4e3132"
+        }
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

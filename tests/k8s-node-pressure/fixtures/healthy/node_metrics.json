@@ -1,0 +1,52 @@
+{
+  "apiVersion": "metrics.k8s.io/v1beta1",
+  "items": [
+    {
+      "metadata": {
+        "creationTimestamp": "2026-01-01T12:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "control-plane-1"
+        },
+        "name": "control-plane-1"
+      },
+      "timestamp": "2026-01-01T11:59:50Z",
+      "usage": {
+        "cpu": "310123456n",
+        "memory": "2202008Ki"
+      },
+      "window": "20.032s"
+    },
+    {
+      "metadata": {
+        "creationTimestamp": "2026-01-01T12:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "worker-1"
+        },
+        "name": "worker-1"
+      },
+      "timestamp": "2026-01-01T11:59:50Z",
+      "usage": {
+        "cpu": "421987654n",
+        "memory": "3565158Ki"
+      },
+      "window": "20.032s"
+    },
+    {
+      "metadata": {
+        "creationTimestamp": "2026-01-01T12:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "worker-2"
+        },
+        "name": "worker-2"
+      },
+      "timestamp": "2026-01-01T11:59:50Z",
+      "usage": {
+        "cpu": "283456789n",
+        "memory": "2936012Ki"
+      },
+      "window": "20.032s"
+    }
+  ],
+  "kind": "NodeMetricsList",
+  "metadata": {}
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "node-pressure",
+  "title": "Node pressure",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "all nodes",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Analyzed 3 node(s): 3 Ready, 0 NotReady or Unknown, 0 cordoned.",
+    "API server v1.37.0. Kubelet versions: v1.37.0 (3 node(s)).",
+    "Taint node-role.kubernetes.io/control-plane:NoSchedule on control-plane-1 is expected (it keeps ordinary workloads off control-plane nodes) and is not reported.",
+    "node/control-plane-1: Ready, kubelet v1.37.0, 5 pod(s) of 110; CPU requests 550m (14%), limits 100m (2%), usage 310m (7%) of 3.9 allocatable; memory requests 220Mi (1%), limits 220Mi (1%), usage 2Gi (14%) of 14.5Gi allocatable",
+    "node/worker-1: Ready, kubelet v1.37.0, 4 pod(s) of 110; CPU requests 550m (14%), limits 1.6 (40%), usage 421m (10%) of 3.9 allocatable; memory requests 562Mi (3%), limits 1Gi (7%), usage 3.3Gi (23%) of 14.5Gi allocatable",
+    "node/worker-2: Ready, kubelet v1.37.0, 4 pod(s) of 110; CPU requests 850m (21%), limits 2.1 (53%), usage 283m (7%) of 3.9 allocatable; memory requests 1.2Gi (8%), limits 1.5Gi (10%), usage 2.7Gi (19%) of 14.5Gi allocatable",
+    "No NotReady nodes, pressure conditions, recent evictions or unsupported version skew found."
+  ],
+  "gaps": []
+}
