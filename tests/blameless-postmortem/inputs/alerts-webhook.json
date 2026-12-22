@@ -1,0 +1,18 @@
+{"version": "4", "groupKey": "{}:{alertname=\"CheckoutHighErrorRate\"}", "truncatedAlerts": 0, "status": "firing", "receiver": "pager",
+ "groupLabels": {"alertname": "CheckoutHighErrorRate"}, "commonLabels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+ "commonAnnotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "externalURL": "http://alertmanager.example.com:9093",
+ "alerts": [{"status": "firing", "labels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+             "annotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "startsAt": "2026-01-01T08:05:00.000Z", "endsAt": "0001-01-01T00:00:00Z",
+             "generatorURL": "http://prometheus.example.com:9090/graph?g0.expr=checkout_5xx_ratio", "fingerprint": "4f1c2b3a5d6e7f80"}]}
+{"version": "4", "groupKey": "{}:{alertname=\"CheckoutHighErrorRate\"}", "truncatedAlerts": 0, "status": "firing", "receiver": "pager",
+ "groupLabels": {"alertname": "CheckoutHighErrorRate"}, "commonLabels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+ "commonAnnotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "externalURL": "http://alertmanager.example.com:9093",
+ "alerts": [{"status": "firing", "labels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+             "annotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "startsAt": "2026-01-01T08:05:00.000Z", "endsAt": "0001-01-01T00:00:00Z",
+             "generatorURL": "http://prometheus.example.com:9090/graph?g0.expr=checkout_5xx_ratio", "fingerprint": "4f1c2b3a5d6e7f80"}]}
+{"version": "4", "groupKey": "{}:{alertname=\"CheckoutHighErrorRate\"}", "truncatedAlerts": 0, "status": "resolved", "receiver": "pager",
+ "groupLabels": {"alertname": "CheckoutHighErrorRate"}, "commonLabels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+ "commonAnnotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "externalURL": "http://alertmanager.example.com:9093",
+ "alerts": [{"status": "resolved", "labels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"},
+             "annotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "startsAt": "2026-01-01T08:05:00.000Z", "endsAt": "2026-01-01T09:47:30.000Z",
+             "generatorURL": "http://prometheus.example.com:9090/graph?g0.expr=checkout_5xx_ratio", "fingerprint": "4f1c2b3a5d6e7f80"}]}

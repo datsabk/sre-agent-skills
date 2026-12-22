@@ -1,0 +1,4 @@
+{"time": "2026-01-01T10:40:00Z", "actor": "ci-pipeline", "action": "deploy checkout 2.4.0 to shop (image ghcr.io/example/checkout:2.4.0)"}
+{"time": "2026-01-01T11:45:00+01:00", "actor": "release-manager", "action": "enable feature flag new-cart for 50% of users"}
+{"time": "2026-01-01 11:20:00", "actor": "on-call", "action": "roll back checkout to 2.3.9"}
+{"time": "soon", "actor": "on-call", "action": "post status page update"}

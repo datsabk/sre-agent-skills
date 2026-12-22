@@ -1,0 +1,7 @@
+[
+  {
+    "time": "2026-01-01T10:40:00Z",
+    "actor": "ci-pipeline",
+    "action": "deploy checkout 2.4.0 to shop (image ghcr.io/example/checkout:2.4.0)"
+  }
+]

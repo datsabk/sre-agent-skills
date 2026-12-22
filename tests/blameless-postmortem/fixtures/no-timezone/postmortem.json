@@ -1,0 +1,1 @@
+"# Postmortem: cart latency\n\n## Summary\n\nCart was slow for 20 minutes.\n\n## Timeline\n\n- 10:40: deploy of cart 1.8.0\n- 10:52: latency alert fired\n- 11:00: rollback finished\n"

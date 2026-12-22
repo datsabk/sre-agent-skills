@@ -1,0 +1,247 @@
+{
+  "tool": "blameless-lint",
+  "title": "Blameless postmortem lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "postmortem (saved capture)",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "postmortem.blame_language",
+      "severity": "medium",
+      "object": "line 16",
+      "title": "Blame language: \"careless\" (1x)",
+      "evidence": [
+        "Line 16: \"which was careless. It was simply a matter of looking at one graph. Bob's mistake caused the outage.\""
+      ],
+      "next_steps": [
+        "Remove the judgment; describe the action and the conditions that made it likely (time pressure, unclear runbook, missing guardrail)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.blame_language",
+      "severity": "medium",
+      "object": "line 15",
+      "title": "Blame language: \"failed to\" (1x)",
+      "evidence": [
+        "Line 15: \"The root cause was human error: the engineer failed to check the dashboard before deploying,\""
+      ],
+      "next_steps": [
+        "Describe what happened and why it made sense at the time (\"the dashboard did not show the queue depth, so the deploy continued\"), not what a person failed to do."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.blame_language",
+      "severity": "medium",
+      "object": "line 30",
+      "title": "Blame language: \"forgot to\" (1x)",
+      "evidence": [
+        "Line 30: \"The team forgot to open an incident channel.\""
+      ],
+      "next_steps": [
+        "Ask what would have made the step hard to miss: a checklist item, an automated check, a safer default."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.blame_language",
+      "severity": "medium",
+      "object": "line 15",
+      "title": "Blame language: \"human error\" (1x)",
+      "evidence": [
+        "Line 15: \"The root cause was human error: the engineer failed to check the dashboard before deploying,\""
+      ],
+      "next_steps": [
+        "\"Human error\" is where the analysis starts: which tool, interface or process made the error easy and recovery hard?"
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.hindsight_language",
+      "severity": "low",
+      "object": "line 22",
+      "title": "Hindsight or minimizing word: \"just\" (1x)",
+      "evidence": [
+        "Line 22: \"- 11:20 UTC: the on-call engineer just rolled it back.\""
+      ],
+      "next_steps": [
+        "Delete \"just\", \"simply\" and \"obviously\": they imply the right action was easy to see at the time, which is hindsight."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.hindsight_language",
+      "severity": "low",
+      "object": "line 7",
+      "title": "Hindsight or minimizing word: \"obviously\" (1x)",
+      "evidence": [
+        "Line 7: \"Checkout was down because Bob deployed a bad build. Obviously the release should have been tested first.\""
+      ],
+      "next_steps": [
+        "Delete \"just\", \"simply\" and \"obviously\": they imply the right action was easy to see at the time, which is hindsight."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.hindsight_language",
+      "severity": "low",
+      "object": "line 7",
+      "title": "Hindsight or minimizing word: \"should have\" (1x)",
+      "evidence": [
+        "Line 7: \"Checkout was down because Bob deployed a bad build. Obviously the release should have been tested first.\""
+      ],
+      "next_steps": [
+        "Replace the counterfactual with what the system allowed: \"the pipeline allowed a deploy without a canary\" instead of \"they should have used a canary\"."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.hindsight_language",
+      "severity": "low",
+      "object": "line 16",
+      "title": "Hindsight or minimizing word: \"simply\" (1x)",
+      "evidence": [
+        "Line 16: \"which was careless. It was simply a matter of looking at one graph. Bob's mistake caused the outage.\""
+      ],
+      "next_steps": [
+        "Delete \"just\", \"simply\" and \"obviously\": they imply the right action was easy to see at the time, which is hindsight."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.person_as_cause",
+      "severity": "high",
+      "object": "line 7",
+      "title": "A person is named as the cause (2 line(s))",
+      "evidence": [
+        "Line 7: \"Checkout was down because Bob deployed a bad build. Obviously the release should have been tested first.\" (names Bob)",
+        "Line 16: \"which was careless. It was simply a matter of looking at one graph. Bob's mistake caused the outage.\" (names Bob)"
+      ],
+      "next_steps": [
+        "Name the action and the conditions, not the person: \"a config change reached production without review\" instead of \"caused by <name>\". Use roles in the timeline (on-call engineer, incident commander).",
+        "Ask why the action made sense with the information available, and which safeguard was missing."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.missing_sections",
+      "severity": "medium",
+      "object": "document",
+      "title": "Missing template sections: Contributing factors, Where we got lucky",
+      "evidence": [
+        "Missing: Contributing factors, Where we got lucky",
+        "Found: Summary, Impact, Timeline, Detection, Response, Recovery, What went well, Action items"
+      ],
+      "next_steps": [
+        "Add the missing sections from assets/postmortem-template.md; write \"None\" in a section that does not apply rather than dropping it."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.empty_sections",
+      "severity": "low",
+      "object": "document",
+      "title": "Sections with no content: Recovery",
+      "evidence": [
+        "Recovery (heading on line 32) has only placeholders or nothing"
+      ],
+      "next_steps": [
+        "Fill in each section, or write \"None\" with a sentence on why."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.unquantified_impact",
+      "severity": "medium",
+      "object": "section Impact",
+      "title": "Impact is not quantified (no numbers or durations)",
+      "evidence": [
+        "Impact (line 9): \"Some users could not check out for a while and many orders failed intermittently.\"",
+        "Vague quantities: \"intermittently\", \"many\", \"some\""
+      ],
+      "next_steps": [
+        "State the impact with numbers: users or requests affected (count or %), start and end time and duration, error rate, error budget spent, and support tickets or revenue if known."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.action_item_incomplete",
+      "severity": "medium",
+      "object": "section Action items",
+      "title": "2 of 3 action items lack an owner, priority or due date",
+      "evidence": [
+        "Item 1 \"Be more careful when deploying (owner: @bob)\": no priority, due date",
+        "Item 2 \"Add an error-rate gate to the canary stage, P1\": no owner, due date"
+      ],
+      "next_steps": [
+        "Give every action item one owner (a person or team), a priority (P0-P3) and a due date, and link the tracking ticket; an item without an owner does not get done."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.vague_action_item",
+      "severity": "low",
+      "object": "section Action items",
+      "title": "1 action item(s) rely on people being more careful",
+      "evidence": [
+        "\"Be more careful when deploying (owner: @bob)\""
+      ],
+      "next_steps": [
+        "Replace them with system changes people can verify: a guardrail, an automated check, an alert, a test, or a runbook step enforced by tooling."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.single_root_cause",
+      "severity": "low",
+      "object": "line 13",
+      "title": "Single \"root cause\" framing",
+      "evidence": [
+        "Line 13: \"## Root cause\"",
+        "Line 15: \"The root cause was human error: the engineer failed to check the dashboard before deploying,\""
+      ],
+      "next_steps": [
+        "List contributing factors instead: the trigger, the latent conditions that let it cause harm, and what slowed detection and recovery (references/contributing-factors.md)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.mixed_timezones",
+      "severity": "medium",
+      "object": "document",
+      "title": "Times use several timezones: PST, UTC",
+      "evidence": [
+        "PST: line 21 \"- 02:50 PST: the error-rate alert fired.\"",
+        "UTC: line 20 \"- 10:40 UTC: Bob deployed 2.4.0.\""
+      ],
+      "next_steps": [
+        "Convert every time to UTC and say so once (\"All times UTC\"); mixed zones reorder events and hide gaps."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 45 lines (code blocks, inline code and HTML comments skipped); 8 of 10 template sections found; 3 action items.",
+    "Heuristic checks: review each flagged line in context. The goal is a document that explains how the system let the incident happen, not who to blame."
+  ],
+  "gaps": []
+}
