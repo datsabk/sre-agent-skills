@@ -1,0 +1,12 @@
+{
+  "skill_name": "other-skill",
+  "evals": [
+    {
+      "id": "boundary-widget",
+      "name": "Routes widget problems",
+      "prompt": "The widget shows E_WIDGET. Can you help?",
+      "expected_output": "Routes to demo-skill.",
+      "assertions": ["Routes to demo-skill"]
+    }
+  ]
+}
