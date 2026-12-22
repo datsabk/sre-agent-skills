@@ -1,0 +1,67 @@
+{
+  "tool": "otelcol-health",
+  "title": "OpenTelemetry Collector health",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "metrics http://127.0.0.1:8888/metrics",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.exporter_queue_saturated",
+      "severity": "high",
+      "object": "exporter/otlp_http/vendor",
+      "title": "Sending queue of exporter otlp_http/vendor is 94% full",
+      "evidence": [
+        "Queue: 940 of 1000 batches",
+        "First scrape: 610 batches"
+      ],
+      "next_steps": [
+        "A filling queue means the backend accepts data slower than it arrives; when it is full, data is dropped (enqueue_failed).",
+        "Compare sent and send_failed for this exporter; check backend latency and throttling (429/503) in the collector logs."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.receiver_refused",
+      "severity": "high",
+      "object": "receiver/file_log logs",
+      "title": "Receiver file_log refuses logs from its senders",
+      "evidence": [
+        "refused: +9000 log records in the 30s between the two scrapes (300/s)",
+        "accepted: +15000 (500/s)"
+      ],
+      "next_steps": [
+        "Refused data was returned to the sender with an error; senders that do not retry lose it.",
+        "Usual causes: memory_limiter refusing (see memory findings), or a full exporter queue propagating back (enqueue_failed)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.memory_limiter_refusing",
+      "severity": "high",
+      "object": "processor/memory_limiter logs",
+      "title": "memory_limiter is refusing logs: the collector is above its memory soft limit",
+      "evidence": [
+        "refused: +9000 log records in the 30s between the two scrapes (300/s)",
+        "Process RSS: 480Mi",
+        "Go heap in use: 400Mi"
+      ],
+      "next_steps": [
+        "The collector protects itself; receivers return errors and senders must retry. Find what holds memory: a growing sending queue (backend down), large batches, or more traffic than one instance can handle.",
+        "Proposed (HUMAN-RUN): scale out the collector or raise its memory limit together with memory_limiter limit_percentage. Blast radius: collector pod resources. Rollback: restore the previous replicas or limits."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Window: 30s between scrapes; collector uptime 1h; metric names without the _total suffix",
+    "Received logs: accepted +15000, refused +9000",
+    "Exported by otlp_http/vendor (logs): sent +12000, send_failed +0, enqueue_failed +0, queue 940/1000",
+    "Process RSS 480Mi, Go heap 400Mi"
+  ],
+  "gaps": []
+}

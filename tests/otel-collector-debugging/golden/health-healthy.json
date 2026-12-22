@@ -1,0 +1,17 @@
+{
+  "tool": "otelcol-health",
+  "title": "OpenTelemetry Collector health",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "metrics http://127.0.0.1:8888/metrics",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Window: 30s between scrapes; collector uptime 1d; metric names without the _total suffix",
+    "Received metrics: accepted +9000, refused +0",
+    "Exported by otlp_grpc/backend (metrics): sent +9000, send_failed +0, enqueue_failed +0, queue 1/1000",
+    "Process RSS 91Mi"
+  ],
+  "gaps": []
+}
