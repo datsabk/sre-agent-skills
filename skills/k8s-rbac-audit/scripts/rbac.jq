@@ -211,9 +211,9 @@ def binding_caps:
           | if length == 0 then empty
             else any(.[]; .v == "create") as $cr
               | {id: "rbac.pod_exec", severity: (if $cr then "high" else "medium" end),
-                 text: "\($g.path): \(group_by(.r) | map("\(.[0].r) (\(map(.v + names_text(.a)) | join(", ")))") | join(", "))"
+                 text: ("\($g.path): \(group_by(.r) | map("\(.[0].r) (\(map(.v + names_text(.a)) | join(", ")))") | join(", "))"
                    + (if $cr then ""
-                      else "; get alone opens exec and attach sessions over WebSockets unless the API server requires create (AuthorizePodWebsocketUpgradeCreatePermission, on by default since Kubernetes 1.35)" end)}
+                      else "; get alone opens exec and attach sessions over WebSockets unless the API server requires create (AuthorizePodWebsocketUpgradeCreatePermission, on by default since Kubernetes 1.35)" end))}
             end),
          (($g | matches("create"; ""; "serviceaccounts/token") | access) as $a
           | if $a == null then empty
@@ -421,8 +421,8 @@ def finding_next($id; $s; $hs):
            else ($hs | map(.g.bns) | unique) as $n | " in namespace\(if ($n | length) > 1 then "s" else "" end) \($n | join(", "))"
            end) as $where
         | {id: "rbac.who_can", severity: "info", object: $s.object,
-           title: "\($s.display) can \($wv) \($display)\($where)\(names_text($a))"
-             + (if $hs[0].g.missing then " (the ServiceAccount does not exist yet)" else "" end),
+           title: ("\($s.display) can \($wv) \($display)\($where)\(names_text($a))"
+             + (if $hs[0].g.missing then " (the ServiceAccount does not exist yet)" else "" end)),
            evidence: ([$hs[] | "\(.g.path): \(.m | map(.rule | fmt_rule) | join("; "))"] | unique),
            next_steps: [], route_to: null, excerpt: null})
     | sort_by(.object) as $wf
@@ -562,8 +562,8 @@ def finding_next($id; $s; $hs):
             else [] end) as $inh_all
          | ($inh_all | map(select(shown))) as $inh
          | [{id: "rbac.subject_permissions", severity: "info", object: $want.object,
-             title: "\($want.display) is named in \($direct | length) binding(s)"
-               + (if ($inh | length) > 0 then " and inherits \($inh | length) more through its groups" else "" end),
+             title: ("\($want.display) is named in \($direct | length) binding(s)"
+               + (if ($inh | length) > 0 then " and inherits \($inh | length) more through its groups" else "" end)),
              evidence: ([$direct[] | "\(.path): \(rules_text)"]
                + [$inh[] | "Via \(.subject.display): \(.path): \(rules_text)"]
                + (if $want.kind == "ServiceAccount" then
