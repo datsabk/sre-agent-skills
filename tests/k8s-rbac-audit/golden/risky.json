@@ -1,0 +1,376 @@
+{
+  "tool": "rbac-audit",
+  "title": "RBAC audit",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "cluster",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "rbac.anonymous_access",
+      "severity": "critical",
+      "object": "group/system:unauthenticated",
+      "title": "Group system:unauthenticated (every unauthenticated request) is granted ClusterRole view in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding anonymous-view -> ClusterRole view (all namespaces): get,list,watch on configmaps,endpoints,persistentvolumeclaims,persistentvolumeclaims/status,pods,replicationcontrollers,replicationcontrollers/scale,serviceaccounts,services,services/status [core]; get,list,watch on bindings,limitranges,namespaces/status,pods/log,pods/status,replicationcontrollers/status,resourcequotas,resourcequotas/status [core]; get,list,watch on namespaces [core]; and 9 more rule(s)"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding anonymous-view -o yaml; kubectl get clusterrole view -o yaml",
+        "This group covers every unauthenticated request; a binding to it is a binding to everyone in that set.",
+        "Proposed (HUMAN-RUN): delete ClusterRoleBinding anonymous-view, or bind the role to the specific users, groups or ServiceAccounts that need it. Blast radius: clients that relied on this access get 401 or 403. Rollback: save the object first (kubectl get clusterrolebinding anonymous-view -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_privileged_token",
+      "severity": "high",
+      "object": "deployment/ops-tools/secret-sync",
+      "title": "Pods of Deployment ops-tools/secret-sync mount the API token of ServiceAccount ops-tools/secret-sync, which has high RBAC findings",
+      "evidence": [
+        "Pods: secret-sync-84c7d6b5f9-k2j4h (Running), secret-sync-84c7d6b5f9-p9m3n (Running)",
+        "API token mounted from projected volume kube-api-access-s1d2f",
+        "rbac.pod_exec (high): Group system:serviceaccounts:ops-tools can exec into or attach to pods in all namespaces",
+        "rbac.secrets_read (high): ServiceAccount ops-tools/secret-sync can read Secrets in all namespaces"
+      ],
+      "next_steps": [
+        "Any process in these pods, including an attacker after a remote-code-execution bug, can read the token at /var/run/secrets/kubernetes.io/serviceaccount/token and call the API as ServiceAccount ops-tools/secret-sync.",
+        "If the application never calls the Kubernetes API, it does not need the token.",
+        "Proposed (HUMAN-RUN): set automountServiceAccountToken: false in the pod template (or give the workload a dedicated ServiceAccount with only the rules it uses) and roll it out from source control. Blast radius: the pods restart, and API calls from them fail with 401 if the application did use the token. Rollback: revert the manifest change (for a Deployment: kubectl rollout undo)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_privileged_token",
+      "severity": "high",
+      "object": "deployment/shop/web",
+      "title": "Pods of Deployment shop/web mount the API token of ServiceAccount shop/default, which has high RBAC findings",
+      "evidence": [
+        "Pods: web-6b7c8d9e0f-a1b2c (Running)",
+        "API token mounted from projected volume kube-api-access-w1x2y",
+        "rbac.escalation_verbs (high): ServiceAccount shop/default holds privilege-escalation verbs (impersonate) in namespace shop",
+        "rbac.pod_exec (high): ServiceAccount shop/default can exec into or attach to pods in namespace shop",
+        "rbac.token_create (high): ServiceAccount shop/default can create tokens for ServiceAccounts in namespace shop"
+      ],
+      "next_steps": [
+        "Any process in these pods, including an attacker after a remote-code-execution bug, can read the token at /var/run/secrets/kubernetes.io/serviceaccount/token and call the API as ServiceAccount shop/default.",
+        "If the application never calls the Kubernetes API, it does not need the token.",
+        "Proposed (HUMAN-RUN): set automountServiceAccountToken: false in the pod template (or give the workload a dedicated ServiceAccount with only the rules it uses) and roll it out from source control. Blast radius: the pods restart, and API calls from them fail with 401 if the application did use the token. Rollback: revert the manifest change (for a Deployment: kubectl rollout undo)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.nodes_proxy",
+      "severity": "high",
+      "object": "group/monitoring",
+      "title": "Group monitoring can reach the kubelet API through nodes/proxy, which allows exec in any container on the node",
+      "evidence": [
+        "ClusterRoleBinding node-metrics -> ClusterRole node-metrics-reader (all namespaces): get nodes/proxy"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding node-metrics -o yaml; kubectl get clusterrole node-metrics-reader -o yaml",
+        "GET on nodes/proxy reaches the kubelet's exec and attach endpoints over WebSockets, so it is not a read-only permission.",
+        "For monitoring, grant nodes/metrics and nodes/stats instead; the kubelet authorizes those endpoints separately.",
+        "Proposed (HUMAN-RUN): edit ClusterRole node-metrics-reader to replace nodes/proxy with nodes/metrics and nodes/stats, and apply the change from source control. Blast radius: tools that read other kubelet endpoints through the proxy fail with 403. Rollback: save the object first (kubectl get clusterrole node-metrics-reader -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.secrets_read",
+      "severity": "high",
+      "object": "group/sre-oncall",
+      "title": "Group sre-oncall can read Secrets in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding sre-oncall-monitoring -> ClusterRole monitoring (all namespaces): get, list secrets"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding sre-oncall-monitoring -o yaml; kubectl get clusterrole monitoring -o yaml",
+        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
+        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames.",
+        "Proposed (HUMAN-RUN): edit ClusterRole monitoring to narrow the Secrets rule to verbs [get] with resourceNames listing the Secrets it needs, and apply the change from source control. Blast radius: Group sre-oncall can no longer read other Secrets, and code that lists Secrets fails with 403. Rollback: save the object first (kubectl get clusterrole monitoring -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.anonymous_access",
+      "severity": "high",
+      "object": "group/system:authenticated",
+      "title": "Group system:authenticated (every authenticated user and ServiceAccount) is granted ClusterRole config-reader-global in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding all-users-config -> ClusterRole config-reader-global (all namespaces): get,list on configmaps [core]"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding all-users-config -o yaml; kubectl get clusterrole config-reader-global -o yaml",
+        "This group covers every authenticated user and ServiceAccount; a binding to it is a binding to everyone in that set.",
+        "Proposed (HUMAN-RUN): delete ClusterRoleBinding all-users-config, or bind the role to the specific users, groups or ServiceAccounts that need it. Blast radius: clients that relied on this access get 401 or 403. Rollback: save the object first (kubectl get clusterrolebinding all-users-config -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_exec",
+      "severity": "high",
+      "object": "group/system:serviceaccounts:ops-tools",
+      "title": "Group system:serviceaccounts:ops-tools can exec into or attach to pods in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding ops-tools-exec -> ClusterRole pod-exec (all namespaces): pods/exec (create)"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding ops-tools-exec -o yaml; kubectl get clusterrole pod-exec -o yaml",
+        "exec and attach run commands inside the pods in scope, so the subject can read their files, environment and mounted ServiceAccount tokens.",
+        "Proposed (HUMAN-RUN): edit ClusterRole pod-exec to remove pods/exec and pods/attach (grant debugging access separately, for a limited time), and apply the change from source control. Blast radius: kubectl exec and attach by Group system:serviceaccounts:ops-tools fail with 403. Rollback: save the object first (kubectl get clusterrole pod-exec -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_privileged_token",
+      "severity": "high",
+      "object": "pod/ops-tools/report-runner",
+      "title": "Pod ops-tools/report-runner mounts the API token of ServiceAccount ops-tools/report, which has high RBAC findings",
+      "evidence": [
+        "Pods: report-runner (Running)",
+        "API token mounted from projected volume kube-api-access-r3e4w",
+        "rbac.pod_exec (high): Group system:serviceaccounts:ops-tools can exec into or attach to pods in all namespaces"
+      ],
+      "next_steps": [
+        "Any process in these pods, including an attacker after a remote-code-execution bug, can read the token at /var/run/secrets/kubernetes.io/serviceaccount/token and call the API as ServiceAccount ops-tools/report.",
+        "If the application never calls the Kubernetes API, it does not need the token.",
+        "Proposed (HUMAN-RUN): set automountServiceAccountToken: false in the pod template (or give the workload a dedicated ServiceAccount with only the rules it uses) and roll it out from source control. Blast radius: the pods restart, and API calls from them fail with 401 if the application did use the token. Rollback: revert the manifest change (for a Deployment: kubectl rollout undo)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.secrets_read",
+      "severity": "high",
+      "object": "serviceaccount/ops-tools/secret-sync",
+      "title": "ServiceAccount ops-tools/secret-sync can read Secrets in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding secret-sync -> ClusterRole secret-sync (all namespaces): get, list, watch secrets",
+        "Running pods using it: secret-sync-84c7d6b5f9-k2j4h, secret-sync-84c7d6b5f9-p9m3n"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding secret-sync -o yaml; kubectl get clusterrole secret-sync -o yaml",
+        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
+        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames.",
+        "Proposed (HUMAN-RUN): edit ClusterRole secret-sync to narrow the Secrets rule to verbs [get] with resourceNames listing the Secrets it needs, and apply the change from source control. Blast radius: ServiceAccount ops-tools/secret-sync can no longer read other Secrets, and code that lists Secrets fails with 403. Rollback: save the object first (kubectl get clusterrole secret-sync -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.escalation_verbs",
+      "severity": "high",
+      "object": "serviceaccount/shop/default",
+      "title": "ServiceAccount shop/default holds privilege-escalation verbs (impersonate) in namespace shop",
+      "evidence": [
+        "RoleBinding shop/default-edit -> ClusterRole edit (namespace shop): impersonate serviceaccounts",
+        "Running pods using it: cleanup-29012345-r7t5k, web-6b7c8d9e0f-a1b2c"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding default-edit -n shop -o yaml; kubectl get clusterrole edit -o yaml",
+        "escalate lets a subject create or edit roles with permissions it does not hold, bind lets it bind roles it does not hold, and impersonate lets it act as another user, group or ServiceAccount.",
+        "Keep these verbs for RBAC administrators; a controller that must bind roles should name them with resourceNames.",
+        "ClusterRole edit is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete RoleBinding shop/default-edit. Blast radius: ServiceAccount shop/default can no longer grant or assume permissions beyond its own. Rollback: save the object first (kubectl get rolebinding default-edit -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_exec",
+      "severity": "high",
+      "object": "serviceaccount/shop/default",
+      "title": "ServiceAccount shop/default can exec into or attach to pods in namespace shop",
+      "evidence": [
+        "RoleBinding shop/default-edit -> ClusterRole edit (namespace shop): pods/attach (create, get), pods/exec (create, get)",
+        "Running pods using it: cleanup-29012345-r7t5k, web-6b7c8d9e0f-a1b2c"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding default-edit -n shop -o yaml; kubectl get clusterrole edit -o yaml",
+        "exec and attach run commands inside the pods in scope, so the subject can read their files, environment and mounted ServiceAccount tokens.",
+        "ClusterRole edit is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete RoleBinding shop/default-edit. Blast radius: kubectl exec and attach by ServiceAccount shop/default fail with 403. Rollback: save the object first (kubectl get rolebinding default-edit -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.token_create",
+      "severity": "high",
+      "object": "serviceaccount/shop/default",
+      "title": "ServiceAccount shop/default can create tokens for ServiceAccounts in namespace shop",
+      "evidence": [
+        "RoleBinding shop/default-edit -> ClusterRole edit (namespace shop): create serviceaccounts/token",
+        "Running pods using it: cleanup-29012345-r7t5k, web-6b7c8d9e0f-a1b2c"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding default-edit -n shop -o yaml; kubectl get clusterrole edit -o yaml",
+        "create on serviceaccounts/token mints a token for any ServiceAccount in scope (TokenRequest API), so the subject can act as all of them.",
+        "ClusterRole edit is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete RoleBinding shop/default-edit. Blast radius: token requests by ServiceAccount shop/default for other ServiceAccounts fail with 403. Rollback: save the object first (kubectl get rolebinding default-edit -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.kube_system_workloads",
+      "severity": "high",
+      "object": "user/deploy-bot@example.com",
+      "title": "User deploy-bot@example.com can create pods or workloads in kube-system",
+      "evidence": [
+        "RoleBinding kube-system/deploy-bot -> ClusterRole workload-deployer (namespace kube-system): create deployments, daemonsets"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding deploy-bot -n kube-system -o yaml; kubectl get clusterrole workload-deployer -o yaml",
+        "A pod created in kube-system can run as any kube-system ServiceAccount, several of which are highly privileged, and read its token.",
+        "Proposed (HUMAN-RUN): deploy the subject's workloads to their own namespace and bind the role there with a RoleBinding, then delete RoleBinding kube-system/deploy-bot. Blast radius: workload creation by User deploy-bot@example.com outside that namespace fails with 403. Rollback: save the object first (kubectl get rolebinding deploy-bot -n kube-system -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.wildcard",
+      "severity": "high",
+      "object": "user/platform@example.com",
+      "title": "User platform@example.com has wildcard verbs, resources or API groups in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding crd-admin -> ClusterRole crd-admin (all namespaces): * on * [apiextensions.k8s.io]"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding crd-admin -o yaml; kubectl get clusterrole crd-admin -o yaml",
+        "Wildcards also grant every resource and verb added later by upgrades and CRDs; list the explicit verbs, resources and API groups instead.",
+        "Proposed (HUMAN-RUN): edit ClusterRole crd-admin to replace the wildcards with explicit rules, and apply the change from source control. Blast radius: every subject bound to the role loses the permissions that are not listed. Rollback: save the object first (kubectl get clusterrole crd-admin -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.escalation_verbs",
+      "severity": "high",
+      "object": "user/support@example.com",
+      "title": "User support@example.com holds privilege-escalation verbs (impersonate) in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding support-impersonation -> ClusterRole impersonator (all namespaces): impersonate users, impersonate groups"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding support-impersonation -o yaml; kubectl get clusterrole impersonator -o yaml",
+        "escalate lets a subject create or edit roles with permissions it does not hold, bind lets it bind roles it does not hold, and impersonate lets it act as another user, group or ServiceAccount.",
+        "Keep these verbs for RBAC administrators; a controller that must bind roles should name them with resourceNames.",
+        "Proposed (HUMAN-RUN): edit ClusterRole impersonator to remove the impersonate verb(s), and apply the change from source control. Blast radius: User support@example.com can no longer grant or assume permissions beyond its own. Rollback: save the object first (kubectl get clusterrole impersonator -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.default_sa_bound",
+      "severity": "medium",
+      "object": "serviceaccount/shop/default",
+      "title": "The default ServiceAccount of namespace shop has RBAC bindings, which every pod without its own serviceAccountName inherits",
+      "evidence": [
+        "RoleBinding shop/default-edit -> ClusterRole edit (namespace shop)",
+        "Running pods using it: cleanup-29012345-r7t5k, web-6b7c8d9e0f-a1b2c"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding default-edit -n shop -o yaml; kubectl get clusterrole edit -o yaml",
+        "Every pod in namespace shop that does not set serviceAccountName runs as this ServiceAccount and inherits these permissions.",
+        "Proposed (HUMAN-RUN): create a dedicated ServiceAccount for the workload that needs the role, set serviceAccountName in its pod template, and move the binding to it. Blast radius: pods that still use the default ServiceAccount lose these permissions. Rollback: save the object first (kubectl get rolebinding default-edit -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.secrets_read",
+      "severity": "medium",
+      "object": "serviceaccount/shop/default",
+      "title": "ServiceAccount shop/default can read Secrets in namespace shop",
+      "evidence": [
+        "RoleBinding shop/default-edit -> ClusterRole edit (namespace shop): get, list, watch secrets",
+        "Running pods using it: cleanup-29012345-r7t5k, web-6b7c8d9e0f-a1b2c"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding default-edit -n shop -o yaml; kubectl get clusterrole edit -o yaml",
+        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
+        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames.",
+        "ClusterRole edit is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete RoleBinding shop/default-edit. Blast radius: ServiceAccount shop/default can no longer read other Secrets, and code that lists Secrets fails with 403. Rollback: save the object first (kubectl get rolebinding default-edit -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.token_create",
+      "severity": "medium",
+      "object": "user/ci-bot",
+      "title": "User ci-bot can create tokens for ServiceAccounts in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding ci-token-minter -> ClusterRole token-minter (all namespaces): create serviceaccounts/token (only ci-runner)"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding ci-token-minter -o yaml; kubectl get clusterrole token-minter -o yaml",
+        "create on serviceaccounts/token mints a token for any ServiceAccount in scope (TokenRequest API), so the subject can act as all of them.",
+        "Proposed (HUMAN-RUN): edit ClusterRole token-minter to remove the serviceaccounts/token rule, or restrict it with resourceNames to the ServiceAccounts that need it, and apply the change from source control. Blast radius: token requests by User ci-bot for other ServiceAccounts fail with 403. Rollback: save the object first (kubectl get clusterrole token-minter -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.pod_exec",
+      "severity": "medium",
+      "object": "user/dev@example.com",
+      "title": "User dev@example.com can exec into or attach to pods in namespace shop",
+      "evidence": [
+        "RoleBinding shop/dev-debugger -> Role debugger (namespace shop): pods/attach (get), pods/exec (get); get alone opens exec and attach sessions over WebSockets unless the API server requires create (AuthorizePodWebsocketUpgradeCreatePermission, on by default since Kubernetes 1.35)"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding dev-debugger -n shop -o yaml; kubectl get role debugger -n shop -o yaml",
+        "exec and attach run commands inside the pods in scope, so the subject can read their files, environment and mounted ServiceAccount tokens.",
+        "Proposed (HUMAN-RUN): edit Role debugger to remove pods/exec and pods/attach (grant debugging access separately, for a limited time), and apply the change from source control. Blast radius: kubectl exec and attach by User dev@example.com fail with 403. Rollback: save the object first (kubectl get role debugger -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.dangling_role",
+      "severity": "low",
+      "object": "rolebinding/shop/legacy-reader",
+      "title": "RoleBinding shop/legacy-reader references Role legacy-reader, which does not exist",
+      "evidence": [
+        "Subjects: Group shop-readers",
+        "Nothing is granted today, but creating a Role named legacy-reader in namespace shop grants it to these subjects at once."
+      ],
+      "next_steps": [
+        "Read the binding: kubectl get rolebinding legacy-reader -n shop -o yaml",
+        "Proposed (HUMAN-RUN): delete the binding if the role was removed on purpose, or restore the role from source control. Blast radius: none today, because the role does not exist. Rollback: save the object first (kubectl get rolebinding legacy-reader -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.secrets_read",
+      "severity": "low",
+      "object": "serviceaccount/shop/checkout",
+      "title": "ServiceAccount shop/checkout can read Secrets in namespace shop (only named Secrets)",
+      "evidence": [
+        "RoleBinding shop/checkout-tls -> Role tls-reader (namespace shop): get secrets (only checkout-tls)",
+        "Running pods using it: checkout-5c8d7f9b4-m3k8p"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get rolebinding checkout-tls -n shop -o yaml; kubectl get role tls-reader -n shop -o yaml",
+        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
+        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames.",
+        "Proposed (HUMAN-RUN): edit Role tls-reader to narrow the Secrets rule to verbs [get] with resourceNames listing the Secrets it needs, and apply the change from source control. Blast radius: ServiceAccount shop/checkout can no longer read other Secrets, and code that lists Secrets fails with 403. Rollback: save the object first (kubectl get role tls-reader -n shop -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Audited 17 ClusterRoleBinding(s), 6 RoleBinding(s), 24 ClusterRole(s), 3 Role(s), 9 ServiceAccount(s) and 8 running pod(s); 21 problem(s) found.",
+    "7 finding(s) about built-in identities and roles (system: subjects and ClusterRoles, default bindings, kubeadm:cluster-admins) are not shown (pass --include-system to show them).",
+    "Aggregated ClusterRole(s) with no rules filled in were resolved from their aggregationRule selectors: monitoring."
+  ],
+  "gaps": []
+}

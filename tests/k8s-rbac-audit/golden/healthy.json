@@ -1,0 +1,15 @@
+{
+  "tool": "rbac-audit",
+  "title": "RBAC audit",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "cluster",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Audited 8 ClusterRoleBinding(s), 2 RoleBinding(s), 14 ClusterRole(s), 1 Role(s), 7 ServiceAccount(s) and 4 running pod(s); 0 problem(s) found.",
+    "6 finding(s) about built-in identities and roles (system: subjects and ClusterRoles, default bindings, kubeadm:cluster-admins) are not shown (pass --include-system to show them)."
+  ],
+  "gaps": []
+}

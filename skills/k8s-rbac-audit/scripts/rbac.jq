@@ -114,7 +114,13 @@ def rules_text:
   else .rules | map(fmt_rule) | join("; ")
   end;
 
-# Subject of a binding -> {kind, name, namespace, key, object, label}. A
+# Like rules_text, but at most three rules.
+def rules_brief:
+  if (.role_found | not) or (.rules | length) <= 3 then rules_text
+  else (.rules[0:3] | map(fmt_rule) | join("; ")) + "; and \((.rules | length) - 3) more rule(s)"
+  end;
+
+# Subject of a binding -> {kind, name, namespace, key, object, display}. A
 # ServiceAccount without a namespace defaults to the RoleBinding's namespace.
 def subject_view($bns):
   (.kind // "") as $k | (.name // "") as $n
@@ -126,9 +132,9 @@ def subject_view($bns):
      end)
   | . + (if .kind == "ServiceAccount" then
            {key: "ServiceAccount:\(.namespace)/\(.name)", object: "serviceaccount/\(.namespace)/\(.name)",
-            label: "ServiceAccount \(.namespace)/\(.name)"}
+            display: "ServiceAccount \(.namespace)/\(.name)"}
          else
-           {key: "\(.kind):\(.name)", object: "\(.kind | ascii_downcase)/\(.name)", label: "\(.kind) \(.name)"}
+           {key: "\(.kind):\(.name)", object: "\(.kind | ascii_downcase)/\(.name)", display: "\(.kind) \(.name)"}
          end);
 
 def broad_meaning:
@@ -188,7 +194,7 @@ def binding_caps:
             else all(.[]; .a.limited) as $lim
               | {id: "rbac.secrets_read", limited: $lim,
                  severity: (if $lim then "low" elif $g.cw or $g.bns == "kube-system" then "high" else "medium" end),
-                 text: "\($g.path): \(map(.v + names_text(.a)) | join(", ")) secrets"}
+                 text: "\($g.path): \(map(.v) | join(", ")) secrets\(if $lim then names_text({limited: true, names: (map(.a.names[]) | unique)}) else "" end)"}
             end),
          ([{v: "escalate", g: "rbac.authorization.k8s.io", r: "roles"}, {v: "escalate", g: "rbac.authorization.k8s.io", r: "clusterroles"},
            {v: "bind", g: "rbac.authorization.k8s.io", r: "roles"}, {v: "bind", g: "rbac.authorization.k8s.io", r: "clusterroles"},
@@ -239,23 +245,23 @@ def where_text:
 
 def finding_title($id; $s; $hs):
   ($hs | where_text) as $where
-  | if $id == "rbac.cluster_admin" then "\($s.label) is bound to cluster-admin \($where)"
+  | if $id == "rbac.cluster_admin" then "\($s.display) is bound to cluster-admin \($where)"
     elif $id == "rbac.wildcard" then
-      (if any($hs[]; .full) then "\($s.label) is granted every verb on every resource through wildcards \($where)"
-       else "\($s.label) has wildcard verbs, resources or API groups \($where)" end)
+      (if any($hs[]; .full) then "\($s.display) is granted every verb on every resource through wildcards \($where)"
+       else "\($s.display) has wildcard verbs, resources or API groups \($where)" end)
     elif $id == "rbac.secrets_read" then
-      "\($s.label) can read Secrets \($where)" + (if all($hs[]; .limited) then " (only named Secrets)" else "" end)
+      "\($s.display) can read Secrets \($where)" + (if all($hs[]; .limited) then " (only named Secrets)" else "" end)
     elif $id == "rbac.escalation_verbs" then
-      "\($s.label) holds privilege-escalation verbs (\([$hs[].verbs[]] | unique | join(", "))) \($where)"
-    elif $id == "rbac.pod_exec" then "\($s.label) can exec into or attach to pods \($where)"
-    elif $id == "rbac.token_create" then "\($s.label) can create tokens for ServiceAccounts \($where)"
-    elif $id == "rbac.nodes_proxy" then "\($s.label) can reach the kubelet API through nodes/proxy, which allows exec in any container on the node"
-    elif $id == "rbac.kube_system_workloads" then "\($s.label) can create pods or workloads in kube-system"
+      "\($s.display) holds privilege-escalation verbs (\([$hs[].verbs[]] | unique | join(", "))) \($where)"
+    elif $id == "rbac.pod_exec" then "\($s.display) can exec into or attach to pods \($where)"
+    elif $id == "rbac.token_create" then "\($s.display) can create tokens for ServiceAccounts \($where)"
+    elif $id == "rbac.nodes_proxy" then "\($s.display) can reach the kubelet API through nodes/proxy, which allows exec in any container on the node"
+    elif $id == "rbac.kube_system_workloads" then "\($s.display) can create pods or workloads in kube-system"
     elif $id == "rbac.anonymous_access" then
-      "\($s.label) (\($hs[0].meaning)) is granted \($hs | map(.g.role) | unique | join(", ")) \($where)"
+      "\($s.display) (\($hs[0].meaning)) is granted \($hs | map(.g.role) | unique | join(", ")) \($where)"
     elif $id == "rbac.default_sa_bound" then
       "The default ServiceAccount of namespace \($s.namespace) has RBAC bindings, which every pod without its own serviceAccountName inherits"
-    else "\($s.label): \($id)"
+    else "\($s.display): \($id)"
     end;
 
 # Unique values in first-seen order.
@@ -288,8 +294,8 @@ def finding_next($id; $s; $hs):
        "Keep the list of people and systems that can read /etc/kubernetes/admin.conf on control-plane nodes short, and use personal, narrower credentials for day-to-day work."]
     elif $id == "rbac.cluster_admin" then
       [$read,
-       "RBAC objects show what is allowed, not what is used: check the API server audit log or the workload's code for the calls \($s.label) really makes before narrowing it.",
-       "Proposed (HUMAN-RUN): replace the cluster-admin binding with a Role that lists only the verbs and resources it uses, bound by a RoleBinding in the namespace where it works, then delete \($hs | map(.g.binding) | uniq_keep | join(", ")). Blast radius: every API call by \($s.label) outside the new rules fails with 403 Forbidden. \(save_hint($bcmd))"]
+       "RBAC objects show what is allowed, not what is used: check the API server audit log or the workload's code for the calls \($s.display) really makes before narrowing it.",
+       "Proposed (HUMAN-RUN): replace the cluster-admin binding with a Role that lists only the verbs and resources it uses, bound by a RoleBinding in the namespace where it works, then delete \($hs | map(.g.binding) | uniq_keep | join(", ")). Blast radius: every API call by \($s.display) outside the new rules fails with 403 Forbidden. \(save_hint($bcmd))"]
     elif $id == "rbac.wildcard" then
       [$read,
        "Wildcards also grant every resource and verb added later by upgrades and CRDs; list the explicit verbs, resources and API groups instead."]
@@ -298,20 +304,20 @@ def finding_next($id; $s; $hs):
       [$read,
        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames."]
-      + role_change($hs; "narrow the Secrets rule to verbs [get] with resourceNames listing the Secrets it needs"; "\($s.label) can no longer read other Secrets, and code that lists Secrets fails with 403.")
+      + role_change($hs; "narrow the Secrets rule to verbs [get] with resourceNames listing the Secrets it needs"; "\($s.display) can no longer read other Secrets, and code that lists Secrets fails with 403.")
     elif $id == "rbac.escalation_verbs" then
       [$read,
        "escalate lets a subject create or edit roles with permissions it does not hold, bind lets it bind roles it does not hold, and impersonate lets it act as another user, group or ServiceAccount.",
        "Keep these verbs for RBAC administrators; a controller that must bind roles should name them with resourceNames."]
-      + role_change($hs; "remove the \([$hs[].verbs[]] | unique | join(", ")) verb(s)"; "\($s.label) can no longer grant or assume permissions beyond its own.")
+      + role_change($hs; "remove the \([$hs[].verbs[]] | unique | join(", ")) verb(s)"; "\($s.display) can no longer grant or assume permissions beyond its own.")
     elif $id == "rbac.pod_exec" then
       [$read,
        "exec and attach run commands inside the pods in scope, so the subject can read their files, environment and mounted ServiceAccount tokens."]
-      + role_change($hs; "remove pods/exec and pods/attach (grant debugging access separately, for a limited time)"; "kubectl exec and attach by \($s.label) fail with 403.")
+      + role_change($hs; "remove pods/exec and pods/attach (grant debugging access separately, for a limited time)"; "kubectl exec and attach by \($s.display) fail with 403.")
     elif $id == "rbac.token_create" then
       [$read,
        "create on serviceaccounts/token mints a token for any ServiceAccount in scope (TokenRequest API), so the subject can act as all of them."]
-      + role_change($hs; "remove the serviceaccounts/token rule, or restrict it with resourceNames to the ServiceAccounts that need it"; "token requests by \($s.label) for other ServiceAccounts fail with 403.")
+      + role_change($hs; "remove the serviceaccounts/token rule, or restrict it with resourceNames to the ServiceAccounts that need it"; "token requests by \($s.display) for other ServiceAccounts fail with 403.")
     elif $id == "rbac.nodes_proxy" then
       [$read,
        "GET on nodes/proxy reaches the kubelet's exec and attach endpoints over WebSockets, so it is not a read-only permission.",
@@ -320,7 +326,7 @@ def finding_next($id; $s; $hs):
     elif $id == "rbac.kube_system_workloads" then
       [$read,
        "A pod created in kube-system can run as any kube-system ServiceAccount, several of which are highly privileged, and read its token.",
-       "Proposed (HUMAN-RUN): deploy the subject's workloads to their own namespace and bind the role there with a RoleBinding, then delete \($hs | map(.g.binding) | uniq_keep | join(", ")). Blast radius: workload creation by \($s.label) outside that namespace fails with 403. \(save_hint($bcmd))"]
+       "Proposed (HUMAN-RUN): deploy the subject's workloads to their own namespace and bind the role there with a RoleBinding, then delete \($hs | map(.g.binding) | uniq_keep | join(", ")). Blast radius: workload creation by \($s.display) outside that namespace fails with 403. \(save_hint($bcmd))"]
     elif $id == "rbac.anonymous_access" then
       [$read,
        "This group covers \($hs[0].meaning); a binding to it is a binding to everyone in that set.",
@@ -415,7 +421,7 @@ def finding_next($id; $s; $hs):
            else ($hs | map(.g.bns) | unique) as $n | " in namespace\(if ($n | length) > 1 then "s" else "" end) \($n | join(", "))"
            end) as $where
         | {id: "rbac.who_can", severity: "info", object: $s.object,
-           title: "\($s.label) can \($wv) \($display)\($where)\(names_text($a))"
+           title: "\($s.display) can \($wv) \($display)\($where)\(names_text($a))"
              + (if $hs[0].g.missing then " (the ServiceAccount does not exist yet)" else "" end),
            evidence: ([$hs[] | "\(.g.path): \(.m | map(.rule | fmt_rule) | join("; "))"] | unique),
            next_steps: [], route_to: null, excerpt: null})
@@ -424,7 +430,7 @@ def finding_next($id; $s; $hs):
        findings: $wf,
        notes: ([
          "\($wf | length) subject(s) can \($wv) \($display) \($wscope)"
-           + (if $want != null then " (filtered to \($want.label))" else "" end)
+           + (if $want != null then " (filtered to \($want.display))" else "" end)
            + ", computed from \($bindings | length) binding(s) without impersonation (like kubectl-who-can).",
          (if $explicit == null and $wg == null then
             "The API group of \"\($base)\" is not in the built-in table, so rules for any API group were matched; pass RESOURCE.GROUP (for example \($base).example.com) to be exact."
@@ -446,7 +452,7 @@ def finding_next($id; $s; $hs):
              else ([$g.rules[] | select((.resources // []) | any(.[]; test("^selfsubject(access|rules)?reviews$") | not))] | length > 0) as $real
                | {id: "rbac.anonymous_access", meaning: $bm,
                   severity: (if ($real | not) then "low" elif $g.subject.name == "system:authenticated" then "high" else "critical" end),
-                  text: "\($g.path): \($g | rules_text)"}
+                  text: "\($g.path): \($g | rules_brief)"}
              end),
           (if $g.subject.kind == "ServiceAccount" and $g.subject.name == "default"
            then {id: "rbac.default_sa_bound", severity: "medium", text: $g.path} else empty end) )
@@ -480,9 +486,9 @@ def finding_next($id; $s; $hs):
         | {id: "rbac.dangling_subject",
            severity: (if any($b.caps[]; .severity | is_high) then "high" else "medium" end),
            object: $b.object,
-           title: "\($b.binding) grants \($b.role) to \($miss | map(.label) | join(", ")), which does not exist",
-           evidence: (["Missing subject(s): \($miss | map(.label) | join(", "))",
-                       "\($b.path) would grant: \($b | rules_text)"]
+           title: "\($b.binding) grants \($b.role) to \($miss | map(.display) | join(", ")), which does not exist",
+           evidence: (["Missing subject(s): \($miss | map(.display) | join(", "))",
+                       "\($b.path) would grant: \($b | rules_brief)"]
                       + ($b.caps | map("Would allow: \(.id) (\(.severity))"))),
            next_steps: ["Read the binding: \($b.get_cmd)",
              "Anyone allowed to create ServiceAccounts in \($miss | map(.namespace) | unique | join(", ")) can create \($miss | map(.name) | unique | join(", ")) and receive these permissions at once; a ServiceAccount deleted and re-created later inherits them too.",
@@ -493,7 +499,7 @@ def finding_next($id; $s; $hs):
     | [ $bindings[] | select(.role_found | not) | . as $b
         | {id: "rbac.dangling_role", severity: "low", object: $b.object,
            title: "\($b.binding) references \($b.role), which does not exist",
-           evidence: ["Subjects: \(if ($b.subjects | length) == 0 then "none" else ($b.subjects | map(.label) | join(", ")) end)",
+           evidence: ["Subjects: \(if ($b.subjects | length) == 0 then "none" else ($b.subjects | map(.display) | join(", ")) end)",
                       "Nothing is granted today, but creating a \($b.rkind) named \($b.rname)\(if $b.bns != null and $b.rkind == "Role" then " in namespace \($b.bns)" else "" end) grants it to these subjects at once."],
            next_steps: ["Read the binding: \($b.get_cmd)",
              "Proposed (HUMAN-RUN): delete the binding if the role was removed on purpose, or restore the role from source control. Blast radius: none today, because the role does not exist. \(save_hint($b.get_cmd))"],
@@ -526,7 +532,7 @@ def finding_next($id; $s; $hs):
         | ($p | owner_workload) as $own
         | {pod: $p.metadata.name, phase: ($p.status.phase // "Unknown"), ns: $pns, san: $san, sakey: $sakey,
            object: (if $own == null then ($p | pod_ref) else "\($own.kind | ascii_downcase)/\($pns)/\($own.name)" end),
-           label: (if $own == null then "Pod \($pns)/\($p.metadata.name) mounts" else "Pods of \($own.kind) \($pns)/\($own.name) mount" end),
+           display: (if $own == null then "Pod \($pns)/\($p.metadata.name) mounts" else "Pods of \($own.kind) \($pns)/\($own.name) mount" end),
            token: (if ($vols | length) > 0 then "API token mounted from projected volume \($vols | join(", "))"
                    elif $am.src == null then "API token automounted: automountServiceAccountToken is unset on the pod and the ServiceAccount (default true)"
                    else "API token automounted: automountServiceAccountToken is true on \($am.src)" end),
@@ -536,7 +542,7 @@ def finding_next($id; $s; $hs):
         . as $ps | $ps[0] as $f
         | ($f.why | map(.severity) | worst) as $sev
         | {id: "rbac.pod_privileged_token", severity: $sev, object: $f.object,
-           title: "\($f.label) the API token of ServiceAccount \($f.ns)/\($f.san), which has \($sev) RBAC findings",
+           title: "\($f.display) the API token of ServiceAccount \($f.ns)/\($f.san), which has \($sev) RBAC findings",
            evidence: (["Pods: \($ps | map("\(.pod) (\(.phase))") | sort | .[0:5] | join(", "))\(if ($ps | length) > 5 then " and \(($ps | length) - 5) more" else "" end)",
                        $f.token]
                       + ($f.why | map("\(.id) (\(.severity)): \(.title)"))),
@@ -556,10 +562,10 @@ def finding_next($id; $s; $hs):
             else [] end) as $inh_all
          | ($inh_all | map(select(shown))) as $inh
          | [{id: "rbac.subject_permissions", severity: "info", object: $want.object,
-             title: "\($want.label) is named in \($direct | length) binding(s)"
+             title: "\($want.display) is named in \($direct | length) binding(s)"
                + (if ($inh | length) > 0 then " and inherits \($inh | length) more through its groups" else "" end),
              evidence: ([$direct[] | "\(.path): \(rules_text)"]
-               + [$inh[] | "Via \(.subject.label): \(.path): \(rules_text)"]
+               + [$inh[] | "Via \(.subject.display): \(.path): \(rules_text)"]
                + (if $want.kind == "ServiceAccount" then
                     [(if $samap["\($want.namespace)/\($want.name)"] == null then "The ServiceAccount does not exist." else "The ServiceAccount exists." end)]
                     + (if $have_pods then [(($sa_pods[$want.key] // []) | if length == 0 then "No running pod uses it." else "Running pods using it: \(sort | .[0:5] | join(", "))" end)] else [] end)
@@ -578,7 +584,7 @@ def finding_next($id; $s; $hs):
     | ($selected + $subject_perm)
     | map({id, severity, object, title, evidence, next_steps, route_to, excerpt})
     | sort_by((.severity | sev_rank), .object, .id) as $findings
-    | {title: (if $want == null then "RBAC audit" else "RBAC audit: \($want.label)" end),
+    | {title: (if $want == null then "RBAC audit" else "RBAC audit: \($want.display)" end),
        findings: $findings,
        notes: ([
          "Audited \($clusterrolebindings[0] | items | length) ClusterRoleBinding(s), \($rolebindings[0] | items | length) RoleBinding(s), \($crs | length) ClusterRole(s), \($rls | length) Role(s), \($sas | length) ServiceAccount(s)"

@@ -1,0 +1,116 @@
+{
+  "tool": "rbac-audit",
+  "title": "RBAC audit",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "cluster",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "rbac.cluster_admin",
+      "severity": "critical",
+      "object": "group/system:masters",
+      "title": "Group system:masters is bound to cluster-admin in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding cluster-admin -> ClusterRole cluster-admin (all namespaces)",
+        "These rules also allow everything the narrower checks look for (reading Secrets, escalate, bind and impersonate, exec, token creation, creating workloads), so those are not listed separately."
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding cluster-admin -o yaml; kubectl get clusterrole cluster-admin -o yaml",
+        "RBAC objects show what is allowed, not what is used: check the API server audit log or the workload's code for the calls Group system:masters really makes before narrowing it.",
+        "Proposed (HUMAN-RUN): replace the cluster-admin binding with a Role that lists only the verbs and resources it uses, bound by a RoleBinding in the namespace where it works, then delete ClusterRoleBinding cluster-admin. Blast radius: every API call by Group system:masters outside the new rules fails with 403 Forbidden. Rollback: save the object first (kubectl get clusterrolebinding cluster-admin -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.secrets_read",
+      "severity": "high",
+      "object": "user/system:kube-controller-manager",
+      "title": "User system:kube-controller-manager can read Secrets in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding system:kube-controller-manager -> ClusterRole system:kube-controller-manager (all namespaces): get, list, watch secrets"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding system:kube-controller-manager -o yaml; kubectl get clusterrole system:kube-controller-manager -o yaml",
+        "A workload that only mounts a Secret as a volume or environment variable needs no RBAC on Secrets at all.",
+        "list and watch return the data of every Secret in scope; if API reads are needed, keep only get and restrict it with resourceNames.",
+        "ClusterRole system:kube-controller-manager is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete ClusterRoleBinding system:kube-controller-manager. Blast radius: User system:kube-controller-manager can no longer read other Secrets, and code that lists Secrets fails with 403. Rollback: save the object first (kubectl get clusterrolebinding system:kube-controller-manager -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.token_create",
+      "severity": "high",
+      "object": "user/system:kube-controller-manager",
+      "title": "User system:kube-controller-manager can create tokens for ServiceAccounts in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding system:kube-controller-manager -> ClusterRole system:kube-controller-manager (all namespaces): create serviceaccounts/token"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding system:kube-controller-manager -o yaml; kubectl get clusterrole system:kube-controller-manager -o yaml",
+        "create on serviceaccounts/token mints a token for any ServiceAccount in scope (TokenRequest API), so the subject can act as all of them.",
+        "ClusterRole system:kube-controller-manager is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete ClusterRoleBinding system:kube-controller-manager. Blast radius: token requests by User system:kube-controller-manager for other ServiceAccounts fail with 403. Rollback: save the object first (kubectl get clusterrolebinding system:kube-controller-manager -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.wildcard",
+      "severity": "high",
+      "object": "user/system:kube-controller-manager",
+      "title": "User system:kube-controller-manager has wildcard verbs, resources or API groups in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding system:kube-controller-manager -> ClusterRole system:kube-controller-manager (all namespaces): list,watch on * [*]"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding system:kube-controller-manager -o yaml; kubectl get clusterrole system:kube-controller-manager -o yaml",
+        "Wildcards also grant every resource and verb added later by upgrades and CRDs; list the explicit verbs, resources and API groups instead.",
+        "ClusterRole system:kube-controller-manager is a built-in default role that the API server restores at startup, so do not edit it. Proposed (HUMAN-RUN): bind a narrower custom role instead and delete ClusterRoleBinding system:kube-controller-manager. Blast radius: every subject bound to the role loses the permissions that are not listed. Rollback: save the object first (kubectl get clusterrolebinding system:kube-controller-manager -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.anonymous_access",
+      "severity": "low",
+      "object": "group/system:authenticated",
+      "title": "Group system:authenticated (every authenticated user and ServiceAccount) is granted ClusterRole system:basic-user, ClusterRole system:discovery, ClusterRole system:public-info-viewer in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding system:basic-user -> ClusterRole system:basic-user (all namespaces): create on selfsubjectaccessreviews,selfsubjectrulesreviews [authorization.k8s.io]; create on selfsubjectreviews [authentication.k8s.io]",
+        "ClusterRoleBinding system:discovery -> ClusterRole system:discovery (all namespaces): get on non-resource URLs /api,/api/*,/apis,/apis/*,/healthz,/livez,/openapi,/openapi/*,/readyz,/version,/version/",
+        "ClusterRoleBinding system:public-info-viewer -> ClusterRole system:public-info-viewer (all namespaces): get on non-resource URLs /healthz,/livez,/readyz,/version,/version/"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding system:basic-user -o yaml; kubectl get clusterrole system:basic-user -o yaml; kubectl get clusterrolebinding system:discovery -o yaml; kubectl get clusterrole system:discovery -o yaml; kubectl get clusterrolebinding system:public-info-viewer -o yaml; kubectl get clusterrole system:public-info-viewer -o yaml",
+        "This group covers every authenticated user and ServiceAccount; a binding to it is a binding to everyone in that set.",
+        "Proposed (HUMAN-RUN): delete ClusterRoleBinding system:basic-user, ClusterRoleBinding system:discovery, ClusterRoleBinding system:public-info-viewer, or bind the role to the specific users, groups or ServiceAccounts that need it. Blast radius: clients that relied on this access get 401 or 403. Rollback: save the object first (kubectl get clusterrolebinding system:basic-user -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.anonymous_access",
+      "severity": "low",
+      "object": "group/system:unauthenticated",
+      "title": "Group system:unauthenticated (every unauthenticated request) is granted ClusterRole system:public-info-viewer in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding system:public-info-viewer -> ClusterRole system:public-info-viewer (all namespaces): get on non-resource URLs /healthz,/livez,/readyz,/version,/version/"
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding system:public-info-viewer -o yaml; kubectl get clusterrole system:public-info-viewer -o yaml",
+        "This group covers every unauthenticated request; a binding to it is a binding to everyone in that set.",
+        "Proposed (HUMAN-RUN): delete ClusterRoleBinding system:public-info-viewer, or bind the role to the specific users, groups or ServiceAccounts that need it. Blast radius: clients that relied on this access get 401 or 403. Rollback: save the object first (kubectl get clusterrolebinding system:public-info-viewer -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Audited 8 ClusterRoleBinding(s), 2 RoleBinding(s), 14 ClusterRole(s), 1 Role(s), 7 ServiceAccount(s) and 4 running pod(s); 6 problem(s) found.",
+    "Built-in identities and roles (system: subjects and ClusterRoles, default bindings, kubeadm:cluster-admins) are included (--include-system)."
+  ],
+  "gaps": []
+}

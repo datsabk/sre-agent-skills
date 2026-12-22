@@ -105,8 +105,14 @@ if [ -n "$SUBJECT" ]; then
         ro_usage_error "a ServiceAccount subject needs a namespace: ServiceAccount:NAME:NAMESPACE (or -n NAMESPACE)"
       fi
       ;;
-    user) SUBJ_KIND=User SUBJ_NAME="$rest" ;;
-    group) SUBJ_KIND=Group SUBJ_NAME="$rest" ;;
+    user)
+      SUBJ_KIND=User
+      SUBJ_NAME="$rest"
+      ;;
+    group)
+      SUBJ_KIND=Group
+      SUBJ_NAME="$rest"
+      ;;
     *) ro_usage_error "unknown subject kind '$kind': use ServiceAccount, User or Group" ;;
   esac
 fi
@@ -126,10 +132,15 @@ if [ -n "$RO_NS" ]; then
 else
   collect_opt pods get pods -A -o json
 fi
-ro_default options "$(jq -n --arg ns "$RO_NS" --arg verb "$WHO_VERB" --arg res "$WHO_RES" \
-  --arg sk "$SUBJ_KIND" --arg sn "$SUBJ_NAME" --arg sns "$SUBJ_NS" --argjson sys "$INCLUDE_SYSTEM" \
-  '{namespace: $ns, include_system: $sys,
-    who_can: (if $verb == "" then null else {verb: $verb, resource: $res} end),
-    subject: (if $sk == "" then null else {kind: $sk, name: $sn, namespace: (if $sns == "" then null else $sns end)} end)}')"
+
+# The query options reach rbac.jq as one more capture (options.json).
+options_json() {
+  jq -n --arg ns "$RO_NS" --arg verb "$WHO_VERB" --arg res "$WHO_RES" \
+    --arg sk "$SUBJ_KIND" --arg sn "$SUBJ_NAME" --arg sns "$SUBJ_NS" --argjson sys "$INCLUDE_SYSTEM" \
+    '{namespace: $ns, include_system: $sys,
+      who_can: (if $verb == "" then null else {verb: $verb, resource: $res} end),
+      subject: (if $sk == "" then null else {kind: $sk, name: $sn, namespace: (if $sns == "" then null else $sns end)} end)}'
+}
+ro_default options "$(options_json)"
 
 ro_report "$RO_DIR/rbac.jq"
