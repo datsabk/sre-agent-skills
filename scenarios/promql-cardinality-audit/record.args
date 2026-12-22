@@ -1,0 +1,2 @@
+# <fixture-name> <script> <args...>  (recorded into tests/<skill>/fixtures/recorded-<fixture-name>/)
+avalanche cardinality-audit.sh --url http://localhost:9090
