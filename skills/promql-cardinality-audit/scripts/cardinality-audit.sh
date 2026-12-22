@@ -44,7 +44,7 @@ set -- ${RO_REST[@]+"${RO_REST[@]}"}
 while [ $# -gt 0 ]; do
   case "$1" in
     --url | --bearer-token-file | --top | --metric)
-      [ $# -ge 2 ] && [ -n "$2" ] || ro_usage_error "$1 requires a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then ro_usage_error "$1 requires a value"; fi
       case "$1" in
         --url) URL="$2" ;;
         --bearer-token-file) TOKEN_FILE="$2" ;;

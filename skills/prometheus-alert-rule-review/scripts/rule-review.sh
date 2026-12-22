@@ -40,7 +40,7 @@ set -- ${RO_REST[@]+"${RO_REST[@]}"}
 while [ $# -gt 0 ]; do
   case "$1" in
     --scrape-interval)
-      [ $# -ge 2 ] && [ -n "$2" ] || ro_usage_error "$1 requires a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then ro_usage_error "$1 requires a value"; fi
       SCRAPE="$2"
       shift 2
       ;;

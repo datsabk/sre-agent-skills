@@ -51,7 +51,7 @@ if [ -n "$RO_FROM_DIR" ]; then
   [ -z "$FILE" ] || ro_usage_error "--from-dir replays postmortem.json; do not also give a file"
 else
   [ -n "$FILE" ] || ro_usage_error "give the postmortem file to check"
-  [ -f "$FILE" ] && [ -r "$FILE" ] || ro_die 2 "cannot read input file: $FILE"
+  if [ ! -f "$FILE" ] || [ ! -r "$FILE" ]; then ro_die 2 "cannot read input file: $FILE"; fi
 fi
 ro_init
 

@@ -162,6 +162,8 @@ lint() { run_skill "$SKILL" blameless-lint.sh --from-dir "$(fixture "$SKILL" "$1
 @test "lint: system failures, time ranges and code are not blame" {
   printf '## Contributing factors\n\nThe readiness probe failed to connect between 10:40-10:45 UTC.\nThe cache was just in time.\n\n```\nengineer failed to deploy\n```\n<!-- they should have known better -->\n' >"$BATS_TEST_TMPDIR/pm.md"
   run_skill "$SKILL" blameless-lint.sh "$BATS_TEST_TMPDIR/pm.md" --json
+  [ "$status" -eq 1 ]
+  assert_finding "$output" postmortem.missing_sections medium
   refute_finding "$output" postmortem.blame_language
   refute_finding "$output" postmortem.hindsight_language
   refute_finding "$output" postmortem.mixed_timezones
@@ -169,6 +171,8 @@ lint() { run_skill "$SKILL" blameless-lint.sh --from-dir "$(fixture "$SKILL" "$1
 
 @test "lint: the template has every section and credentials are redacted" {
   run_skill "$SKILL" blameless-lint.sh "$REPO_ROOT/skills/$SKILL/assets/postmortem-template.md" --json
+  [ "$status" -eq 1 ]
+  echo "$output" | jq -e '.notes[0] | contains("10 of 10 template sections found")'
   refute_finding "$output" postmortem.missing_sections
   printf '## Summary\n\nThe token=abc123secret leaked.\n' >"$BATS_TEST_TMPDIR/pm.md"
   run_skill "$SKILL" blameless-lint.sh "$BATS_TEST_TMPDIR/pm.md" --save-dir "$BATS_TEST_TMPDIR/cap" --json

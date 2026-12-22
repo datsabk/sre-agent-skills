@@ -34,7 +34,8 @@ def scan_lines:
       ($e.value | sub("\r$"; "")) as $l
       | ($e.key + 1) as $n
       | if .fence != null then
-          (if ($l | test("^\\s*" + .fence)) then .fence = null else . end)
+          .fence as $f
+          | (if ($l | test("^\\s*" + $f)) then .fence = null else . end)
           | .out += [{n: $n, raw: $l, text: ""}]
         elif ($l | test("^\\s*(```|~~~)")) then
           .fence = ($l | capture("^\\s*(?<f>```|~~~)").f)
