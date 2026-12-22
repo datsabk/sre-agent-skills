@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# record.sh - re-record fixtures from the kind scenarios into
-# tests/<skill>/fixtures/recorded-namespace/. Run after
+# record.sh - re-record fixtures from the scenarios. For every
+# scenarios/<skill>/record.args line "<fixture-name> <script> <args...>", runs
+# skills/<skill>/scripts/<script> <args...> --save-dir and writes
+# tests/<skill>/fixtures/recorded-<fixture-name>/. Run after
 # tests/integration/setup-cluster.sh (the record-fixtures workflow does both).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -9,15 +11,20 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 wait_for_scenarios
 
-record() {
-  local skill="$1" script="$2"
-  shift 2
-  local dir="$ROOT/tests/$skill/fixtures/recorded-namespace"
-  case "$dir" in */fixtures/recorded-*) ;; *) exit 2 ;; esac
-  rm -rf "$dir"
-  bash "$ROOT/skills/$skill/scripts/$script" "$@" --save-dir "$dir" --json >/dev/null || true
-  echo "recorded $dir"
-}
-
-record k8s-crashloop-triage crashloop-triage.sh -n sre-crashloop
-record k8s-oom-forensics oom-forensics.sh -n sre-oom
+for args_file in "$ROOT"/scenarios/*/record.args; do
+  [ -e "$args_file" ] || continue
+  skill=$(basename "$(dirname "$args_file")")
+  while read -r fixture script rest; do
+    case "$fixture" in '' | '#'*) continue ;; esac
+    case "$fixture" in *[!a-z0-9-]*)
+      echo "invalid fixture name '$fixture' in $args_file" >&2
+      exit 2
+      ;;
+    esac
+    dir="$ROOT/tests/$skill/fixtures/recorded-$fixture"
+    rm -rf "$dir"
+    # shellcheck disable=SC2086 # args are word-split on purpose
+    bash "$ROOT/skills/$skill/scripts/$script" $rest --save-dir "$dir" --json >/dev/null || true
+    echo "recorded $dir"
+  done <"$args_file"
+done

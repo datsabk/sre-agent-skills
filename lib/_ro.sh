@@ -17,6 +17,11 @@
 #   collect_append NAME ARGS.. optional capture, items merged into one List
 #   collect_logs KEY ARGS...   optional `kubectl logs` capture -> logs.json[KEY]
 #   collect_http NAME URL      required HTTP JSON capture (collect_http_opt: optional)
+#   collect_http_text NAME URL required HTTP text capture stored as a JSON string
+#   collect_files NAME PATH... local YAML/JSON inputs -> [{path, docs: [...]}]
+#   collect_text NAME PATH     local text input stored as a JSON string
+#   ro_require CMD HINT        exit 2 unless CMD is installed
+#   ro_urlencode STRING        percent-encode a query parameter
 #   ro_default NAME JSON       create a capture with a default value if missing
 #   ro_report JQFILE           analyze captures, print the report, exit 0 or 1
 #
@@ -238,6 +243,23 @@ redact() {
       skip && /-----END [A-Z ]*PRIVATE KEY-----/ { skip = 0; next }
       !skip { print }
     '
+}
+
+# ro_require CMD HINT -> exit 2 unless CMD is on PATH.
+ro_require() {
+  command -v "$1" >/dev/null 2>&1 || ro_die 2 "$1 is required ($2)"
+}
+
+# ro_urlencode STRING -> STRING percent-encoded for use in a URL query.
+ro_urlencode() {
+  jq -rn --arg s "$1" '$s | @uri'
+}
+
+_ro_require_yq() {
+  ro_require yq "mikefarah yq v4: https://github.com/mikefarah/yq"
+  if ! grep -q 'mikefarah' <<<"$(yq --version 2>&1)"; then
+    ro_die 2 "the yq on PATH is not mikefarah yq v4 (https://github.com/mikefarah/yq)"
+  fi
 }
 
 # ---------------------------------------------------------- arguments ----
@@ -482,6 +504,70 @@ collect_http_opt() {
     echo null >"$out"
     _ro_gap "$name: GET $url failed: $(_ro_err_text)"
   fi
+}
+
+# collect_http_text NAME URL (required HTTP capture of a text body, e.g. /metrics)
+collect_http_text() {
+  local name="$1" url="$2"
+  _ro_valid_name "$name"
+  local out="$RO_WORK/$name.json"
+  if [ -n "$RO_FROM_DIR" ]; then
+    [ -f "$RO_FROM_DIR/$name.json" ] || ro_die 2 "replay: required capture $name.json is missing in $RO_FROM_DIR"
+    cp "$RO_FROM_DIR/$name.json" "$out"
+    return 0
+  fi
+  if ! http_get "$url" >"$RO_WORK/.body" 2>"$RO_WORK/.err"; then
+    ro_die 2 "GET $url failed: $(_ro_err_text)"
+  fi
+  jq -Rs . "$RO_WORK/.body" >"$out"
+}
+
+# collect_files NAME PATH... -> NAME.json = [{path: basename, docs: [...]}] from
+# local YAML (multi-document allowed; needs mikefarah yq v4) or JSON files.
+collect_files() {
+  local name="$1"
+  shift
+  _ro_valid_name "$name"
+  local out="$RO_WORK/$name.json" f
+  if [ -n "$RO_FROM_DIR" ]; then
+    [ -f "$RO_FROM_DIR/$name.json" ] || ro_die 2 "replay: required capture $name.json is missing in $RO_FROM_DIR"
+    cp "$RO_FROM_DIR/$name.json" "$out"
+    return 0
+  fi
+  [ $# -gt 0 ] || ro_usage_error "no input files given"
+  echo '[]' >"$out"
+  for f in "$@"; do
+    [ -f "$f" ] && [ -r "$f" ] || ro_die 2 "cannot read input file: $f"
+    case "$f" in
+      *.yaml | *.yml)
+        _ro_require_yq
+        if ! yq -o=json -I=0 '.' "$f" >"$RO_WORK/.docs" 2>"$RO_WORK/.err"; then
+          ro_die 2 "$f is not valid YAML: $(_ro_err_text)"
+        fi
+        ;;
+      *)
+        if ! jq -c '.' "$f" >"$RO_WORK/.docs" 2>"$RO_WORK/.err"; then
+          ro_die 2 "$f is not valid JSON: $(_ro_err_text)"
+        fi
+        ;;
+    esac
+    jq -s --arg p "${f##*/}" --slurpfile acc "$out" '$acc[0] + [{path: $p, docs: .}]' "$RO_WORK/.docs" >"$RO_WORK/.acc"
+    mv "$RO_WORK/.acc" "$out"
+  done
+}
+
+# collect_text NAME PATH -> NAME.json = the file content as one JSON string.
+collect_text() {
+  local name="$1" path="$2"
+  _ro_valid_name "$name"
+  local out="$RO_WORK/$name.json"
+  if [ -n "$RO_FROM_DIR" ]; then
+    [ -f "$RO_FROM_DIR/$name.json" ] || ro_die 2 "replay: required capture $name.json is missing in $RO_FROM_DIR"
+    cp "$RO_FROM_DIR/$name.json" "$out"
+    return 0
+  fi
+  [ -f "$path" ] && [ -r "$path" ] || ro_die 2 "cannot read input file: $path"
+  jq -Rs . "$path" >"$out"
 }
 
 # ro_default NAME JSON -> create $RO_WORK/NAME.json with JSON if it does not exist.

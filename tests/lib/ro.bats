@@ -237,3 +237,60 @@ tokens_used: 5'
   ro_eval 'echo "[1]" >"$RO_WORK/a.json"; ro_default a "{}"; ro_default b "{}"; cat "$RO_WORK/a.json" "$RO_WORK/b.json"'
   [ "$output" = $'[1]\n{}' ]
 }
+
+@test "ro_urlencode percent-encodes query strings" {
+  ro_eval 'ro_urlencode "topk(5, count by (__name__) ({job=\"x\"}))"'
+  [ "$output" = "topk%285%2C%20count%20by%20%28__name__%29%20%28%7Bjob%3D%22x%22%7D%29%29" ]
+}
+
+@test "ro_require fails with exit 2 and a hint when a command is missing" {
+  ro_eval 'ro_require definitely-not-a-command "install it from example.com"'
+  [ "$status" -eq 2 ]
+  [[ "$stderr" == *"example.com"* ]]
+}
+
+@test "collect_files reads YAML (multi-document) and JSON into one capture" {
+  d="$BATS_TEST_TMPDIR/in"
+  mkdir -p "$d"
+  printf 'groups:\n  - name: a\n---\ngroups: []\n' >"$d/rules.yaml"
+  printf '{"x": 1}\n' >"$d/conf.json"
+  ro_eval "collect_files inputs $d/rules.yaml $d/conf.json; jq -c . \"\$RO_WORK/inputs.json\""
+  [ "$status" -eq 0 ]
+  [ "$output" = '[{"path":"rules.yaml","docs":[{"groups":[{"name":"a"}]},{"groups":[]}]},{"path":"conf.json","docs":[{"x":1}]}]' ]
+}
+
+@test "collect_files rejects unreadable and invalid files with exit 2" {
+  ro_eval 'collect_files inputs /does/not/exist.yaml'
+  [ "$status" -eq 2 ]
+  printf '{bad json' >"$BATS_TEST_TMPDIR/bad.json"
+  ro_eval "collect_files inputs $BATS_TEST_TMPDIR/bad.json"
+  [ "$status" -eq 2 ]
+}
+
+@test "collect_files and collect_text replay from the capture directory" {
+  d="$BATS_TEST_TMPDIR/cap"
+  mkdir -p "$d"
+  echo '[{"path":"r.yaml","docs":[]}]' >"$d/inputs.json"
+  echo '"hello"' >"$d/doc.json"
+  ro_eval "RO_FROM_DIR=$d; collect_files inputs ignored.yaml; collect_text doc ignored.md; jq -c . \"\$RO_WORK/inputs.json\" \"\$RO_WORK/doc.json\""
+  [ "$status" -eq 0 ]
+  [ "$output" = $'[{"path":"r.yaml","docs":[]}]\n"hello"' ]
+}
+
+@test "collect_text stores a file as one JSON string" {
+  printf 'line one\nline "two"\n' >"$BATS_TEST_TMPDIR/pm.md"
+  ro_eval "collect_text doc $BATS_TEST_TMPDIR/pm.md; jq -r . \"\$RO_WORK/doc.json\""
+  [ "$status" -eq 0 ]
+  [ "$output" = $'line one\nline "two"' ]
+}
+
+@test "collect_http_text stores the response body as a JSON string" {
+  cat >"$FAKEBIN/curl" <<'FAKE'
+#!/usr/bin/env bash
+printf '# HELP x y\nx_total 3\n'
+FAKE
+  chmod +x "$FAKEBIN/curl"
+  ro_eval 'collect_http_text metrics_raw http://collector.example.com:8888/metrics; jq -r . "$RO_WORK/metrics_raw.json"'
+  [ "$status" -eq 0 ]
+  [ "$output" = $'# HELP x y\nx_total 3' ]
+}

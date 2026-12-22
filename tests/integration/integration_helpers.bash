@@ -34,14 +34,14 @@ wait_for_metrics() {
   return 1
 }
 
-# wait_for_scenarios -> block until every scenario reached its failure state.
+_IH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+# wait_for_scenarios -> run every scenarios/*/wait.sh, each of which blocks until
+# its skill's scenario has reached the state the tests expect.
 wait_for_scenarios() {
-  wait_for_pod sre-crashloop app=cmd-not-found '.status.containerStatuses[0].lastState.terminated.exitCode == 127'
-  wait_for_pod sre-crashloop app=liveness-fail '.status.containerStatuses[0].lastState.terminated.exitCode == 137'
-  wait_for_pod sre-crashloop app=exit-zero '(.status.containerStatuses[0].restartCount // 0) >= 1'
-  wait_for_pod sre-crashloop app=image-missing '(.status.containerStatuses[0].state.waiting.reason // "") | test("ImagePullBackOff|ErrImagePull")'
-  wait_for_pod sre-crashloop app=config-missing '.status.containerStatuses[0].state.waiting.reason == "CreateContainerConfigError"'
-  wait_for_pod sre-oom app=mem-hog '.status.containerStatuses[0].lastState.terminated.reason == "OOMKilled"'
-  wait_for_pod sre-oom app=steady '.status.containerStatuses[0].ready == true'
-  wait_for_metrics sre-oom steady
+  local w
+  for w in "$_IH_ROOT"/scenarios/*/wait.sh; do
+    [ -e "$w" ] || continue
+    bash "$w" || return 1
+  done
 }

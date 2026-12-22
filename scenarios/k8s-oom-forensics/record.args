@@ -1,0 +1,2 @@
+# <fixture-name> <script> <args...>  (recorded into tests/<skill>/fixtures/recorded-<fixture-name>/)
+namespace oom-forensics.sh -n sre-oom
