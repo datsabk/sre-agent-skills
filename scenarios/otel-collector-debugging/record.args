@@ -1,0 +1,3 @@
+# <fixture-name> <script> <args...>  (recorded into tests/<skill>/fixtures/recorded-<fixture-name>/)
+health otelcol-health.sh --metrics-url http://localhost:8888/metrics --interval 10s
+lint otelcol-lint.sh scenarios/otel-collector-debugging/otelcol-config.yaml --no-validate
