@@ -1,0 +1,53 @@
+groups:
+  - name: payments
+    rules:
+      - record: payments_error_ratio
+        expr: sum(rate(http_requests_total{job="payments-api", code=~"5.."}[5m])) / sum(rate(http_requests_total{job="payments-api"}[5m]))
+      - alert: PaymentsLatencyHigh
+        expr: histogram_quantile(0.99, sum by (job) (rate(http_request_duration_seconds_bucket{job="payments-api"}[5m]))) > 0.5
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: payments-api p99 latency above 500ms
+      - alert: PaymentsErrorsHigh
+        expr: http_requests_total{job="payments-api", code=~"5.."} > 100
+        labels:
+          severity: page
+        annotations:
+          summary: payments-api returns errors
+      - alert: PaymentsInstanceErrors
+        expr: sum by (job) (rate(http_requests_total{job="payments-api", code=~"5.."}[30s])) > 1
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Errors on {{ $labels.instance }}"
+          description: "{{ $labels.instance }} of {{ $labels.job }} returns 5xx."
+      - alert: PaymentsTargetDown
+        expr: up{job="payments-api"} == 0
+        labels:
+          severity: page
+        annotations:
+          summary: "payments-api target {{ $labels.instance }} is down"
+      - alert: PaymentsReplicasChanging
+        expr: increase(kube_deployment_status_replicas{namespace=~".*", deployment="payments-api"}[10m]) > 3
+        for: 10m
+        annotations:
+          summary: payments-api replica count is changing
+      - alert: PaymentsSpikyTraffic
+        expr: sum by (job) (irate(http_requests_total{job="payments-api"}[5m])) > 500
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: payments-api traffic spike
+  - name: payments-tiers
+    rules:
+      - alert: PaymentsLatencyHigh
+        expr: histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket{job="payments-api"}[5m]))) > 0.5
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: payments-api p99 latency above 500ms

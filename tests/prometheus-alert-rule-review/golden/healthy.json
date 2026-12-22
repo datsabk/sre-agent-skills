@@ -1,0 +1,16 @@
+{
+  "tool": "rule-review",
+  "title": "Prometheus alert rule review",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "rule files healthy.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Reviewed 6 rule(s) (4 alerting, 2 recording) in 1 rule document(s); scrape interval assumed 30s.",
+    "promtool 3.16.0 check rules: healthy.yaml OK.",
+    "PromQL is inspected with a lightweight tokenizer, not a full parser; see references/checks.md for its limits."
+  ],
+  "gaps": []
+}

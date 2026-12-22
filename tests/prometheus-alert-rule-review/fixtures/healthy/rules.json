@@ -1,0 +1,80 @@
+[
+  {
+    "path": "healthy.yaml",
+    "docs": [
+      {
+        "groups": [
+          {
+            "name": "checkout",
+            "rules": [
+              {
+                "record": "job:http_requests:rate5m",
+                "expr": "sum by (job) (rate(http_requests_total{job=\"checkout\"}[5m]))"
+              },
+              {
+                "record": "job_le:http_request_duration_seconds_bucket:rate5m",
+                "expr": "sum by (job, le) (rate(http_request_duration_seconds_bucket{job=\"checkout\"}[5m]))"
+              },
+              {
+                "alert": "CheckoutHighErrorRate",
+                "expr": "sum by (job) (rate(http_requests_total{job=\"checkout\", code=~\"5..\"}[5m]))\n  / sum by (job) (rate(http_requests_total{job=\"checkout\"}[5m])) > 0.05\n",
+                "for": "10m",
+                "labels": {
+                  "severity": "page"
+                },
+                "annotations": {
+                  "summary": "{{ $labels.job }} 5xx ratio above 5%",
+                  "description": "{{ $labels.job }} has served {{ $value | humanizePercentage }} errors for 10 minutes.",
+                  "runbook_url": "https://runbooks.example.com/checkout/high-error-rate"
+                }
+              },
+              {
+                "alert": "CheckoutHighLatency",
+                "expr": "histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket{job=\"checkout\"}[5m]))) > 1",
+                "for": "15m",
+                "labels": {
+                  "severity": "ticket"
+                },
+                "annotations": {
+                  "summary": "{{ $labels.job }} p99 latency above 1s",
+                  "description": "p99 latency is {{ $value | humanizeDuration }}.",
+                  "runbook_url": "https://runbooks.example.com/checkout/high-latency"
+                }
+              },
+              {
+                "alert": "CheckoutMetricsAbsent",
+                "expr": "absent(up{job=\"checkout\"})",
+                "for": "10m",
+                "labels": {
+                  "severity": "ticket"
+                },
+                "annotations": {
+                  "summary": "checkout targets are missing",
+                  "description": "No checkout target has been discovered for 10 minutes.",
+                  "runbook_url": "https://runbooks.example.com/checkout/absent"
+                }
+              }
+            ]
+          },
+          {
+            "name": "meta",
+            "rules": [
+              {
+                "alert": "Watchdog",
+                "expr": "vector(1)",
+                "labels": {
+                  "severity": "none"
+                },
+                "annotations": {
+                  "summary": "Always firing; proves the alerting pipeline works",
+                  "description": "Routed to an external dead man's switch.",
+                  "runbook_url": "https://runbooks.example.com/watchdog"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "available": true,
+  "version": "3.16.0",
+  "results": [
+    {
+      "target": "healthy.yaml",
+      "exit_code": 0,
+      "output": "Checking healthy.yaml\n  SUCCESS: 6 rules found\n\n"
+    }
+  ]
+}
