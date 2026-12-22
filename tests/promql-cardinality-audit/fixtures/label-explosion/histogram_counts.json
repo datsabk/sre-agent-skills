@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "http_request_duration_seconds_count"
+        },
+        "value": [
+          1767268800,
+          "31000"
+        ]
+      }
+    ]
+  }
+}

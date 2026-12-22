@@ -1,0 +1,44 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "job": "payments-api"
+        },
+        "value": [
+          1767268800,
+          "1050000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "node"
+        },
+        "value": [
+          1767268800,
+          "62000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-state-metrics"
+        },
+        "value": [
+          1767268800,
+          "41000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "prometheus"
+        },
+        "value": [
+          1767268800,
+          "2100"
+        ]
+      }
+    ]
+  }
+}

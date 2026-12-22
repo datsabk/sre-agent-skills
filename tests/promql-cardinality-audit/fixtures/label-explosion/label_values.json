@@ -1,0 +1,27 @@
+{"user_id": {
+  "status": "success",
+  "data": [
+    "0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f",
+    "000a9e4f-77d2-4f8a-b1c3-9d8e7f6a5b4c",
+    "0011b6d0-2c4f-4e9a-8b7d-6c5e4f3a2b1c",
+    "0013f2e8-9a1b-4c3d-8e5f-7a6b5c4d3e2f",
+    "001c4a7b-3d2e-4f1a-9b8c-5d6e7f8a9b0c"
+  ],
+  "warnings": [
+    "results truncated due to limit"
+  ]
+}
+, "path": {
+  "status": "success",
+  "data": [
+    "/api/v1/orders/100231",
+    "/api/v1/orders/100232",
+    "/api/v1/orders/100245/items",
+    "/api/v1/payments/7f3a9c2e1b4d/refund",
+    "/api/v1/users/0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f"
+  ],
+  "warnings": [
+    "results truncated due to limit"
+  ]
+}
+}

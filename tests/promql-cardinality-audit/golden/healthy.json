@@ -1,0 +1,20 @@
+{
+  "tool": "cardinality-audit",
+  "title": "PromQL cardinality audit",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "Prometheus API (saved capture)",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Server: Prometheus 3.17.0; up 12d3h; retention 15d.",
+    "Head block: 4210 series, 5120 label pairs (from /api/v1/status/tsdb, top 20 per statistic).",
+    "Top metrics by series: prometheus_http_request_duration_seconds_bucket 300 (7%), node_cpu_seconds_total 160 (3%), apiserver_request_total 140 (3%), prometheus_http_requests_total 66 (1%), node_network_receive_bytes_total 30 (0%).",
+    "Labels with the most values: __name__ 912, handler 62, le 44, code 9, instance 4.",
+    "Samples per scrape by job: node 2500 (59%), prometheus 1100 (26%), checkout 610 (14%).",
+    "Label values were sampled with limit=200 and series with limit=20-30; samples show value shapes and which metrics and jobs carry a label.",
+    "Every proposal is a config change for a human to review, test with `promtool check config`, and roll out; nothing was changed."
+  ],
+  "gaps": []
+}

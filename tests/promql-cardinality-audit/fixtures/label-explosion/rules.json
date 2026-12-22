@@ -1,0 +1,4 @@
+{"status":"success","data":{"groups":[{"name":"payments","file":"/etc/prometheus/rules/payments.yaml","interval":30,"limit":0,"rules":[
+ {"name":"PaymentsHighLatency","query":"histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"payments-api\"}[5m]))) > 1","duration":600,"labels":{"severity":"page"},"annotations":{"summary":"payments-api p99 latency above 1s"},"health":"ok","type":"alerting"},
+ {"name":"user:http_requests:rate5m","query":"sum by (user_id) (rate(http_requests_total{job=\"payments-api\"}[5m]))","health":"ok","type":"recording"},
+ {"name":"job:http_requests:rate5m","query":"sum by (job) (rate(http_requests_total[5m]))","health":"ok","type":"recording"}]}]}}

@@ -1,0 +1,116 @@
+# promtool unit tests for the rules generated from fixtures/checkout-availability
+# (checkout, 99.9% over 30d). slo.bats writes those rules to rules.yaml next to
+# this file and runs `promtool test rules` when promtool is installed.
+rule_files:
+  - rules.yaml
+
+evaluation_interval: 1m
+
+tests:
+  # Total outage from minute 60: the 14.4x page fires within minutes, and the
+  # ticket (3x over 1d and 2h) fires too; nothing fires before the outage.
+  - name: total outage pages
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="checkout",code="200"}'
+        values: '0+1000x60 60000x60'
+      - series: 'http_requests_total{job="checkout",code="500"}'
+        values: '0x60 1000+1000x59'
+    alert_rule_test:
+      - eval_time: 59m
+        alertname: ErrorBudgetBurnPage
+        exp_alerts: []
+      - eval_time: 59m
+        alertname: ErrorBudgetBurnTicket
+        exp_alerts: []
+      - eval_time: 65m
+        alertname: ErrorBudgetBurnPage
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              service: checkout
+            exp_annotations:
+              summary: "checkout is burning its error budget fast"
+              description: "The checkout SLO (99.9% over 30d) is burning error budget too fast: above 14.4x over 1h and 5m (2% of the budget) or 6x over 6h and 30m (5%). At 14.4x the whole budget lasts 2d2h."
+      - eval_time: 65m
+        alertname: ErrorBudgetBurnTicket
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              service: checkout
+            exp_annotations:
+              summary: "checkout is burning its error budget"
+              description: "The checkout SLO (99.9% over 30d) is burning error budget faster than it can sustain: above 3x over 1d and 2h (10% of the budget) or 1x over 3d and 6h (10%). At 3x the whole budget lasts 10d."
+
+  # Short spike: 100% errors for 3 minutes, then healthy. The 6x condition keeps
+  # paging while its 30m short window still holds the spike; the page resets once
+  # both short windows (5m, 30m) are clean, although the 1h and 6h ratios still
+  # include the spike.
+  - name: page resets after a short spike
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="checkout",code="200"}'
+        values: '0+1000x60 60000x3 61000+1000x65'
+      - series: 'http_requests_total{job="checkout",code="500"}'
+        values: '0x60 1000+1000x2 3000x66'
+    alert_rule_test:
+      - eval_time: 63m
+        alertname: ErrorBudgetBurnPage
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              service: checkout
+            exp_annotations:
+              summary: "checkout is burning its error budget fast"
+              description: "The checkout SLO (99.9% over 30d) is burning error budget too fast: above 14.4x over 1h and 5m (2% of the budget) or 6x over 6h and 30m (5%). At 14.4x the whole budget lasts 2d2h."
+      - eval_time: 75m
+        alertname: ErrorBudgetBurnPage
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              service: checkout
+            exp_annotations:
+              summary: "checkout is burning its error budget fast"
+              description: "The checkout SLO (99.9% over 30d) is burning error budget too fast: above 14.4x over 1h and 5m (2% of the budget) or 6x over 6h and 30m (5%). At 14.4x the whole budget lasts 2d2h."
+      - eval_time: 100m
+        alertname: ErrorBudgetBurnPage
+        exp_alerts: []
+
+  # Slow burn at 2x (0.2% errors) for 7 hours: only the ticket fires (1x over 3d
+  # and 6h); 2x is below the 3x, 6x and 14.4x thresholds.
+  - name: slow burn opens a ticket only
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="checkout",code="200"}'
+        values: '0+998x420'
+      - series: 'http_requests_total{job="checkout",code="500"}'
+        values: '0+2x420'
+    alert_rule_test:
+      - eval_time: 7h
+        alertname: ErrorBudgetBurnPage
+        exp_alerts: []
+      - eval_time: 7h
+        alertname: ErrorBudgetBurnTicket
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              service: checkout
+            exp_annotations:
+              summary: "checkout is burning its error budget"
+              description: "The checkout SLO (99.9% over 30d) is burning error budget faster than it can sustain: above 3x over 1d and 2h (10% of the budget) or 1x over 3d and 6h (10%). At 3x the whole budget lasts 10d."
+
+  # Within budget: 0.05% errors (0.5x) never fires.
+  - name: errors within budget stay quiet
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="checkout",code="200"}'
+        values: '0+1999x420'
+      - series: 'http_requests_total{job="checkout",code="500"}'
+        values: '0+1x420'
+    alert_rule_test:
+      - eval_time: 7h
+        alertname: ErrorBudgetBurnPage
+        exp_alerts: []
+      - eval_time: 7h
+        alertname: ErrorBudgetBurnTicket
+        exp_alerts: []

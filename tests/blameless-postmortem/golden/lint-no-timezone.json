@@ -1,0 +1,45 @@
+{
+  "tool": "blameless-lint",
+  "title": "Blameless postmortem lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "postmortem (saved capture)",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "postmortem.missing_sections",
+      "severity": "medium",
+      "object": "document",
+      "title": "Missing template sections: Impact, Contributing factors, Detection, Response, Recovery, What went well, Where we got lucky, Action items",
+      "evidence": [
+        "Missing: Impact, Contributing factors, Detection, Response, Recovery, What went well, Where we got lucky, Action items",
+        "Found: Summary, Timeline"
+      ],
+      "next_steps": [
+        "Add the missing sections from assets/postmortem-template.md; write \"None\" in a section that does not apply rather than dropping it."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "postmortem.timeline_no_timezone",
+      "severity": "low",
+      "object": "section Timeline",
+      "title": "Timeline times have no timezone",
+      "evidence": [
+        "3 timeline line(s) with times, none with a timezone; first: line 9 \"- 10:40: deploy of cart 1.8.0\""
+      ],
+      "next_steps": [
+        "Write times in UTC and say so in the Timeline heading or first line (\"All times UTC\")."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 12 lines (code blocks, inline code and HTML comments skipped); 2 of 10 template sections found; 0 action items.",
+    "Heuristic checks: review each flagged line in context. The goal is a document that explains how the system let the incident happen, not who to blame."
+  ],
+  "gaps": []
+}

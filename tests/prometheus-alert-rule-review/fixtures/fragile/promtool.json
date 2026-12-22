@@ -1,0 +1,11 @@
+{
+  "available": true,
+  "version": "3.16.0",
+  "results": [
+    {
+      "target": "fragile.yaml",
+      "exit_code": 0,
+      "output": "Checking fragile.yaml\n  FAILED:\nlint error 1 duplicate rule(s) found.\nMetric: PaymentsLatencyHigh\nLabel(s):\n\tseverity: page\nMight cause inconsistency while recording expressions\n\n"
+    }
+  ]
+}

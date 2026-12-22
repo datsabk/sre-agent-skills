@@ -1,0 +1,282 @@
+{
+  "tool": "rule-review",
+  "title": "Prometheus alert rule review",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "rule files fragile.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "rules.histogram_quantile_without_le",
+      "severity": "high",
+      "object": "fragile.yaml group/payments alert/PaymentsLatencyHigh",
+      "title": "histogram_quantile() over classic buckets, but `sum` drops the `le` label",
+      "evidence": [
+        "expr: histogram_quantile(0.99, sum by (job) (rate(http_request_duration_seconds_bucket{job=\"payments-api\"}[5m]))) > 0.5",
+        "sum by (job) removes `le`, so histogram_quantile() gets no buckets and returns nothing."
+      ],
+      "next_steps": [
+        "Keep `le` in the aggregation: `sum by (job, le) (rate(http_request_duration_seconds_bucket[5m]))`.",
+        "Proposed (HUMAN-RUN): fix the rule in source control, run `promtool check rules`, and reload. Blast radius: this rule only; it starts returning values. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.counter_without_rate",
+      "severity": "medium",
+      "object": "fragile.yaml group/payments alert/PaymentsErrorsHigh",
+      "title": "Counter `http_requests_total` is used without rate() or increase()",
+      "evidence": [
+        "expr: http_requests_total{job=\"payments-api\", code=~\"5..\"} > 100",
+        "`http_requests_total` is used without rate() or increase(), so the value is a running total that resets when the process restarts."
+      ],
+      "next_steps": [
+        "Wrap each counter in rate() or increase() over at least 2m, then aggregate: `sum by (job) (rate(http_requests_total[5m]))`.",
+        "Proposed (HUMAN-RUN): change the rule in source control, run `promtool check rules`, and reload. Blast radius: this rule only (and anything that reads its output). Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.short_range_window",
+      "severity": "high",
+      "object": "fragile.yaml group/payments alert/PaymentsInstanceErrors",
+      "title": "rate() uses a [30s] window, shorter than 4x the 30s scrape interval",
+      "evidence": [
+        "expr: sum by (job) (rate(http_requests_total{job=\"payments-api\", code=~\"5..\"}[30s])) > 1",
+        "[30s] holds at most 1 samples at a 30s scrape interval; one missed or late scrape leaves rate() with too few points and the result disappears."
+      ],
+      "next_steps": [
+        "Use at least [2m] (4x the scrape interval, the same rule Grafana's $__rate_interval follows); check the real interval of the job (--scrape-interval).",
+        "Proposed (HUMAN-RUN): widen the window in source control, run `promtool check rules`, and reload. Blast radius: this rule reacts a little slower. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.label_removed_by_aggregation",
+      "severity": "medium",
+      "object": "fragile.yaml group/payments alert/PaymentsInstanceErrors",
+      "title": "Templates use $labels.instance, but the expression's aggregation removes it",
+      "evidence": [
+        "expr: sum by (job) (rate(http_requests_total{job=\"payments-api\", code=~\"5..\"}[30s])) > 1",
+        "Labels left after the aggregation: job.",
+        "`$labels` holds only the expression's output labels (not the rule's own `labels:`), so these render as empty strings."
+      ],
+      "next_steps": [
+        "Add `instance` to the by () clause, or stop using it in the annotations.",
+        "Proposed (HUMAN-RUN): fix the rule in source control, run `promtool check rules`, and reload. Blast radius: adding a by label can split one alert into several. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.rate_on_gauge",
+      "severity": "medium",
+      "object": "fragile.yaml group/payments alert/PaymentsReplicasChanging",
+      "title": "increase() is applied to `kube_deployment_status_replicas`, which does not look like a counter",
+      "evidence": [
+        "expr: increase(kube_deployment_status_replicas{namespace=~\".*\", deployment=\"payments-api\"}[10m]) > 3",
+        "`kube_deployment_status_replicas` does not end in _total, _count, _sum or _bucket and is named like a gauge.",
+        "rate(), irate(), increase() and resets() are only meaningful for counters; on a gauge every decrease is treated as a counter reset."
+      ],
+      "next_steps": [
+        "For gauges use deriv() or delta() for change, or avg_over_time()/max_over_time() for level; if `kube_deployment_status_replicas` is a native histogram, ignore this.",
+        "Proposed (HUMAN-RUN): change the rule in source control, run `promtool check rules`, and reload. Blast radius: this rule only. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.catch_all_regex",
+      "severity": "low",
+      "object": "fragile.yaml group/payments alert/PaymentsReplicasChanging",
+      "title": "Matcher `namespace=~\".*\"` matches everything and filters nothing",
+      "evidence": [
+        "expr: increase(kube_deployment_status_replicas{namespace=~\".*\", deployment=\"payments-api\"}[10m]) > 3",
+        "`namespace=~\".*\"`"
+      ],
+      "next_steps": [
+        "Remove the matcher (it is usually a dashboard variable left at All) or replace it with the selection you meant.",
+        "Proposed (HUMAN-RUN): fix the rule in source control, run `promtool check rules`, and reload. Blast radius: this rule only. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.irate_in_alert",
+      "severity": "low",
+      "object": "fragile.yaml group/payments alert/PaymentsSpikyTraffic",
+      "title": "Alert uses irate(), which only looks at the last two samples",
+      "evidence": [
+        "expr: sum by (job) (irate(http_requests_total{job=\"payments-api\"}[5m])) > 500",
+        "irate() reacts to single-scrape spikes, so the condition flips and resets `for:`; the Prometheus docs recommend rate() for alerts."
+      ],
+      "next_steps": [
+        "Use rate() over at least 2m.",
+        "Proposed (HUMAN-RUN): change the rule in source control and reload. Blast radius: this alert becomes less jumpy. Rollback: revert and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.missing_for",
+      "severity": "medium",
+      "object": "fragile.yaml group/payments alert/PaymentsErrorsHigh",
+      "title": "Alert has no `for:`, so it fires on the first evaluation that matches",
+      "evidence": [
+        "expr: http_requests_total{job=\"payments-api\", code=~\"5..\"} > 100",
+        "for: not set"
+      ],
+      "next_steps": [
+        "Add a `for:` that covers normal blips (often 5m-15m; at least 2-3 evaluation intervals).",
+        "Proposed (HUMAN-RUN): add `for:` in source control, run `promtool check rules`, and reload. Blast radius: the alert fires later. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.up_without_for",
+      "severity": "high",
+      "object": "fragile.yaml group/payments alert/PaymentsTargetDown",
+      "title": "`up == 0` alert without `for:` pages on a single failed scrape",
+      "evidence": [
+        "expr: up{job=\"payments-api\"} == 0",
+        "for: not set; one timed-out scrape (a deploy, a GC pause, a network blip) fires it."
+      ],
+      "next_steps": [
+        "Add `for: 5m` (at least a few scrape intervals); consider absent() or a staleness check for targets that disappear.",
+        "Proposed (HUMAN-RUN): add `for:` in source control, run `promtool check rules`, and reload. Blast radius: the alert fires a few minutes later. Rollback: revert the rule file and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.missing_severity",
+      "severity": "medium",
+      "object": "fragile.yaml group/payments",
+      "title": "1 alert(s) have no `severity` label",
+      "evidence": [
+        "Alerts without severity: PaymentsReplicasChanging."
+      ],
+      "next_steps": [
+        "Add a `severity` label (for example page, ticket or info) so Alertmanager can route them; unrouted alerts land on the default receiver.",
+        "Proposed (HUMAN-RUN): add the labels in source control and reload. Blast radius: routing of these alerts changes. Rollback: revert and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.missing_annotations",
+      "severity": "low",
+      "object": "fragile.yaml group/payments",
+      "title": "6 alert(s) lack summary, description or runbook_url",
+      "evidence": [
+        "Missing annotations: PaymentsLatencyHigh (description, runbook_url); PaymentsErrorsHigh (description, runbook_url); PaymentsInstanceErrors (runbook_url); PaymentsTargetDown (description, runbook_url); PaymentsReplicasChanging (description, runbook_url); PaymentsSpikyTraffic (description, runbook_url)."
+      ],
+      "next_steps": [
+        "Add `summary` (one line), `description` (what is wrong, with {{ $value }} and the labels that matter) and `runbook_url`."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.missing_annotations",
+      "severity": "low",
+      "object": "fragile.yaml group/payments-tiers",
+      "title": "1 alert(s) lack summary, description or runbook_url",
+      "evidence": [
+        "Missing annotations: PaymentsLatencyHigh (description, runbook_url)."
+      ],
+      "next_steps": [
+        "Add `summary` (one line), `description` (what is wrong, with {{ $value }} and the labels that matter) and `runbook_url`."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.recording_rule_naming",
+      "severity": "low",
+      "object": "fragile.yaml group/payments",
+      "title": "1 recording rule(s) do not follow level:metric:operations",
+      "evidence": [
+        "`payments_error_ratio`: suggested `<level>:http_requests:rate5m`"
+      ],
+      "next_steps": [
+        "Recording rules should be named level:metric:operations (Prometheus naming practices), for example job:http_requests:rate5m.",
+        "Proposed (HUMAN-RUN): rename in source control and update every rule, dashboard and alert that reads the old name; keep the old rule until consumers have moved. Blast radius: consumers of the old name go empty after the switch. Rollback: restore the old name and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.duplicate_alert_name",
+      "severity": "medium",
+      "object": "alert/PaymentsLatencyHigh",
+      "title": "Alert `PaymentsLatencyHigh` is defined 2 times with the same labels",
+      "evidence": [
+        "Defined in: fragile.yaml group/payments; fragile.yaml group/payments-tiers."
+      ],
+      "next_steps": [
+        "Same-name alerts are fine as severity tiers with different labels; identical ones fire twice or hide each other in Alertmanager. Remove one or give each a distinct severity."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.no_deadman_switch",
+      "severity": "low",
+      "object": "all inputs",
+      "title": "No always-firing heartbeat alert (dead man's switch)",
+      "evidence": [
+        "None of the 7 alerts is `vector(1)`; if Prometheus, rule evaluation or Alertmanager stops, nothing notices."
+      ],
+      "next_steps": [
+        "If the heartbeat lives in another rule file, ignore this; otherwise add an always-firing `Watchdog` alert routed to an external dead man's switch service."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.no_absent_alerts",
+      "severity": "low",
+      "object": "all inputs",
+      "title": "No alert uses absent() or absent_over_time()",
+      "evidence": [
+        "When a target disappears from service discovery, its series vanish and threshold alerts on them stay silent."
+      ],
+      "next_steps": [
+        "Add absent() alerts for the metrics you cannot afford to lose, for example `absent(up{job=\"payments-api\"})` with `for: 10m`."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rules.promtool_lint",
+      "severity": "low",
+      "object": "fragile.yaml",
+      "title": "promtool reports lint problems",
+      "evidence": [
+        "  FAILED:",
+        "lint error 1 duplicate rule(s) found.",
+        "Metric: PaymentsLatencyHigh",
+        "Label(s):",
+        "\tseverity: page",
+        "Might cause inconsistency while recording expressions"
+      ],
+      "next_steps": [
+        "Resolve the lint findings (usually duplicate rules)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Reviewed 8 rule(s) (7 alerting, 1 recording) in 1 rule document(s); scrape interval assumed 30s.",
+    "promtool 3.16.0 check rules: fragile.yaml OK.",
+    "PromQL is inspected with a lightweight tokenizer, not a full parser; see references/checks.md for its limits."
+  ],
+  "gaps": []
+}

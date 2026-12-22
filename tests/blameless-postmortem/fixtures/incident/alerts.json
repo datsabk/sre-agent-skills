@@ -1,0 +1,10 @@
+[
+  {"annotations": {"summary": "checkout 5xx ratio above 5% for 5 minutes"}, "endsAt": "2026-01-01T12:04:00.000Z", "fingerprint": "4f1c2b3a5d6e7f80",
+   "receivers": [{"name": "pager"}], "startsAt": "2026-01-01T10:50:12.345Z", "updatedAt": "2026-01-01T12:00:00.000Z",
+   "status": {"inhibitedBy": [], "mutedBy": [], "silencedBy": [], "state": "active"},
+   "generatorURL": "http://prometheus.example.com:9090/graph?g0.expr=checkout_5xx_ratio", "labels": {"alertname": "CheckoutHighErrorRate", "namespace": "shop", "service": "checkout", "severity": "page"}},
+  {"annotations": {"summary": "checkout is burning its error budget fast"}, "endsAt": "2026-01-01T12:04:00.000Z", "fingerprint": "9a8b7c6d5e4f3021",
+   "receivers": [{"name": "pager"}], "startsAt": "2026-01-01T10:55:00.000Z", "updatedAt": "2026-01-01T12:00:00.000Z",
+   "status": {"inhibitedBy": [], "mutedBy": [], "silencedBy": ["5e6f7a8b-0000-4000-8000-000000000001"], "state": "suppressed"},
+   "generatorURL": "http://prometheus.example.com:9090/graph?g0.expr=slo", "labels": {"alertname": "ErrorBudgetBurnPage", "service": "checkout", "severity": "page"}}
+]

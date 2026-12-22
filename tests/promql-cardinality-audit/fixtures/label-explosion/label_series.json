@@ -1,0 +1,6 @@
+{"user_id": {"status":"success","data":[
+  {"__name__":"http_request_duration_seconds_bucket","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f","le":"0.1"},
+  {"__name__":"http_requests_total","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f"}]},
+ "path": {"status":"success","data":[
+  {"__name__":"http_request_duration_seconds_bucket","job":"payments-api","instance":"10.0.0.12:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-fghij","method":"GET","path":"/api/v1/orders/100231","status":"200","user_id":"000a9e4f-77d2-4f8a-b1c3-9d8e7f6a5b4c","le":"+Inf"},
+  {"__name__":"http_requests_total","job":"payments-api","instance":"10.0.0.12:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-fghij","method":"GET","path":"/api/v1/orders/100231","status":"200","user_id":"000a9e4f-77d2-4f8a-b1c3-9d8e7f6a5b4c"}]}}

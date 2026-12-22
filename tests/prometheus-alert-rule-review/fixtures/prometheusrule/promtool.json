@@ -1,0 +1,16 @@
+{
+  "available": true,
+  "version": "3.16.0",
+  "results": [
+    {
+      "target": "prometheusrule.yaml PrometheusRule/shop/shop-pods",
+      "exit_code": 0,
+      "output": "Checking prometheusrule.yaml PrometheusRule/shop/shop-pods\n  SUCCESS: 3 rules found\n\n"
+    },
+    {
+      "target": "prometheusrule.yaml PrometheusRule/shop/shop-broken",
+      "exit_code": 1,
+      "output": "Checking prometheusrule.yaml PrometheusRule/shop/shop-broken\n  FAILED:\nprometheusrule.yaml PrometheusRule/shop/shop-broken: 8:19: group \"shop.broken\", rule 1, \"ShopCheckoutDown\": could not parse expression: 1:61: parse error: unclosed left parenthesis\nprometheusrule.yaml PrometheusRule/shop/shop-broken: 0:0: groupname: \"shop.broken\" is repeated in the same file\n"
+    }
+  ]
+}

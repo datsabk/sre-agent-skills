@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "job": "payments-api"
+        },
+        "value": [
+          1767268800,
+          "7000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "node"
+        },
+        "value": [
+          1767268800,
+          "200"
+        ]
+      }
+    ]
+  }
+}

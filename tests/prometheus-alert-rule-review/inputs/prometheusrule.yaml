@@ -1,0 +1,59 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shop-pods
+  namespace: shop
+spec:
+  groups:
+    - name: shop.pods
+      rules:
+        - alert: ShopPodRestarting
+          expr: sum by (namespace) (increase(kube_pod_container_status_restarts_total{namespace="shop"}[15m])) > 3
+          for: 5m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "Pod {{ $labels.pod }} in {{ $labels.namespace }} keeps restarting"
+            description: "{{ $labels.pod }} restarted more than 3 times in 15 minutes."
+            runbook_url: https://runbooks.example.com/shop/pod-restarting
+        - alert: ShopMemoryGrowing
+          expr: rate(container_memory_working_set_bytes{namespace="shop", container!=""}[10m]) > 1e6
+          for: 30m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "{{ $labels.pod }} memory keeps growing"
+            description: Working set grows by more than 1MB per second.
+            runbook_url: https://runbooks.example.com/shop/memory
+        - record: shop:checkout_requests:rate5m
+          expr: sum by (namespace) (rate(checkout_requests_total{namespace="shop"}[5m]))
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shop-broken
+  namespace: shop
+spec:
+  groups:
+    - name: shop.broken
+      rules:
+        - alert: ShopCheckoutDown
+          expr: sum(rate(checkout_requests_total{namespace="shop"}[5m]) == 0
+          for: 5m
+          labels:
+            severity: page
+          annotations:
+            summary: Checkout receives no traffic
+            description: No checkout requests for 5 minutes.
+            runbook_url: https://runbooks.example.com/shop/checkout-down
+    - name: shop.broken
+      rules:
+        - alert: ShopCartErrors
+          expr: sum(rate(cart_errors_total{namespace="shop"}[5m])) > 1
+          for: 5m
+          labels:
+            severity: ticket
+          annotations:
+            summary: Cart errors
+            description: Cart returns errors.
+            runbook_url: https://runbooks.example.com/shop/cart-errors

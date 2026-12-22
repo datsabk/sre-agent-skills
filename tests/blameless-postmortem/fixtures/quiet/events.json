@@ -1,0 +1,90 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  },
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout.18a1b2c3d4e5f601",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T10:40:30Z"
+      },
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "checkout",
+        "namespace": "shop"
+      },
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set checkout-6d8f7c9b5 from 0 to 1",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "firstTimestamp": "2026-01-01T10:40:30Z",
+      "lastTimestamp": "2026-01-01T10:40:30Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-6d8f7c9b5-x7k2p.18a1b2c3d4e5f602",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T10:40:31Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "checkout-6d8f7c9b5-x7k2p",
+        "namespace": "shop"
+      },
+      "reason": "Scheduled",
+      "message": "Successfully assigned shop/checkout-6d8f7c9b5-x7k2p to worker-1",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "type": "Normal",
+      "eventTime": "2026-01-01T10:40:31.123456Z",
+      "action": "Binding",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-control-plane"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-6d8f7c9b5-x7k2p.18a1b2c3d4e5f603",
+        "namespace": "shop",
+        "creationTimestamp": "2026-01-01T10:41:10Z"
+      },
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "checkout-6d8f7c9b5-x7k2p",
+        "namespace": "shop",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"ghcr.io/example/checkout:2.4.0\" in 2.1s",
+      "source": {
+        "component": "kubelet",
+        "host": "worker-1"
+      },
+      "firstTimestamp": "2026-01-01T10:41:10Z",
+      "lastTimestamp": "2026-01-01T10:41:10Z",
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "worker-1"
+    }
+  ]
+}

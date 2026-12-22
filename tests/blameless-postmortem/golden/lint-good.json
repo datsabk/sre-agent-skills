@@ -1,0 +1,15 @@
+{
+  "tool": "blameless-lint",
+  "title": "Blameless postmortem lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "postmortem (saved capture)",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [],
+  "notes": [
+    "Checked 73 lines (code blocks, inline code and HTML comments skipped); 10 of 10 template sections found; 4 action items.",
+    "Heuristic checks: review each flagged line in context. The goal is a document that explains how the system let the incident happen, not who to blame."
+  ],
+  "gaps": []
+}

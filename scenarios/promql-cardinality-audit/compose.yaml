@@ -1,0 +1,45 @@
+# Prometheus scraping avalanche, which serves synthetic high-cardinality series:
+# a classic histogram with 10 buckets, gauges and a counter, 1000 series each,
+# whose series rotate every 60s (cycle_id) to create churn.
+services:
+  avalanche:
+    image: quay.io/prometheuscommunity/avalanche:v0.7.0
+    command:
+      - --port=9001
+      - --gauge-metric-count=1
+      - --counter-metric-count=1
+      - --histogram-metric-count=1
+      - --histogram-metric-bucket-count=10
+      - --native-histogram-metric-count=0
+      - --summary-metric-count=0
+      - --series-count=1000
+      - --label-count=2
+      - --value-interval=5
+      - --series-interval=60
+      - --metric-interval=0
+    ports:
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:9001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=2h
+      - --web.listen-address=:9090
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      avalanche:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 24

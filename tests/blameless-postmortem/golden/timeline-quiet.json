@@ -1,0 +1,33 @@
+{
+  "tool": "timeline",
+  "title": "Incident timeline",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "Kubernetes events, change log",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "postmortem.timeline",
+      "severity": "info",
+      "object": "timeline",
+      "title": "Timeline: 4 entries from 2026-01-01T10:40:00Z to 2026-01-01T10:41:10Z (1m10s)",
+      "evidence": [
+        "Kubernetes events: 3 objects (3 occurrences) collapsed into 3 entries with count and first/last seen",
+        "Changes: 1 change log entries"
+      ],
+      "next_steps": [
+        "Copy the table in the notes into the postmortem's Timeline section and add what the sources cannot show: who was paged and when, decisions, and communications.",
+        "Keep every time in UTC; check the draft with scripts/blameless-lint.sh."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Kubernetes events expire after the API server's --event-ttl (1h by default): capture them during the incident (scripts/timeline.sh -n <namespace> --save-dir <dir>) or keep them in an event archive.",
+    "No Alertmanager alerts given (--alerts FILE).",
+    "Timeline (UTC), oldest first:\n\n| Time (UTC) | Source | Event | Details |\n|---|---|---|---|\n| 2026-01-01T10:40:00Z | change | deploy checkout 2.4.0 to shop (image ghcr.io/example/checkout:2.4.0) | actor: ci-pipeline |\n| 2026-01-01T10:40:30Z | k8s event | Normal ScalingReplicaSet deployment/shop/checkout | Scaled up replica set checkout-6d8f7c9b5 from 0 to 1 |\n| 2026-01-01T10:40:31Z | k8s event | Normal Scheduled pod/shop/checkout-6d8f7c9b5-x7k2p | Successfully assigned shop/checkout-6d8f7c9b5-x7k2p to worker-1 |\n| 2026-01-01T10:41:10Z | k8s event | Normal Pulled pod/shop/checkout-6d8f7c9b5-x7k2p | Successfully pulled image \"ghcr.io/example/checkout:2.4.0\" in 2.1s |"
+  ],
+  "gaps": []
+}

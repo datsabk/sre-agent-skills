@@ -1,0 +1,2 @@
+{"batch_task_duration_seconds": {"status":"success","data":[{"__name__":"batch_task_duration_seconds","job":"batch-runner","namespace":"batch","pod":"task-80001-q9w8e","run_id":"80001","stage":"load"}]},
+ "container_cpu_usage_seconds_total": {"status":"success","data":[{"__name__":"container_cpu_usage_seconds_total","job":"kubelet","namespace":"batch","pod":"task-88121-x7k2p","container":"task","container_id":"0a1f4c9e8b7d6c5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a"}]}}
