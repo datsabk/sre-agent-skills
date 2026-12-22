@@ -47,7 +47,7 @@ set -- ${RO_REST[@]+"${RO_REST[@]}"}
 while [ $# -gt 0 ]; do
   case "$1" in
     --from-namespace)
-      [ $# -ge 2 ] && [ -n "$2" ] || ro_usage_error "$1 requires a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then ro_usage_error "$1 requires a value"; fi
       FROM_NS="$2"
       shift 2
       ;;
@@ -56,7 +56,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --from-labels)
-      [ $# -ge 2 ] && [ -n "$2" ] || ro_usage_error "$1 requires a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then ro_usage_error "$1 requires a value"; fi
       FROM_LABELS="$2"
       HAVE_FROM_LABELS=1
       shift 2
@@ -67,7 +67,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --port)
-      [ $# -ge 2 ] && [ -n "$2" ] || ro_usage_error "$1 requires a value"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then ro_usage_error "$1 requires a value"; fi
       PORT="$2"
       shift 2
       ;;
