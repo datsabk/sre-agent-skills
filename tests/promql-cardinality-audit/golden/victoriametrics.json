@@ -1,0 +1,69 @@
+{
+  "tool": "cardinality-audit",
+  "title": "PromQL cardinality audit",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "Prometheus API (saved capture)",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "cardinality.high_series_metric",
+      "severity": "high",
+      "object": "metric/checkout_requests_total",
+      "title": "`checkout_requests_total` has 180000 series (47% of head series)",
+      "evidence": [
+        "`checkout_requests_total`: 180000 series of 380000 in the head (47%)."
+      ],
+      "next_steps": [
+        "Break it down by label: re-run this script with --metric checkout_requests_total; heaviest jobs: topk(10, count by (job) ({__name__=\"checkout_requests_total\"})).",
+        "Proposed (HUMAN-RUN): if nothing needs it, drop the metric in the scrape job that exposes it: `metric_relabel_configs: [{source_labels: [__name__], regex: 'checkout_requests_total', action: drop}]`. Blast radius: the loaded rules could not be read (GET /api/v1/rules failed), so check rule files by hand; dashboards and other consumers (federation, remote-write readers) are not visible to this script; search them too. Rollback: remove the rule, run `promtool check config`, and reload Prometheus; data dropped in between is not recoverable.",
+        "Proposed (HUMAN-RUN): if dashboards only need an aggregate, record it (`job:checkout_requests:rate5m` = `sum by (job) (rate(checkout_requests_total[5m]))`) and query that; this cuts query cost, not ingestion. Blast radius: one new series per job. Rollback: delete the rule and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "cardinality.high_value_count_label",
+      "severity": "medium",
+      "object": "label/session_id",
+      "title": "Label `session_id` has 52000 distinct values",
+      "evidence": [
+        "`session_id` has 52000 distinct values in the head block.",
+        "Values were not sampled (this server may ignore `limit`, so only labels with at most 2000 values are sampled)."
+      ],
+      "next_steps": [
+        "Find the metrics that carry it: topk(10, count by (__name__, job) ({session_id!=\"\"})) (touches every series with the label; run it off-peak).",
+        "Proposed (HUMAN-RUN): stop putting per-request values in metric labels at the source (use logs, traces or exemplars); meanwhile drop the label in the scrape job that exposes it: `metric_relabel_configs: [{action: labeldrop, regex: session_id}]`. Blast radius: every metric of the job loses `session_id`; series that differed only by it collide and Prometheus keeps one of them, so drop or aggregate those metrics instead; the loaded rules could not be read (GET /api/v1/rules failed), so check rule files by hand; dashboards and other consumers (federation, remote-write readers) are not visible to this script; search them too. Rollback: remove the rule, run `promtool check config`, and reload Prometheus; data dropped in between is not recoverable.",
+        "Proposed (HUMAN-RUN): guard the job with `label_limit` and `sample_limit` so the next explosion fails one scrape instead of the server. Blast radius: a target over a limit fails its whole scrape (`up` = 0). Rollback: remove the limits and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "cardinality.job_dominates",
+      "severity": "high",
+      "object": "job/checkout",
+      "title": "Job `checkout` holds 78% of head series",
+      "evidence": [
+        "`job=checkout` labels 300000 of 380000 head series (78%); scrape volume per job was not available."
+      ],
+      "next_steps": [
+        "Per-target volume: topk(10, scrape_samples_post_metric_relabeling{job=\"checkout\"}).",
+        "Proposed (HUMAN-RUN): set `sample_limit` on scrape job `checkout` to about 1.5x its largest target. Blast radius: a target over the limit fails its whole scrape (`up` = 0). Rollback: remove `sample_limit` and reload."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Server: VictoriaMetrics (reports Prometheus API version 2.24.0).",
+    "Head block: 380000 series, 1900000 label pairs (from /api/v1/status/tsdb, top 20 per statistic).",
+    "Top metrics by series: checkout_requests_total 180000 (47%), checkout_request_duration_seconds_count 18000 (4%), go_goroutines 120 (0%).",
+    "Labels with the most values: session_id 52000, __name__ 640, instance 40.",
+    "Churn unknown: rate(prometheus_tsdb_head_series_created_total[1h]) returned no data (the server does not scrape its own metrics, or is not Prometheus).",
+    "This server may ignore `limit` on the series and label-values APIs (not Prometheus 2.51 or later), so only labels with at most 2000 values were sampled and no series samples were taken.",
+    "Every proposal is a config change for a human to review, test with `promtool check config`, and roll out; nothing was changed."
+  ],
+  "gaps": []
+}

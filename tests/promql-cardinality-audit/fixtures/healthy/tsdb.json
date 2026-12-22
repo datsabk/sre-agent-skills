@@ -1,0 +1,84 @@
+{
+  "status": "success",
+  "data": {
+    "headStats": {
+      "numSeries": 4210,
+      "numLabelPairs": 5120,
+      "chunkCount": 8420,
+      "minTime": 1767254400000,
+      "maxTime": 1767268800000
+    },
+    "seriesCountByMetricName": [
+      {
+        "name": "prometheus_http_request_duration_seconds_bucket",
+        "value": 300
+      },
+      {
+        "name": "node_cpu_seconds_total",
+        "value": 160
+      },
+      {
+        "name": "apiserver_request_total",
+        "value": 140
+      },
+      {
+        "name": "prometheus_http_requests_total",
+        "value": 66
+      },
+      {
+        "name": "node_network_receive_bytes_total",
+        "value": 30
+      }
+    ],
+    "labelValueCountByLabelName": [
+      {
+        "name": "__name__",
+        "value": 912
+      },
+      {
+        "name": "handler",
+        "value": 62
+      },
+      {
+        "name": "le",
+        "value": 44
+      },
+      {
+        "name": "code",
+        "value": 9
+      },
+      {
+        "name": "instance",
+        "value": 4
+      }
+    ],
+    "memoryInBytesByLabelName": [
+      {
+        "name": "__name__",
+        "value": 31004
+      },
+      {
+        "name": "handler",
+        "value": 1500
+      },
+      {
+        "name": "le",
+        "value": 180
+      }
+    ],
+    "seriesCountByLabelValuePair": [
+      {
+        "name": "job=node",
+        "value": 2500
+      },
+      {
+        "name": "job=prometheus",
+        "value": 1100
+      },
+      {
+        "name": "job=checkout",
+        "value": 610
+      }
+    ]
+  }
+}

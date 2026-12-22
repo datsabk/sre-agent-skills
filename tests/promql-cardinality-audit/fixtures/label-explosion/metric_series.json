@@ -1,0 +1,10 @@
+{"http_request_duration_seconds_bucket": {"status":"success","data":[
+  {"__name__":"http_request_duration_seconds_bucket","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f","le":"0.005"},
+  {"__name__":"http_request_duration_seconds_bucket","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f","le":"0.01"}]},
+ "http_requests_total": {"status":"success","data":[
+  {"__name__":"http_requests_total","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f","order_id":"5512309"}]},
+ "http_request_duration_seconds_count": {"status":"success","data":[
+  {"__name__":"http_request_duration_seconds_count","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f"}]},
+ "http_request_duration_seconds_sum": {"status":"success","data":[
+  {"__name__":"http_request_duration_seconds_sum","job":"payments-api","instance":"10.0.0.11:8080","namespace":"shop","pod":"payments-api-7d9f8b6c5-abcde","method":"POST","path":"/api/v1/orders/100231","status":"200","user_id":"0007c1a2-5b3e-4c1d-9f2e-1a2b3c4d5e6f"}]},
+ "node_cpu_seconds_total": {"status":"success","data":[{"__name__":"node_cpu_seconds_total","job":"node","instance":"10.0.0.21:9100","cpu":"0","mode":"idle"}]}}

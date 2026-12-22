@@ -1,0 +1,1 @@
+{"status":"success","data":{"application":"Grafana Mimir","version":"2.17.0","revision":"9c1d3e2","branch":"HEAD","goVersion":"go1.25.4","features":{"ruler_config_api":"true","alertmanager_config_api":"true","query_sharding":"false","federated_rules":"false"}}}

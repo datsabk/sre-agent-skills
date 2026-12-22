@@ -1,0 +1,56 @@
+{
+  "status": "success",
+  "data": {
+    "totalSeries": 380000,
+    "totalLabelValuePairs": 1900000,
+    "seriesCountByMetricName": [
+      {
+        "name": "checkout_requests_total",
+        "value": 180000
+      },
+      {
+        "name": "checkout_request_duration_seconds_count",
+        "value": 18000
+      },
+      {
+        "name": "go_goroutines",
+        "value": 120
+      }
+    ],
+    "seriesCountByLabelName": [
+      {
+        "name": "__name__",
+        "value": 380000
+      },
+      {
+        "name": "session_id",
+        "value": 200000
+      }
+    ],
+    "seriesCountByFocusLabelValue": [],
+    "seriesCountByLabelValuePair": [
+      {
+        "name": "job=checkout",
+        "value": 300000
+      },
+      {
+        "name": "__name__=checkout_requests_total",
+        "value": 180000
+      }
+    ],
+    "labelValueCountByLabelName": [
+      {
+        "name": "session_id",
+        "value": 52000
+      },
+      {
+        "name": "__name__",
+        "value": 640
+      },
+      {
+        "name": "instance",
+        "value": 40
+      }
+    ]
+  }
+}

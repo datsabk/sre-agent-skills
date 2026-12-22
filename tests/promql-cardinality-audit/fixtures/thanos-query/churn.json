@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "instance": "prometheus-0"
+        },
+        "value": [
+          1767268800,
+          "35"
+        ]
+      },
+      {
+        "metric": {
+          "instance": "prometheus-1"
+        },
+        "value": [
+          1767268800,
+          "34"
+        ]
+      }
+    ]
+  }
+}

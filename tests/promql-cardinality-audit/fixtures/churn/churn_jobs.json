@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "job": "batch-runner"
+        },
+        "value": [
+          1767268800,
+          "380000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kubelet"
+        },
+        "value": [
+          1767268800,
+          "41000"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-state-metrics"
+        },
+        "value": [
+          1767268800,
+          "9000"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "status": "success",
+  "data": {
+    "headStats": {
+      "numSeries": 1250000,
+      "numLabelPairs": 3400000,
+      "chunkCount": 2500000,
+      "minTime": 1767254400000,
+      "maxTime": 1767268800000
+    },
+    "seriesCountByMetricName": [
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "value": 620000
+      },
+      {
+        "name": "http_requests_total",
+        "value": 95000
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "value": 31000
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "value": 31000
+      },
+      {
+        "name": "node_cpu_seconds_total",
+        "value": 9600
+      },
+      {
+        "name": "kube_pod_container_status_restarts_total",
+        "value": 4100
+      }
+    ],
+    "labelValueCountByLabelName": [
+      {
+        "name": "user_id",
+        "value": 48000
+      },
+      {
+        "name": "path",
+        "value": 12500
+      },
+      {
+        "name": "__name__",
+        "value": 2400
+      },
+      {
+        "name": "instance",
+        "value": 700
+      },
+      {
+        "name": "pod",
+        "value": 640
+      },
+      {
+        "name": "le",
+        "value": 21
+      },
+      {
+        "name": "method",
+        "value": 5
+      }
+    ],
+    "memoryInBytesByLabelName": [
+      {
+        "name": "user_id",
+        "value": 1728000
+      },
+      {
+        "name": "path",
+        "value": 612000
+      },
+      {
+        "name": "__name__",
+        "value": 88000
+      },
+      {
+        "name": "instance",
+        "value": 12600
+      }
+    ],
+    "seriesCountByLabelValuePair": [
+      {
+        "name": "namespace=shop",
+        "value": 1100000
+      },
+      {
+        "name": "job=payments-api",
+        "value": 1050000
+      },
+      {
+        "name": "__name__=http_request_duration_seconds_bucket",
+        "value": 620000
+      },
+      {
+        "name": "method=POST",
+        "value": 540000
+      },
+      {
+        "name": "le=+Inf",
+        "value": 31000
+      }
+    ]
+  }
+}

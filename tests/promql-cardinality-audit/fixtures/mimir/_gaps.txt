@@ -1,0 +1,2 @@
+runtimeinfo: GET http://mimir.example.com/prometheus/api/v1/status/runtimeinfo failed: curl: (22) The requested URL returned error: 404
+tsdb: GET http://mimir.example.com/prometheus/api/v1/status/tsdb?limit=20&topN=20 failed: curl: (22) The requested URL returned error: 404

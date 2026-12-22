@@ -1,0 +1,100 @@
+{
+  "status": "success",
+  "data": {
+    "headStats": {
+      "numSeries": 900000,
+      "numLabelPairs": 2100000,
+      "chunkCount": 1800000,
+      "minTime": 1767254400000,
+      "maxTime": 1767268800000
+    },
+    "seriesCountByMetricName": [
+      {
+        "name": "batch_task_duration_seconds",
+        "value": 180000
+      },
+      {
+        "name": "container_cpu_usage_seconds_total",
+        "value": 96000
+      },
+      {
+        "name": "container_memory_working_set_bytes",
+        "value": 96000
+      },
+      {
+        "name": "kube_pod_info",
+        "value": 15000
+      },
+      {
+        "name": "batch_task_records_total",
+        "value": 14000
+      }
+    ],
+    "labelValueCountByLabelName": [
+      {
+        "name": "pod",
+        "value": 15000
+      },
+      {
+        "name": "container_id",
+        "value": 15000
+      },
+      {
+        "name": "run_id",
+        "value": 9200
+      },
+      {
+        "name": "__name__",
+        "value": 1800
+      },
+      {
+        "name": "instance",
+        "value": 410
+      },
+      {
+        "name": "le",
+        "value": 21
+      }
+    ],
+    "memoryInBytesByLabelName": [
+      {
+        "name": "container_id",
+        "value": 1080000
+      },
+      {
+        "name": "pod",
+        "value": 540000
+      },
+      {
+        "name": "run_id",
+        "value": 55200
+      },
+      {
+        "name": "__name__",
+        "value": 61000
+      }
+    ],
+    "seriesCountByLabelValuePair": [
+      {
+        "name": "job=batch-runner",
+        "value": 610000
+      },
+      {
+        "name": "namespace=batch",
+        "value": 640000
+      },
+      {
+        "name": "run_id=88121",
+        "value": 1200
+      },
+      {
+        "name": "run_id=88122",
+        "value": 1200
+      },
+      {
+        "name": "run_id=88123",
+        "value": 1180
+      }
+    ]
+  }
+}
