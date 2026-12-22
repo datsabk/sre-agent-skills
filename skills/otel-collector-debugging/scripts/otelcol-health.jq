@@ -35,13 +35,13 @@ def parse_prom:
   end;
 
 # Sum samples whose name matches $re (named groups kind and sig) by "<label>|<signal>|<kind>".
-def tally($re; $label):
+def tally($re; $key_label):
   [ .[] | . as $s | ($s.name | capture($re) // null) as $c | select($c != null)
-    | {key: "\($s.labels[$label] // "unknown")|\($c.sig | sig_of)|\($c.kind)", value: $s.value} ]
+    | {key: "\($s.labels[$key_label] // "unknown")|\($c.sig | sig_of)|\($c.kind)", value: $s.value} ]
   | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries;
 
-def gauge($name; $label):
-  [ .[] | select(.name == $name) | {key: "\(.labels[$label] // "unknown")|\(.labels.data_type // "")", value: .value} ]
+def gauge($name; $key_label):
+  [ .[] | select(.name == $name) | {key: "\(.labels[$key_label] // "unknown")|\(.labels.data_type // "")", value: .value} ]
   | group_by(.key) | map({key: .[0].key, value: (map(.value) | add)}) | from_entries;
 
 def scalar($name): [ .[] | select(.name == $name) | .value ] | if length == 0 then null else add end;
