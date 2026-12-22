@@ -1,0 +1,47 @@
+{
+  "tool": "rbac-audit",
+  "title": "RBAC audit: Group system:masters",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "cluster",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "rbac.cluster_admin",
+      "severity": "critical",
+      "object": "group/system:masters",
+      "title": "Group system:masters is bound to cluster-admin in all namespaces",
+      "evidence": [
+        "ClusterRoleBinding cluster-admin -> ClusterRole cluster-admin (all namespaces)",
+        "These rules also allow everything the narrower checks look for (reading Secrets, escalate, bind and impersonate, exec, token creation, creating workloads), so those are not listed separately."
+      ],
+      "next_steps": [
+        "Read the bindings and roles: kubectl get clusterrolebinding cluster-admin -o yaml; kubectl get clusterrole cluster-admin -o yaml",
+        "RBAC objects show what is allowed, not what is used: check the API server audit log or the workload's code for the calls Group system:masters really makes before narrowing it.",
+        "Proposed (HUMAN-RUN): replace the cluster-admin binding with a Role that lists only the verbs and resources it uses, bound by a RoleBinding in the namespace where it works, then delete ClusterRoleBinding cluster-admin. Blast radius: every API call by Group system:masters outside the new rules fails with 403 Forbidden. Rollback: save the object first (kubectl get clusterrolebinding cluster-admin -o yaml > backup.yaml) and re-apply that file."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "rbac.subject_permissions",
+      "severity": "info",
+      "object": "group/system:masters",
+      "title": "Group system:masters is named in 1 binding(s)",
+      "evidence": [
+        "ClusterRoleBinding cluster-admin -> ClusterRole cluster-admin (all namespaces): * on * [*]; * on non-resource URLs *"
+      ],
+      "next_steps": [
+        "Compare these rules with the API calls the workload or person actually makes (audit log, application code) and remove the rest."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Audited 10 ClusterRoleBinding(s), 4 RoleBinding(s), 15 ClusterRole(s), 2 Role(s), 9 ServiceAccount(s) and 3 running pod(s); 1 problem(s) found.",
+    "6 finding(s) about built-in identities and roles (system: subjects and ClusterRoles, default bindings, kubeadm:cluster-admins) are not shown (pass --include-system to show them)."
+  ],
+  "gaps": []
+}

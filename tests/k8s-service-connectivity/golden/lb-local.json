@@ -1,0 +1,70 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/web",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.backends_not_ready",
+      "severity": "medium",
+      "object": "service/shop/web",
+      "title": "1 of 3 pod(s) behind Service web are not Ready and receive no traffic",
+      "evidence": [
+        "Selector app=web matches 3 pod(s); Ready: 2",
+        "Pod web-5d8f7c9b6-w4n8r: container web running but failing its readiness probe (tcpSocket port http)",
+        "EndpointSlice endpoints: 3, ready: 2"
+      ],
+      "next_steps": [
+        "The ready pods still serve; capacity is reduced. Check the unready pods with: kubectl describe pod web-5d8f7c9b6-w4n8r -n shop",
+        "Run the k8s-crashloop-triage skill if they restart or fail their probes."
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    },
+    {
+      "id": "svc.external_traffic_local",
+      "severity": "medium",
+      "object": "service/shop/web",
+      "title": "externalTrafficPolicy: Local, and only 1 of 3 node(s) run a ready endpoint; external traffic sent to the others is dropped",
+      "evidence": [
+        "Nodes with a ready local endpoint: worker",
+        "Nodes without one (external traffic dropped): control-plane, worker2",
+        "healthCheckNodePort: 31234 (load balancers use it to skip nodes without endpoints)"
+      ],
+      "next_steps": [
+        "Check that the load balancer health-checks healthCheckNodePort; clients that call a NodePort directly must use the nodes listed above.",
+        "Spread the replicas across nodes (more replicas or topologySpreadConstraints) so every node can serve.",
+        "Proposed (HUMAN-RUN): kubectl patch service web -n shop -p '{\"spec\":{\"externalTrafficPolicy\":\"Cluster\"}}'. Blast radius: client source IPs are replaced by node IPs and traffic may take an extra hop. Rollback: patch it back to Local."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "svc.load_balancer_pending",
+      "severity": "medium",
+      "object": "service/shop/web",
+      "title": "LoadBalancer Service has no external address yet",
+      "evidence": [
+        "type: LoadBalancer, status.loadBalancer.ingress: none"
+      ],
+      "next_steps": [
+        "Read the Service events for errors from the load-balancer controller: kubectl describe service web -n shop",
+        "Clusters without a load-balancer controller (kind, bare metal) never assign one; use the NodePort or install a controller."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/web: type LoadBalancer, clusterIP 10.96.120.15, selector app=web; ports: http 80/TCP -> targetPort http, nodePort 30080.",
+    "Backends: 3 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: web.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "No NetworkPolicies in shop: ingress to the backends is not restricted by policy.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup web.shop.svc.cluster.local; /agnhost connect --timeout=3s web.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

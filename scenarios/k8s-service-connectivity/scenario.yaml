@@ -1,0 +1,171 @@
+# Reproduces the failures k8s-service-connectivity must explain.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-svc
+  labels:
+    sre-test: svc
+---
+# The client namespace: NetworkPolicy in sre-svc admits only role=frontend.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-svc-client
+  labels:
+    role: client
+---
+# Healthy backends: busybox httpd on a named port, ready via tcpSocket.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: sre-svc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["httpd", "-f", "-p", "8080", "-h", "/tmp"]
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+            limits:
+              memory: 32Mi
+---
+# Correct Service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: sre-svc
+spec:
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+---
+# Selector typo: app=wbe matches no pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-typo
+  namespace: sre-svc
+spec:
+  selector:
+    app: wbe
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+---
+# targetPort names a port no container declares.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-port
+  namespace: sre-svc
+spec:
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: metrics
+---
+# A pod whose readiness probe always fails.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notready
+  namespace: sre-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notready
+  template:
+    metadata:
+      labels:
+        app: notready
+    spec:
+      containers:
+        - name: app
+          image: mirror.gcr.io/library/busybox:1.37
+          command: ["sleep", "3600"]
+          readinessProbe:
+            exec:
+              command: ["false"]
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+            limits:
+              memory: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notready
+  namespace: sre-svc
+spec:
+  selector:
+    app: notready
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+---
+# Isolate every pod in sre-svc for ingress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: sre-svc
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+---
+# Allow only namespaces labeled role=frontend to reach web on its named port,
+# so pods in sre-svc-client (role=client) are denied.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-http
+  namespace: sre-svc
+spec:
+  podSelector:
+    matchLabels:
+      app: web
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              role: frontend
+      ports:
+        - port: http
+          protocol: TCP

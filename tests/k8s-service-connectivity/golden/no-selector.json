@@ -1,0 +1,35 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/legacy-db",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.no_selector_no_endpoints",
+      "severity": "critical",
+      "object": "service/shop/legacy-db",
+      "title": "Service has no selector and no EndpointSlices, so nothing backs it",
+      "evidence": [
+        "spec.selector: none",
+        "EndpointSlices labeled kubernetes.io/service-name=legacy-db: 0",
+        "Effect: kube-proxy rejects connections to a Service with no endpoints (clients see connection refused)"
+      ],
+      "next_steps": [
+        "If the Service should select pods, add the selector (compare with the pod labels: kubectl get pods -n shop --show-labels).",
+        "If it fronts an external address on purpose, create an EndpointSlice labeled kubernetes.io/service-name=legacy-db (HUMAN-RUN, in source control)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/legacy-db: type ClusterIP, clusterIP 10.96.120.15, no selector; ports: postgres 5432/TCP -> targetPort 5432.",
+    "In-cluster DNS name: legacy-db.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup legacy-db.shop.svc.cluster.local; /agnhost connect --timeout=3s legacy-db.shop.svc.cluster.local:5432 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

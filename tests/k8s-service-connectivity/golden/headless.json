@@ -1,0 +1,39 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/db",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.headless_no_ready_endpoints",
+      "severity": "critical",
+      "object": "service/shop/db",
+      "title": "Headless Service db has no Ready pods, so its DNS name returns no addresses",
+      "evidence": [
+        "Selector app=db matches 1 pod(s); Ready: 0",
+        "Pod db-0: container postgres running but failing its readiness probe (exec pg_isready -U app)",
+        "EndpointSlice endpoints: 1, ready=false: 1",
+        "Endpoint 10.244.2.30 (pod db-0) ready=false serving=false terminating=false",
+        "Effect: DNS for db.shop.svc.cluster.local returns no A/AAAA records until a pod is Ready (unless publishNotReadyAddresses is set)"
+      ],
+      "next_steps": [
+        "Find out why the pods are not Ready: run the k8s-crashloop-triage skill for -n shop -l app=db.",
+        "Read the readiness probe failures: kubectl describe pod db-0 -n shop"
+      ],
+      "route_to": "k8s-crashloop-triage",
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/db: type ClusterIP, headless (clusterIP None), selector app=db; ports: postgres 5432/TCP -> targetPort 5432.",
+    "Backends: 1 matching pod(s), 0 Ready; EndpointSlices: 1 slice(s), 0 ready endpoint(s).",
+    "In-cluster DNS name: db.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "No NetworkPolicies in shop: ingress to the backends is not restricted by policy.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup db.shop.svc.cluster.local; /agnhost connect --timeout=3s db.shop.svc.cluster.local:5432 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

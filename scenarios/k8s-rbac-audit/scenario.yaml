@@ -1,0 +1,151 @@
+# Reproduces the RBAC problems k8s-rbac-audit must find, in namespace sre-rbac.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-rbac
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: deployer
+  namespace: sre-rbac
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ops
+  namespace: sre-rbac
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reader
+  namespace: sre-rbac
+---
+# rbac.cluster_admin: a ServiceAccount bound to cluster-admin cluster-wide.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sre-rbac-deployer-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: deployer
+    namespace: sre-rbac
+---
+# rbac.wildcard: every verb on every resource in every API group.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: everything
+  namespace: sre-rbac
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ops-everything
+  namespace: sre-rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: everything
+subjects:
+  - kind: ServiceAccount
+    name: ops
+    namespace: sre-rbac
+---
+# rbac.escalation_verbs: bind and escalate on roles, granted in the namespace
+# through a RoleBinding that references a ClusterRole.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sre-rbac-escalator
+rules:
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles"]
+    verbs: ["bind", "escalate"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ops-escalator
+  namespace: sre-rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sre-rbac-escalator
+subjects:
+  - kind: ServiceAccount
+    name: ops
+    namespace: sre-rbac
+---
+# rbac.secrets_read: get and list on Secrets in this namespace.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: secret-reader
+  namespace: sre-rbac
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: reader-secret-reader
+  namespace: sre-rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: reader
+    namespace: sre-rbac
+---
+# rbac.dangling_subject: the ServiceAccount "ghost" is never created.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ghost
+  namespace: sre-rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: ghost
+    namespace: sre-rbac
+---
+# rbac.pod_privileged_token: a running pod with the cluster-admin
+# ServiceAccount's token automounted (automountServiceAccountToken is unset,
+# so it defaults to true).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: uses-deployer
+  namespace: sre-rbac
+  labels:
+    app: uses-deployer
+spec:
+  serviceAccountName: deployer
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: app
+      image: mirror.gcr.io/library/busybox:1.37
+      command: ["sh", "-c", "sleep 3600"]
+      resources:
+        requests:
+          cpu: 5m
+          memory: 8Mi
+        limits:
+          memory: 16Mi

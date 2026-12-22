@@ -29,6 +29,12 @@ All notable changes to this project are documented here. The format follows
   gates, preemption, cluster-autoscaler events and replicas that were never created (quota, LimitRange).
 - `k8s-node-pressure` skill: NotReady/Unknown nodes, memory, disk and PID pressure, stale heartbeats,
   kubelet evictions by resource, node events, requests vs limits vs usage and kubelet version skew.
+- `k8s-service-connectivity` skill: selectors that match no pods (with near-miss labels), backends
+  that are not Ready, targetPort mismatches, EndpointSlice readiness, traffic policies, headless and
+  ExternalName pitfalls, pending LoadBalancers, CoreDNS and NetworkPolicy evaluation.
+- `k8s-rbac-audit` skill: cluster-admin and wildcard bindings, Secret readers, escalation verbs,
+  pods/exec, token creation, nodes/proxy, anonymous and authenticated bindings, dangling bindings,
+  privileged tokens in running pods, and "who can" answers without impersonation.
 
 ### Fixed
 

@@ -1,0 +1,37 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/web",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.target_port_not_declared",
+      "severity": "medium",
+      "object": "service/shop/web",
+      "title": "targetPort 8081 is not a port any backend container declares (they declare http 8080/TCP)",
+      "evidence": [
+        "Service port: http 80/TCP -> targetPort 8081",
+        "Backend containers declare: http 8080/TCP",
+        "Declaring containerPort is optional, so the app may still listen on 8081; if it does not, connections are refused or reset"
+      ],
+      "next_steps": [
+        "Check which port the application listens on (its configuration or startup log).",
+        "Proposed (HUMAN-RUN): kubectl patch service web -n shop --type=json -p '[{\"op\":\"replace\",\"path\":\"/spec/ports/0/targetPort\",\"value\":\"http\"}]' (or fix it in source control). Blast radius: traffic on Service port 80 moves to that pod port at once. Rollback: patch targetPort back to 8081."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/web: type ClusterIP, clusterIP 10.96.120.15, selector app=web; ports: http 80/TCP -> targetPort 8081.",
+    "Backends: 2 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: web.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "No NetworkPolicies in shop: ingress to the backends is not restricted by policy.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup web.shop.svc.cluster.local; /agnhost connect --timeout=3s web.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "control-plane",
+          "node-role.kubernetes.io/control-plane": ""
+        },
+        "name": "control-plane"
+      },
+      "spec": {
+        "taints": [
+          {
+            "effect": "NoSchedule",
+            "key": "node-role.kubernetes.io/control-plane"
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:00:20Z",
+            "status": "True",
+            "type": "Ready",
+            "reason": "KubeletReady"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "worker"
+        },
+        "name": "worker"
+      },
+      "spec": {},
+      "status": {
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:00:20Z",
+            "status": "True",
+            "type": "Ready",
+            "reason": "KubeletReady"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "creationTimestamp": "2026-01-01T11:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "worker2"
+        },
+        "name": "worker2"
+      },
+      "spec": {},
+      "status": {
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-01-01T11:00:20Z",
+            "status": "True",
+            "type": "Ready",
+            "reason": "KubeletReady"
+          }
+        ]
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

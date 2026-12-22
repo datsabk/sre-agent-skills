@@ -1,0 +1,36 @@
+{
+  "tool": "service-connectivity",
+  "title": "Service connectivity",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "service shop/web",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "svc.netpol_isolated",
+      "severity": "info",
+      "object": "service/shop/web",
+      "title": "Backends of Service web are isolated for ingress; only the sources below are allowed on port 8080/TCP",
+      "evidence": [
+        "Isolated for ingress by: allow-storefront, default-deny-ingress",
+        "Default-deny ingress policies in shop: default-deny-ingress",
+        "Allowed: allow-storefront rule 1: from any pod in namespaces with role=frontend; ports http/TCP"
+      ],
+      "next_steps": [
+        "To check one client, re-run with --from-namespace NS --from-labels k=v (its pod labels)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Service shop/web: type ClusterIP, clusterIP 10.96.120.15, selector app=web; ports: http 80/TCP -> targetPort http.",
+    "Backends: 2 matching pod(s), 2 Ready; EndpointSlices: 1 slice(s), 2 ready endpoint(s).",
+    "In-cluster DNS name: web.shop.svc.cluster.local (cluster.local is the default cluster domain; yours may differ).",
+    "Cluster DNS: coredns 2/2 available.",
+    "NetworkPolicies take effect only if the cluster's network plugin enforces them.",
+    "In-pod DNS and connection tests need exec or run, which this read-only script never uses. Proposed (HUMAN-RUN): kubectl run svc-probe -n shop --rm -i --restart=Never --image=registry.k8s.io/e2e-test-images/agnhost:2.55 --command -- sh -c 'nslookup web.shop.svc.cluster.local; /agnhost connect --timeout=3s web.shop.svc.cluster.local:80 && echo CONNECTED' (prints DNS, TIMEOUT or REFUSED on failure). Blast radius: one short-lived pod in namespace shop; quotas and Pod Security admission apply. Rollback (cleanup): --rm deletes it on exit; otherwise kubectl delete pod svc-probe -n shop --ignore-not-found."
+  ],
+  "gaps": []
+}
