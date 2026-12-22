@@ -18,6 +18,9 @@ All notable changes to this project are documented here. The format follows
 - Read-only RBAC manifest and an opt-in Claude Code hook that blocks mutating commands.
 - Lint, unit (Bash 3.2/5, GNU/BSD, jq 1.6/1.7) and kind integration tests in CI.
 - Fixtures recorded from the kind scenarios (sanitized) with golden replay tests for both skills.
+- Eval runner (`tools/eval/`, `make eval`, `make eval-matrix`, `make eval-gate`): agent-skills-eval
+  with a Claude provider on the official SDK, Ollama targets, an up-front cost estimate, the
+  published matrix summary and the release gate. CI runs its mocked unit tests only.
 
 ### Fixed
 
