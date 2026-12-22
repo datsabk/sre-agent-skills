@@ -251,8 +251,9 @@ ro_require() {
 }
 
 # ro_urlencode STRING -> STRING percent-encoded for use in a URL query.
+# jq 1.6 leaves !*'() unescaped (jq 1.7+ does not); encode them for the same output everywhere.
 ro_urlencode() {
-  jq -rn --arg s "$1" '$s | @uri'
+  jq -rn --arg s "$1" '$s | @uri | gsub("!"; "%21") | gsub("[*]"; "%2A") | gsub("\u0027"; "%27") | gsub("[(]"; "%28") | gsub("[)]"; "%29")'
 }
 
 _ro_require_yq() {

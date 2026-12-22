@@ -24,7 +24,9 @@ setup() {
   export KUBECONFIG="$RO_KUBECONFIG"
 }
 
-can_i() { run kubectl auth can-i "$@"; }
+# stderr is kept out of $output: kubectl warns "resource 'nodes' is not namespace
+# scoped" there for cluster-scoped resources.
+can_i() { run --separate-stderr kubectl auth can-i "$@"; }
 
 @test "read-only identity is denied writes, exec, proxies and Secrets" {
   for args in "get secrets -A" "list secrets -n sre-crashloop" "create pods/exec -n sre-crashloop" "get nodes/proxy" \
