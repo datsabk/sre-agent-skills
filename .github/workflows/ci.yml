@@ -65,6 +65,7 @@ jobs:
           args: >-
             --no-progress --max-retries 3 --accept 200,206,429
             --exclude 'scorecard\.dev' --exclude 'security/advisories'
+            --exclude-path 'tests/.*/golden/' --exclude-path 'skills/.*/evals/files/'
             './**/*.md'
           fail: true
       # After the link check, so lychee never scans tools/eval/node_modules.
