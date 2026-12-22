@@ -16,10 +16,11 @@ for args_file in "$ROOT"/scenarios/*/record.args; do
   skill=$(basename "$(dirname "$args_file")")
   while read -r fixture script rest; do
     case "$fixture" in '' | '#'*) continue ;; esac
-    case "$fixture" in *[!a-z0-9-]*)
-      echo "invalid fixture name '$fixture' in $args_file" >&2
-      exit 2
-      ;;
+    case "$fixture" in
+      *[!a-z0-9-]*)
+        echo "invalid fixture name '$fixture' in $args_file" >&2
+        exit 2
+        ;;
     esac
     dir="$ROOT/tests/$skill/fixtures/recorded-$fixture"
     rm -rf "$dir"

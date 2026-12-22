@@ -8,9 +8,24 @@ cd "$ROOT" || exit 2
 LINT_BASH="${LINT_BASH:-bash}"
 fail=0
 
-step() { printf '\n==> %s\n' "$1"; }
+CURRENT_STEP=""
+step() {
+  CURRENT_STEP="$1"
+  printf '\n==> %s\n' "$1"
+}
+# run_check CMD... -> run a check; on failure mark the lint as failed and, in
+# GitHub Actions, emit an error annotation with the step name and output.
 run_check() {
-  if ! "$@"; then fail=1; fi
+  local out rc=0
+  out=$("$@" 2>&1) || rc=$?
+  [ -z "$out" ] || printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    fail=1
+    if [ "${GITHUB_ACTIONS:-}" = true ]; then
+      printf '::error title=lint: %s::%s\n' "$CURRENT_STEP" \
+        "$(printf '%s\n' "$out" | head -n 40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+    fi
+  fi
 }
 have() {
   if command -v "$1" >/dev/null 2>&1; then return 0; fi
