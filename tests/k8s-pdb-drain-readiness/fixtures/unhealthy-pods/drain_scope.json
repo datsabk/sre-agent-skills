@@ -1,0 +1,12 @@
+{
+  "targets": [
+    "worker-1"
+  ],
+  "inspected": [
+    "worker-1",
+    "control-plane",
+    "worker-2"
+  ],
+  "total": 3,
+  "truncated": false
+}

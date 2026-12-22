@@ -1,0 +1,33 @@
+{
+  "tool": "drain-readiness",
+  "title": "Drain readiness",
+  "version": "0.1.0",
+  "context": "kind-sre-agent-skills",
+  "scope": "node worker-1",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "drain.verdict",
+      "severity": "info",
+      "object": "node/worker-1",
+      "title": "READY: worker-1 can be drained; no blockers or outage risks found",
+      "evidence": [
+        "Node: Ready",
+        "Pods on the node: 3 (1 to evict, 1 DaemonSet pod(s) left in place with --ignore-daemonsets, 0 static pod(s) skipped, 0 already terminating, 1 finished)",
+        "Recreated pods request 250m CPU / 256Mi; other Ready, uncordoned nodes: 2 (1 with NoSchedule/NoExecute taints)"
+      ],
+      "next_steps": [
+        "Proposed (HUMAN-RUN): kubectl cordon worker-1 && kubectl drain worker-1 --ignore-daemonsets. Blast radius: evicts 1 pod(s) (shop/web-5d7f8b9c6-a1b2c); no new pods are scheduled on worker-1 until it is uncordoned. Rollback: kubectl uncordon worker-1 (evicted pods do not move back by themselves).",
+        "To test the evictions against the budgets without evicting anything, a human can run the server-side dry run: kubectl drain worker-1 --ignore-daemonsets --dry-run=server --timeout=60s"
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Checked 1 node(s): 0 BLOCKED, 0 RISKY, 1 READY. Each node is evaluated as if it were the only one drained.",
+    "The capacity check is approximate: it uses pod requests, nodeSelector, required node affinity, taints and PersistentVolume node affinity, and ignores pod (anti-)affinity and topology spread."
+  ],
+  "gaps": []
+}

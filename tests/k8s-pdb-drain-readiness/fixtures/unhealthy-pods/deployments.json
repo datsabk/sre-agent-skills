@@ -1,0 +1,139 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "inventory",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "inventory"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "inventory"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "inventory"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "ghcr.io/example/inventory:1.0.0"
+              }
+            ]
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 3,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "updatedReplicas": 3,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability."
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"inventory\" has successfully progressed."
+          }
+        ],
+        "unavailableReplicas": 2
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "search",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "search"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "search"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "search"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "ghcr.io/example/search:1.0.0"
+              }
+            ]
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 2,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "updatedReplicas": 2,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability."
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"search\" has successfully progressed."
+          }
+        ],
+        "unavailableReplicas": 1
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "policy/v1",
+      "kind": "PodDisruptionBudget",
+      "metadata": {
+        "name": "api-pdb",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z"
+      },
+      "spec": {
+        "minAvailable": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "api"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "conditions": [
+          {
+            "type": "DisruptionAllowed",
+            "status": "True",
+            "reason": "SufficientPods",
+            "message": "",
+            "observedGeneration": 1,
+            "lastTransitionTime": "2026-01-01T09:01:00Z"
+          }
+        ],
+        "currentHealthy": 2,
+        "desiredHealthy": 1,
+        "disruptionsAllowed": 1,
+        "expectedPods": 2
+      }
+    },
+    {
+      "apiVersion": "policy/v1",
+      "kind": "PodDisruptionBudget",
+      "metadata": {
+        "name": "reports-pdb",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z"
+      },
+      "spec": {
+        "maxUnavailable": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "reports"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "conditions": [
+          {
+            "type": "DisruptionAllowed",
+            "status": "True",
+            "reason": "SufficientPods",
+            "message": "",
+            "observedGeneration": 1,
+            "lastTransitionTime": "2026-01-01T09:01:00Z"
+          }
+        ],
+        "currentHealthy": 2,
+        "desiredHealthy": 1,
+        "disruptionsAllowed": 1,
+        "expectedPods": 2
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

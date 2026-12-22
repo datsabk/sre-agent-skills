@@ -1,0 +1,95 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "inventory-8d7c6b5a4",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "inventory",
+          "pod-template-hash": "8d7c6b5a4"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "3",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "inventory",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "inventory",
+            "pod-template-hash": "8d7c6b5a4"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 3,
+        "fullyLabeledReplicas": 3,
+        "readyReplicas": 1,
+        "availableReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "search-9e8f7a6b5",
+        "namespace": "shop",
+        "generation": 1,
+        "creationTimestamp": "2025-12-15T10:00:00Z",
+        "labels": {
+          "app": "search",
+          "pod-template-hash": "9e8f7a6b5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "search",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "search",
+            "pod-template-hash": "9e8f7a6b5"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 1,
+        "availableReplicas": 1
+      }
+    }
+  ],
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
