@@ -30,7 +30,8 @@ CORE="go.opentelemetry.io/collector/"
 CONTRIB="github.com/open-telemetry/opentelemetry-collector-contrib/"
 : >"$WORK/meta.jsonl"
 yq -r '[.extensions, .receivers, .processors, .exporters, .connectors] | .[] | .[] | .gomod' "$WORK/manifest.yaml" |
-  awk '{print $1}' | while read -r mod; do
+  awk '{print $1}' >"$WORK/modules.txt"
+while read -r mod; do
   case "$mod" in
     "$CORE"*)
       repo=open-telemetry/opentelemetry-collector
@@ -51,7 +52,7 @@ yq -r '[.extensions, .receivers, .processors, .exporters, .connectors] | .[] | .
   fi
   yq -o=json -I=0 '{"type": .type, "alias": .deprecated_type, "class": .status.class,
     "stability": (.status.stability // {}), "deprecation": (.status.deprecation // {})}' "$WORK/m.yaml" >>"$WORK/meta.jsonl"
-done
+done <"$WORK/modules.txt"
 
 # Components removed upstream, with the release that removed them and the
 # replacement (from the core and contrib CHANGELOG.md files).

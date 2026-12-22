@@ -23,7 +23,7 @@ services:
     depends_on:
       - otelcol
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:13133/ && wget -q -O /dev/null http://localhost:8888/metrics"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:13133/ && wget -q -O /dev/null http://127.0.0.1:8888/metrics"]
       interval: 5s
       timeout: 3s
       retries: 24
