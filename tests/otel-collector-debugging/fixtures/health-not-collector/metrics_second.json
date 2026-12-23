@@ -1,0 +1,1 @@
+"# TYPE http_requests_total counter\nhttp_requests_total{code=\"200\"} 1027\n"

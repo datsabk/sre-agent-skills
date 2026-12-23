@@ -27,16 +27,16 @@ what an experienced SRE would bring instead:
 |---|---|---|
 | [`k8s-crashloop-triage`](skills/k8s-crashloop-triage/SKILL.md) | Why does this pod crash-loop, restart or never start? | Available |
 | [`k8s-oom-forensics`](skills/k8s-oom-forensics/SKILL.md) | Container OOM kill, memory eviction, or not memory at all? | Available |
-| `k8s-pdb-drain-readiness` | Will draining this node block, or cause an outage? | Planned |
-| `k8s-pending-pod-scheduling` | Why is this pod stuck in Pending? | Planned |
-| `k8s-node-pressure` | Why is this node NotReady or under pressure? | Planned |
-| `k8s-service-connectivity` | Why can't traffic reach this Service? | Planned |
-| `k8s-rbac-audit` | Who is over-privileged, and who can do X? | Planned |
-| `promql-cardinality-audit` | Which metrics and labels are blowing up Prometheus? | Planned |
-| `prometheus-alert-rule-review` | Which alert rules are fragile, noisy or wrong? | Planned |
-| `slo-burn-rate-alerts` | Generate multi-window, multi-burn-rate SLO alerts | Planned |
-| `otel-collector-debugging` | Why is the OpenTelemetry Collector dropping data? | Planned |
-| `blameless-postmortem` | Build the incident timeline and keep the write-up blameless | Planned |
+| [`k8s-pdb-drain-readiness`](skills/k8s-pdb-drain-readiness/SKILL.md) | Will draining this node block, or cause an outage? | Available |
+| [`k8s-pending-pod-scheduling`](skills/k8s-pending-pod-scheduling/SKILL.md) | Why is this pod stuck in Pending? | Available |
+| [`k8s-node-pressure`](skills/k8s-node-pressure/SKILL.md) | Why is this node NotReady or under pressure? | Available |
+| [`k8s-service-connectivity`](skills/k8s-service-connectivity/SKILL.md) | Why can't traffic reach this Service? | Available |
+| [`k8s-rbac-audit`](skills/k8s-rbac-audit/SKILL.md) | Who is over-privileged, and who can do X? | Available |
+| [`promql-cardinality-audit`](skills/promql-cardinality-audit/SKILL.md) | Which metrics and labels are blowing up Prometheus? | Available |
+| [`prometheus-alert-rule-review`](skills/prometheus-alert-rule-review/SKILL.md) | Which alert rules are fragile, noisy or wrong? | Available |
+| [`slo-burn-rate-alerts`](skills/slo-burn-rate-alerts/SKILL.md) | Generate multi-window, multi-burn-rate SLO alerts | Available |
+| [`otel-collector-debugging`](skills/otel-collector-debugging/SKILL.md) | Why is the OpenTelemetry Collector dropping data? | Available |
+| [`blameless-postmortem`](skills/blameless-postmortem/SKILL.md) | Build the incident timeline and keep the write-up blameless | Available |
 
 ## Install
 
@@ -105,7 +105,7 @@ Details and setup: [docs/safety-model.md](docs/safety-model.md).
 | Static | shellcheck, shfmt, Bash 3.2 syntax, Agent Skills spec validation, safety lint, gitleaks | every PR |
 | Unit | Golden tests: every script replays committed fixtures on Bash 5 and 3.2, GNU and BSD, jq 1.6 and 1.7 | every PR |
 | Integration | A 3-node kind cluster reproduces each failure; scripts run live, including under the read-only identity | every PR |
-| Evals | [agent-skills-eval](https://github.com/darkrishabh/agent-skills-eval) compares answers with and without each skill across several models | before each release |
+| Evals | [agent-skills-eval](https://github.com/darkrishabh/agent-skills-eval) compares answers with and without each skill across several models ([how to run them](docs/evals.md)) | before each release |
 
 <!-- EVAL-MATRIX:START -->
 Eval results will be published here with the first release.

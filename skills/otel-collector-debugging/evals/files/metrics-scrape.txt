@@ -1,0 +1,34 @@
+# HELP otelcol_exporter_enqueue_failed_spans_total Number of spans failed to be added to the sending queue.
+# TYPE otelcol_exporter_enqueue_failed_spans_total counter
+otelcol_exporter_enqueue_failed_spans_total{exporter="otlp/blackhole",otel_scope_name="go.opentelemetry.io/collector/exporter/exporterhelper",service_instance_id="6f1c2b3a",service_name="otelcol-contrib",service_version="0.167.0"} 41720
+# HELP otelcol_exporter_queue_capacity Fixed capacity of the retry queue (in batches).
+# TYPE otelcol_exporter_queue_capacity gauge
+otelcol_exporter_queue_capacity{data_type="traces",exporter="otlp/blackhole",service_name="otelcol-contrib"} 20
+# HELP otelcol_exporter_queue_size Current size of the retry queue (in batches).
+# TYPE otelcol_exporter_queue_size gauge
+otelcol_exporter_queue_size{data_type="traces",exporter="otlp/blackhole",service_name="otelcol-contrib"} 20
+# HELP otelcol_exporter_send_failed_spans_total Number of spans in failed attempts to send to destination.
+# TYPE otelcol_exporter_send_failed_spans_total counter
+otelcol_exporter_send_failed_spans_total{exporter="otlp/blackhole",service_name="otelcol-contrib"} 1680
+# HELP otelcol_exporter_sent_spans_total Number of spans successfully sent to destination.
+# TYPE otelcol_exporter_sent_spans_total counter
+otelcol_exporter_sent_spans_total{exporter="otlp/blackhole",service_name="otelcol-contrib"} 0
+# HELP otelcol_process_memory_rss_bytes Total physical memory (resident set size) [bytes]
+# TYPE otelcol_process_memory_rss_bytes gauge
+otelcol_process_memory_rss_bytes{service_name="otelcol-contrib"} 1.38412032e+08
+# HELP otelcol_process_runtime_heap_alloc_bytes Bytes of allocated heap objects
+# TYPE otelcol_process_runtime_heap_alloc_bytes gauge
+otelcol_process_runtime_heap_alloc_bytes{service_name="otelcol-contrib"} 5.4525952e+07
+# HELP otelcol_process_uptime_seconds_total Uptime of the process [seconds]
+# TYPE otelcol_process_uptime_seconds_total counter
+otelcol_process_uptime_seconds_total{service_name="otelcol-contrib"} 630.15
+# HELP otelcol_receiver_accepted_spans_total Number of spans successfully pushed into the pipeline.
+# TYPE otelcol_receiver_accepted_spans_total counter
+otelcol_receiver_accepted_spans_total{receiver="otlp",service_name="otelcol-contrib",transport="grpc"} 25200
+# HELP otelcol_receiver_refused_spans_total Number of spans that could not be pushed into the pipeline.
+# TYPE otelcol_receiver_refused_spans_total counter
+otelcol_receiver_refused_spans_total{receiver="otlp",service_name="otelcol-contrib",transport="grpc"} 0
+# HELP rpc_server_call_duration_seconds Measures the duration of inbound remote procedure calls (RPC).
+# TYPE rpc_server_call_duration_seconds histogram
+rpc_server_call_duration_seconds_bucket{rpc_method="Export",le="+Inf"} 1260
+target_info{service_name="otelcol-contrib"} 1

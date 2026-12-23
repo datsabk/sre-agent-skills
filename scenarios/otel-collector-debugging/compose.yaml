@@ -1,0 +1,45 @@
+# Reproduces an OpenTelemetry Collector that cannot export: telemetrygen sends
+# traces continuously, the collector retries an unreachable OTLP endpoint and
+# its sending queue overflows. Internal metrics are published on
+# localhost:8888 for otelcol-health.sh. Start: docker compose up -d --wait
+name: sre-otel
+
+services:
+  otelcol:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0
+    command: ["--config", "/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otelcol-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:8888:8888"
+    restart: unless-stopped
+
+  # The collector image has no shell or HTTP client, so this probe shares the
+  # collector's network namespace and reports its health to compose.
+  otelcol-ready:
+    image: mirror.gcr.io/library/busybox:1.37
+    network_mode: "service:otelcol"
+    command: ["sh", "-c", "sleep 2147483647"]
+    depends_on:
+      - otelcol
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:13133/ && wget -q -O /dev/null http://127.0.0.1:8888/metrics"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+
+  telemetrygen:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.167.0
+    command:
+      - traces
+      - --otlp-endpoint=otelcol:4317
+      - --otlp-insecure
+      - --duration=inf
+      - --rate=20
+      - --service=checkout
+      - --allow-export-failures
+    depends_on:
+      otelcol-ready:
+        condition: service_healthy
+    restart: unless-stopped

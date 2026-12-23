@@ -1,0 +1,73 @@
+[
+  {
+    "path": "cr.yaml",
+    "docs": [
+      {
+        "apiVersion": "opentelemetry.io/v1beta1",
+        "kind": "OpenTelemetryCollector",
+        "metadata": {
+          "name": "shop-gateway",
+          "namespace": "observability"
+        },
+        "spec": {
+          "mode": "deployment",
+          "replicas": 2,
+          "config": {
+            "receivers": {
+              "otlp": {
+                "protocols": {
+                  "grpc": {
+                    "endpoint": "0.0.0.0:4317"
+                  }
+                }
+              }
+            },
+            "processors": {
+              "memory_limiter": {
+                "check_interval": "1s",
+                "limit_percentage": 80
+              }
+            },
+            "exporters": {
+              "otlp_http/logs": {
+                "endpoint": "http://loki.observability.svc:3100/otlp",
+                "sending_queue": {
+                  "batch": {}
+                }
+              }
+            },
+            "connectors": {
+              "span_metrics": {}
+            },
+            "service": {
+              "pipelines": {
+                "traces": {
+                  "receivers": [
+                    "otlp"
+                  ],
+                  "processors": [
+                    "memory_limiter"
+                  ],
+                  "exporters": [
+                    "span_metrics"
+                  ]
+                },
+                "logs": {
+                  "receivers": [
+                    "span_metrics"
+                  ],
+                  "processors": [
+                    "memory_limiter"
+                  ],
+                  "exporters": [
+                    "otlp_http/logs"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+]

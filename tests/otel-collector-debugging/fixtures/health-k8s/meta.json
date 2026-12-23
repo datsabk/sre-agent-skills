@@ -1,0 +1,7 @@
+{
+  "captured_at": "2026-01-01T12:00:00Z",
+  "context": "kind-sre-agent-skills",
+  "tool": "otelcol-health",
+  "version": "0.1.0",
+  "synthetic": true
+}

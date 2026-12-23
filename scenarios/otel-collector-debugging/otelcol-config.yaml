@@ -1,0 +1,61 @@
+# Collector configuration for the otel-collector-debugging scenario.
+# Every export goes to blackhole.invalid, a name that never resolves (RFC 6761),
+# so exports fail, are retried briefly and then dropped, and the small sending
+# queue overflows. It also contains lint problems otelcol-lint.sh must report:
+#   - memory_limiter is not the first processor (batch runs before it)
+#   - tls.insecure: true toward a non-local endpoint
+#   - the zpages extension is configured but not enabled
+#   - the debug exporter is defined but not used
+#   - the receiver and internal metrics listen on 0.0.0.0 (needed in a container)
+extensions:
+  health_check: {}
+  zpages: {}
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  batch:
+    timeout: 200ms
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 200
+    spike_limit_mib: 40
+
+exporters:
+  otlp/blackhole:
+    endpoint: blackhole.invalid:4317
+    tls:
+      insecure: true
+    timeout: 2s
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 2s
+      max_elapsed_time: 5s
+    sending_queue:
+      enabled: true
+      num_consumers: 2
+      queue_size: 20
+  debug:
+    verbosity: detailed
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      level: normal
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch, memory_limiter]
+      exporters: [otlp/blackhole]

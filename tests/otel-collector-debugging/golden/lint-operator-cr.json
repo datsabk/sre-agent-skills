@@ -1,0 +1,63 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config cr.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.unsupported_signal",
+      "severity": "critical",
+      "object": "connector/span_metrics",
+      "title": "Connector span_metrics has no supported signal pair for some of its pipelines",
+      "evidence": [
+        "Supported pairs (v0.167.0 metadata): traces_to_metrics",
+        "Exporter side: traces; receiver side: logs"
+      ],
+      "next_steps": [
+        "The collector fails with \"used as exporter in ... pipeline but not used in any supported receiver pipeline\". Connect it between pipelines of a supported pair."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.tls_insecure_remote",
+      "severity": "medium",
+      "object": "exporter/otlp_http/logs",
+      "title": "Exporter otlp_http/logs sends telemetry without TLS to a non-local endpoint",
+      "evidence": [
+        "Endpoint: http://loki.observability.svc:3100/otlp",
+        "http:// scheme (plaintext)"
+      ],
+      "next_steps": [
+        "Telemetry (and any auth headers) travel in clear text and the backend is not authenticated.",
+        "Proposed (HUMAN-RUN): remove insecure: true, use https:// or set tls.ca_file to the backend CA (mTLS with cert_file/key_file where required). Blast radius: exports from this exporter fail until the backend presents a trusted certificate. Rollback: restore the previous tls block."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.bind_all_interfaces",
+      "severity": "low",
+      "object": "receiver/otlp",
+      "title": "Receiver otlp listens on all network interfaces",
+      "evidence": [
+        "protocols.grpc.endpoint: 0.0.0.0:4317",
+        "Since v0.110.0 (feature gate component.UseLocalHostAsDefaultHost, stable) server endpoints default to localhost; this config opts back in to every interface"
+      ],
+      "next_steps": [
+        "Inside a container or pod this is often required, but bind to the specific address instead where possible: ${env:MY_POD_IP}:<port> from the downward API in Kubernetes, or the service name in Docker Compose.",
+        "Limit who can reach the port with a NetworkPolicy, security group or host firewall."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Pipelines: traces [otlp] -> [memory_limiter] -> [span_metrics]; logs [span_metrics] -> [memory_limiter] -> [otlp_http/logs]",
+    "Upstream validate not run (no otelcol-contrib or otelcol on PATH, --no-validate, or a replay)."
+  ],
+  "gaps": []
+}

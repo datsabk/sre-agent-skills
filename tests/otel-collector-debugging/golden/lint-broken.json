@@ -1,0 +1,255 @@
+{
+  "tool": "otelcol-lint",
+  "title": "OpenTelemetry Collector config lint",
+  "version": "0.1.0",
+  "context": "n/a",
+  "scope": "config broken.yaml",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "replay": true,
+  "findings": [
+    {
+      "id": "otel.pipeline_invalid",
+      "severity": "critical",
+      "object": "pipeline/logs",
+      "title": "Pipeline logs is invalid, so the collector refuses to start",
+      "evidence": [
+        "Problems: no exporters"
+      ],
+      "next_steps": [
+        "Every pipeline needs a known signal type, at least one receiver and at least one exporter."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.undefined_component",
+      "severity": "critical",
+      "object": "pipeline/traces",
+      "title": "Pipeline traces references components that are not defined",
+      "evidence": [
+        "Undefined: processor batch",
+        "Defined receivers: otlp, prometheus; processors: attributes/env; exporters: debug, logging, otlp_http/vendor; connectors: spanmetrics"
+      ],
+      "next_steps": [
+        "The collector fails at startup with \"references ... which is not configured\". Fix the name (IDs are type[/name]) or define the component."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.undefined_component",
+      "severity": "critical",
+      "object": "service.extensions",
+      "title": "service.extensions lists extensions that are not defined",
+      "evidence": [
+        "Undefined: pprof",
+        "Defined extensions: health_check"
+      ],
+      "next_steps": [
+        "Define the extension under extensions: or remove it from service.extensions."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.connector_unpaired",
+      "severity": "critical",
+      "object": "connector/spanmetrics",
+      "title": "Connector spanmetrics is used on only one side, so the collector refuses to start",
+      "evidence": [
+        "Used as exporter in: traces",
+        "Used as receiver in: none"
+      ],
+      "next_steps": [
+        "A connector must be an exporter of one pipeline and a receiver of another."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.unsupported_signal",
+      "severity": "critical",
+      "object": "receiver/prometheus",
+      "title": "Receiver prometheus does not support traces, but pipeline traces uses it",
+      "evidence": [
+        "prometheus supports: metrics (v0.167.0 component metadata)",
+        "Pipeline: traces"
+      ],
+      "next_steps": [
+        "The collector refuses to start (\"telemetry type is not supported\"). Move the component to a pipeline of a supported signal, or use a component that supports traces."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.removed_component",
+      "severity": "critical",
+      "object": "exporter/logging",
+      "title": "Exporter type logging was removed upstream in v0.111.0",
+      "evidence": [
+        "Collectors at v0.111.0 or later fail at startup with an unknown type error for logging",
+        "Replacement: the `debug` exporter (logging was deprecated in v0.86.0)"
+      ],
+      "next_steps": [
+        "Proposed (HUMAN-RUN): replace logging with the `debug` exporter (logging was deprecated in v0.86.0) in the configuration source, roll it out to one instance first, and confirm data arrives. Blast radius: every pipeline using logging. Rollback: restore the previous configuration (on a collector older than v0.111.0)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.deprecated_alias",
+      "severity": "info",
+      "object": "connector/spanmetrics",
+      "title": "Connector type spanmetrics is a deprecated alias of span_metrics",
+      "evidence": [
+        "v0.167.0 metadata: type span_metrics, deprecated_type spanmetrics"
+      ],
+      "next_steps": [
+        "Still accepted; rename to span_metrics only on collectors that already know the new name (older versions accept only spanmetrics)."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.memory_limiter_missing",
+      "severity": "medium",
+      "object": "pipeline/traces",
+      "title": "Pipeline traces has no memory_limiter processor",
+      "evidence": [
+        "Processors: attributes/env -> batch"
+      ],
+      "next_steps": [
+        "Upstream recommends memory_limiter as the first processor of every pipeline plus GOMEMLIMIT at about 80% of the memory limit, so overload is refused instead of ending in an OOM kill.",
+        "Proposed (HUMAN-RUN): add memory_limiter (check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 20) first in this pipeline. Blast radius: data is refused under memory pressure instead of the process dying. Rollback: remove it from the pipeline."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.memory_limiter_missing",
+      "severity": "medium",
+      "object": "pipeline/metrics",
+      "title": "Pipeline metrics has no memory_limiter processor",
+      "evidence": [
+        "Processors: none"
+      ],
+      "next_steps": [
+        "Upstream recommends memory_limiter as the first processor of every pipeline plus GOMEMLIMIT at about 80% of the memory limit, so overload is refused instead of ending in an OOM kill.",
+        "Proposed (HUMAN-RUN): add memory_limiter (check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 20) first in this pipeline. Blast radius: data is refused under memory pressure instead of the process dying. Rollback: remove it from the pipeline."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.memory_limiter_missing",
+      "severity": "medium",
+      "object": "pipeline/logs",
+      "title": "Pipeline logs has no memory_limiter processor",
+      "evidence": [
+        "Processors: none"
+      ],
+      "next_steps": [
+        "Upstream recommends memory_limiter as the first processor of every pipeline plus GOMEMLIMIT at about 80% of the memory limit, so overload is refused instead of ending in an OOM kill.",
+        "Proposed (HUMAN-RUN): add memory_limiter (check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 20) first in this pipeline. Blast radius: data is refused under memory pressure instead of the process dying. Rollback: remove it from the pipeline."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.no_batching",
+      "severity": "medium",
+      "object": "pipeline/metrics",
+      "title": "Pipeline metrics sends unbatched requests to otlp_http/vendor, logging",
+      "evidence": [
+        "No batch or queue_batch processor, and no exporter has sending_queue.batch enabled",
+        "Exporter-level batching is disabled by default until v0.171.0 (planned) unless the pkg.exporterhelper.queueBatchEnabled feature gate is on"
+      ],
+      "next_steps": [
+        "Without batching every incoming request becomes an export request: more RPCs, worse compression, earlier throttling and queue saturation.",
+        "Proposed (HUMAN-RUN): set sending_queue: {batch: {enabled: true}} on otlp_http/vendor, logging (on collectors before exporter-level batching exists, add a batch processor last). Blast radius: request sizes and latency of those exporters. Rollback: remove the batch setting."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.exporter_no_queue",
+      "severity": "medium",
+      "object": "exporter/otlp_http/vendor",
+      "title": "Exporter otlp_http/vendor has its sending queue disabled",
+      "evidence": [
+        "sending_queue.enabled: false"
+      ],
+      "next_steps": [
+        "Without a queue every backend slowdown blocks or fails the pipeline and data is rejected to the senders.",
+        "Proposed (HUMAN-RUN): enable sending_queue (consider storage: file_storage for a persistent queue). Blast radius: memory (or disk) used by the queue. Rollback: set enabled: false again."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.exporter_no_retry",
+      "severity": "medium",
+      "object": "exporter/otlp_http/vendor",
+      "title": "Exporter otlp_http/vendor has retry_on_failure disabled",
+      "evidence": [
+        "retry_on_failure.enabled: false"
+      ],
+      "next_steps": [
+        "Any transient backend error drops the batch immediately (\"Exporting failed. Dropping data.\").",
+        "Proposed (HUMAN-RUN): enable retry_on_failure (defaults: initial_interval 5s, max_interval 30s, max_elapsed_time 300s). Blast radius: queue occupancy during outages. Rollback: disable it again."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.tls_skip_verify",
+      "severity": "medium",
+      "object": "exporter/otlp_http/vendor",
+      "title": "Exporter otlp_http/vendor does not verify the backend's TLS certificate",
+      "evidence": [
+        "tls.insecure_skip_verify: true"
+      ],
+      "next_steps": [
+        "The connection is encrypted but not authenticated (open to interception). Set tls.ca_file to the backend's CA instead."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.debug_detailed",
+      "severity": "medium",
+      "object": "exporter/debug",
+      "title": "Exporter debug (debug) prints every record at detailed verbosity",
+      "evidence": [
+        "verbosity: detailed",
+        "Used in: traces"
+      ],
+      "next_steps": [
+        "Detailed output logs every span, data point and log record with all attributes: heavy CPU and log volume, and attribute values (possibly personal data or tokens) end up in the collector logs.",
+        "Use verbosity: basic (the default) or normal, or remove debug from production pipelines."
+      ],
+      "route_to": null,
+      "excerpt": null
+    },
+    {
+      "id": "otel.telemetry_address_ignored",
+      "severity": "medium",
+      "object": "service.telemetry",
+      "title": "service.telemetry.metrics.address is ignored since v0.123.0",
+      "evidence": [
+        "address: 0.0.0.0:8888"
+      ],
+      "next_steps": [
+        "Internal metrics are then served on the default 127.0.0.1:8888, so scrapers that used the old address get nothing.",
+        "Proposed (HUMAN-RUN): replace address with readers: [{pull: {exporter: {prometheus: {host: <host>, port: <port>}}}}]. Blast radius: the collector's own metrics endpoint. Rollback: restore the previous telemetry block."
+      ],
+      "route_to": null,
+      "excerpt": null
+    }
+  ],
+  "notes": [
+    "Pipelines: traces [otlp, prometheus] -> [attributes/env, batch] -> [otlp_http/vendor, spanmetrics, debug]; metrics [prometheus] -> [] -> [otlp_http/vendor, logging]; logs [otlp] -> [] -> []",
+    "Upstream validate not run (no otelcol-contrib or otelcol on PATH, --no-validate, or a replay)."
+  ],
+  "gaps": []
+}
