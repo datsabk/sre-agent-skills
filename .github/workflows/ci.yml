@@ -63,8 +63,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: >-
-            --no-progress --max-retries 3 --accept 200,206,429
-            --exclude 'scorecard\.dev' --exclude 'security/advisories'
+            --offline --no-progress
             --exclude-path 'tests/.*/golden/' --exclude-path 'skills/.*/evals/files/'
             './**/*.md'
           fail: true

@@ -47,6 +47,9 @@ All notable changes to this project are documented here. The format follows
   change log, and a lint for blame language, missing sections and incomplete action items.
 - CI installs a checksum-verified `promtool` in the Linux unit jobs so its tests run there.
 
+- `otel-collector-debugging` skill: static config review against a component support table generated from
+  collector-contrib v0.167.0 metadata, and pipeline health from internal-telemetry rates and pod logs.
+
 ### Fixed
 
 - `k8s-crashloop-triage` no longer shows kubectl's "unable to retrieve container logs" message as a log excerpt; it falls back to the current logs.
